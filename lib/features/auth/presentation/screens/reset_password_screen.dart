@@ -64,11 +64,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       return;
     }
 
-    final token = _tokenController.text.trim();
-    if (token.isEmpty) {
-      context.showErrorSnackBar('Please enter your password reset token.');
-      return;
-    }
+    // final token = _tokenController.text.trim();
+    // if (token.isEmpty) {
+    //   context.showErrorSnackBar('Please enter your password reset token.');
+    //   return;
+    // }
 
     setState(() {
       _isLoading = true;
@@ -76,8 +76,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     try {
       final success = await context.read<AuthProvider>().resetPassword(
-        resetToken: token,
-        newPassword: _newPasswordController.text,
+        // resetToken: token,
+        newPassword: _newPasswordController.text.trim(),
       );
 
       if (!mounted) return;
@@ -191,24 +191,24 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 const SizedBox(height: 36),
 
                 // Reset Token Field
-                AppTextField(
-                  controller: _tokenController,
-                  label: 'Reset Token / OTP Code',
-                  hint: 'Paste the reset token from your email',
-                  prefixIcon: const Icon(
-                    Icons.security_rounded,
-                    color: AppColors.textTertiary,
-                    size: 20,
-                  ),
-                  textInputAction: TextInputAction.next,
-                  validator: (val) {
-                    if (val == null || val.trim().isEmpty) {
-                      return 'Please enter the reset token';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 18),
+                // AppTextField(
+                //   controller: _tokenController,
+                //   label: 'Reset Token / OTP Code',
+                //   hint: 'Paste the reset token from your email',
+                //   prefixIcon: const Icon(
+                //     Icons.security_rounded,
+                //     color: AppColors.textTertiary,
+                //     size: 20,
+                //   ),
+                //   textInputAction: TextInputAction.next,
+                //   validator: (val) {
+                //     if (val == null || val.trim().isEmpty) {
+                //       return 'Please enter the reset token';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                // const SizedBox(height: 18),
 
                 // New Password Field
                 AppTextField(
@@ -268,50 +268,50 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 const SizedBox(height: 20),
 
                 // Password strength helper note
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceMuted,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Password must contain:',
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Icon(
-                            _newPasswordController.text.length >= 6
-                                ? Icons.check_circle_rounded
-                                : Icons.radio_button_unchecked_rounded,
-                            size: 14,
-                            color: _newPasswordController.text.length >= 6
-                                ? AppColors.success
-                                : AppColors.textTertiary,
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            'At least 6 characters',
-                            style: AppTypography.bodySmall.copyWith(
-                              color: _newPasswordController.text.length >= 6
-                                  ? AppColors.textPrimary
-                                  : AppColors.textTertiary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 32),
+                // Container(
+                //   padding: const EdgeInsets.all(12),
+                //   decoration: BoxDecoration(
+                //     color: AppColors.surfaceMuted,
+                //     borderRadius: BorderRadius.circular(10),
+                //     border: Border.all(color: AppColors.border),
+                //   ),
+                //   child: Column(
+                //     crossAxisAlignment: CrossAxisAlignment.start,
+                //     children: [
+                //       Text(
+                //         'Password must contain:',
+                //         style: AppTypography.labelSmall.copyWith(
+                //           color: AppColors.textPrimary,
+                //           fontWeight: FontWeight.w600,
+                //         ),
+                //       ),
+                //       const SizedBox(height: 6),
+                //       Row(
+                //         children: [
+                //           Icon(
+                //             _newPasswordController.text.length >= 6
+                //                 ? Icons.check_circle_rounded
+                //                 : Icons.radio_button_unchecked_rounded,
+                //             size: 14,
+                //             color: _newPasswordController.text.length >= 6
+                //                 ? AppColors.success
+                //                 : AppColors.textTertiary,
+                //           ),
+                //           const SizedBox(width: 6),
+                //           Text(
+                //             'At least 6 characters',
+                //             style: AppTypography.bodySmall.copyWith(
+                //               color: _newPasswordController.text.length >= 6
+                //                   ? AppColors.textPrimary
+                //                   : AppColors.textTertiary,
+                //             ),
+                //           ),
+                //         ],
+                //       ),
+                //     ],
+                //   ),
+                // ),
+                // const SizedBox(height: 32),
 
                 // Primary CTA
                 AppButton(

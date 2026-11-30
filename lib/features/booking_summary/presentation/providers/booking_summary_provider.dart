@@ -155,6 +155,22 @@ class BookingSummaryProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateAdditionalDetails({
+    String? allergies,
+    String? serviceDescription,
+    String? previousProductUsage,
+  }) {
+    final current = summary;
+    if (current == null) return;
+    final updated = current.copyWith(
+      allergies: allergies,
+      serviceDescription: serviceDescription,
+      previousProductUsage: previousProductUsage,
+    );
+    _summaryState = ViewState.success(updated);
+    notifyListeners();
+  }
+
   // Directly set a pre-calculated or loaded summary model.
   void setSummary(BookingSummaryModel summary) {
     _summaryState = ViewState.success(summary);
@@ -252,7 +268,7 @@ class BookingSummaryProvider extends ChangeNotifier {
       ValidateCouponResponseModel? validationResult;
       String? backendValidationMessage;
 
-      if (effectiveCouponRepo != null) {
+      if (effectiveBookingRepo == null && effectiveCouponRepo != null) {
         try {
           validationResult = await effectiveCouponRepo.validateCoupon(
             code: trimmedCode,
@@ -265,13 +281,11 @@ class BookingSummaryProvider extends ChangeNotifier {
           notifyListeners();
           return false;
         } catch (e) {
-          if (effectiveBookingRepo == null) {
-            final appError = ErrorHandler.handleError(e);
-            _couponError = appError.message;
-            _isApplyingCoupon = false;
-            notifyListeners();
-            return false;
-          }
+          final appError = ErrorHandler.handleError(e);
+          _couponError = appError.message;
+          _isApplyingCoupon = false;
+          notifyListeners();
+          return false;
         }
       }
 

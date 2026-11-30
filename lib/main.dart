@@ -1,4 +1,7 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'firebase_options.dart';
+import 'core/services/notification_service.dart';
 import 'app/app.dart';
 import 'core/config/app_config.dart';
 import 'core/constants/api_constants.dart';
@@ -53,9 +56,17 @@ import 'features/notifications/domain/repositories/notification_repository.dart'
 import 'features/stylists/data/datasources/stylist_remote_data_source.dart';
 import 'features/stylists/data/repositories/stylist_repository_impl.dart';
 import 'features/stylists/domain/repositories/stylist_repository.dart';
+import 'features/referral/data/datasources/referral_remote_data_source.dart';
+import 'features/referral/data/repositories/referral_repository_impl.dart';
+import 'features/referral/domain/repositories/referral_repository.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   // 1. Initialize environment configuration
   AppConfig.initialize(
@@ -195,7 +206,19 @@ void main() async {
     remoteDataSource: stylistRemoteDataSource,
   );
 
-  // 5. Launch application
+  final ReferralRemoteDataSource referralRemoteDataSource =
+      ReferralRemoteDataSourceImpl(apiClient: apiClient);
+  final ReferralRepository referralRepository = ReferralRepositoryImpl(
+    remoteDataSource: referralRemoteDataSource,
+  );
+
+  // 5. Initialize Push & Local Notification Service
+  await NotificationService.initialize(
+    storageService: storageService,
+    authRepository: authRepository,
+  );
+
+  // 6. Launch application
   runApp(
     ServeCraftApp(
       storageService: storageService,
@@ -212,6 +235,7 @@ void main() async {
       couponRepository: couponRepository,
       subscriptionRepository: subscriptionRepository,
       loyaltyRepository: loyaltyRepository,
+      referralRepository: referralRepository,
       waitlistRepository: waitlistRepository,
       notificationRepository: notificationRepository,
       stylistRepository: stylistRepository,

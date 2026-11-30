@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_dialog.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
 import '../providers/auth_provider.dart';
 import 'edit_profile_screen.dart';
+import '../../../referral/presentation/widgets/profile_referral_card.dart';
 
 class ProfileScreen extends StatelessWidget {
   final bool isTab;
@@ -208,6 +209,10 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+
+            // Referral & Bonus Column Section
+            const ProfileReferralCard(),
             const SizedBox(height: 20),
 
             // Navigation Entries Card
@@ -420,6 +425,40 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.loyaltyWallet);
+                    },
+                  ),
+                  const Divider(),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFF8E1),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.card_giftcard_rounded,
+                        size: 20,
+                        color: Color(0xFFFFA000),
+                      ),
+                    ),
+                    title: Text(
+                      'Refer & Earn Bonus',
+                      style: AppTypography.titleSmall.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    subtitle: Text(
+                      'Invite friends & earn 150 loyalty points',
+                      style: AppTypography.bodySmall,
+                    ),
+                    trailing: const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 14,
+                      color: AppColors.textTertiary,
+                    ),
+                    onTap: () {
+                      Navigator.of(context).pushNamed(AppRoutes.referral);
                     },
                   ),
                   const Divider(),

@@ -110,8 +110,8 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
       if (response.success && response.data != null) {
         return response.data!;
       }
-    } catch (_) {
-      // Fallback to legacy endpoint if primary route encounters server error
+    } on NotFoundException {
+      // Fallback to legacy endpoint only if primary route is 404
       try {
         final fallbackResponse = await apiService.get<List<BookingModel>>(
           ApiConstants.legacyAppointments,
@@ -121,7 +121,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
           return fallbackResponse.data!;
         }
       } catch (_) {}
-    }
+    } catch (_) {}
 
     return <BookingModel>[];
   }
@@ -157,47 +157,26 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     BookingSummaryModel? summary,
     PaymentMethodModel? paymentMethod,
   }) async {
-    // Try primary endpoint POST /api/customer/bookings
-    try {
-      final response = await apiService.post<Map<String, dynamic>>(
-        ApiConstants.createBooking,
-        data: request.toJson(),
-        fromJson: (json) {
-          if (json is! Map) {
-            throw const FormatException('Invalid booking creation response.');
-          }
-          return Map<String, dynamic>.from(json);
-        },
-      );
+    final response = await apiService.post<Map<String, dynamic>>(
+      ApiConstants.createBooking,
+      data: request.toJson(),
+      fromJson: (json) {
+        if (json is! Map) {
+          throw const FormatException('Invalid booking creation response.');
+        }
+        return Map<String, dynamic>.from(json);
+      },
+    );
 
-      if (response.success && response.data != null) {
-        return CreateBookingResponseModel.fromJson(response.data!);
-      }
-    } catch (e) {
-      // If primary endpoint failed, fallback to createBookingAlt (/create)
-      final fallbackResponse = await apiService.post<Map<String, dynamic>>(
-        ApiConstants.createBookingAlt,
-        data: request.toJson(),
-        fromJson: (json) {
-          if (json is! Map) {
-            throw const FormatException('Invalid booking creation response.');
-          }
-          return Map<String, dynamic>.from(json);
-        },
-      );
-
-      if (fallbackResponse.success && fallbackResponse.data != null) {
-        return CreateBookingResponseModel.fromJson(fallbackResponse.data!);
-      }
-
-      throw UnexpectedException(
-        message: fallbackResponse.message.isNotEmpty
-            ? fallbackResponse.message
-            : 'Failed to create booking.',
-      );
+    if (response.success && response.data != null) {
+      return CreateBookingResponseModel.fromJson(response.data!);
     }
 
-    throw const UnexpectedException(message: 'Failed to create booking.');
+    throw UnexpectedException(
+      message: response.message.isNotEmpty
+          ? response.message
+          : 'Failed to create booking.',
+    );
   }
 
   @override
@@ -246,13 +225,8 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
       if (response.success && response.data != null) {
         return BookingPricingResponseModel.fromJson(response.data!);
       }
-    } catch (e) {
-      // If server explicitly rejected a coupon or validation failed, surface it
-      if (cleanCoupon != null && cleanCoupon.isNotEmpty && e is ApiException) {
-        rethrow;
-      }
-
-      // Fallback to alternate endpoint /calculate
+    } on NotFoundException {
+      // Fallback to alternate endpoint /calculate only when primary endpoint is 404
       try {
         final fallbackResponse = await apiService.post<Map<String, dynamic>>(
           ApiConstants.calculatePricingAlt,
@@ -274,6 +248,10 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
             fallbackError is ApiException) {
           rethrow;
         }
+      }
+    } catch (e) {
+      if (cleanCoupon != null && cleanCoupon.isNotEmpty && e is ApiException) {
+        rethrow;
       }
     }
 

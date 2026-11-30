@@ -37,6 +37,8 @@ import '../features/notifications/domain/repositories/notification_repository.da
 import '../features/notifications/presentation/providers/notification_provider.dart';
 import '../features/stylists/domain/repositories/stylist_repository.dart';
 import '../features/stylists/presentation/providers/stylist_provider.dart';
+import '../features/referral/domain/repositories/referral_repository.dart';
+import '../features/referral/presentation/providers/referral_provider.dart';
 import 'app_router.dart';
 import 'app_theme.dart';
 
@@ -55,6 +57,7 @@ class ServeCraftApp extends StatelessWidget {
   final CouponRepository couponRepository;
   final SubscriptionRepository subscriptionRepository;
   final LoyaltyRepository loyaltyRepository;
+  final ReferralRepository referralRepository;
   final WaitlistRepository waitlistRepository;
   final NotificationRepository notificationRepository;
   final StylistRepository stylistRepository;
@@ -75,6 +78,7 @@ class ServeCraftApp extends StatelessWidget {
     required this.couponRepository,
     required this.subscriptionRepository,
     required this.loyaltyRepository,
+    required this.referralRepository,
     required this.waitlistRepository,
     required this.notificationRepository,
     required this.stylistRepository,
@@ -103,6 +107,7 @@ class ServeCraftApp extends StatelessWidget {
         Provider<CouponRepository>.value(value: couponRepository),
         Provider<SubscriptionRepository>.value(value: subscriptionRepository),
         Provider<LoyaltyRepository>.value(value: loyaltyRepository),
+        Provider<ReferralRepository>.value(value: referralRepository),
         Provider<WaitlistRepository>.value(value: waitlistRepository),
         Provider<NotificationRepository>.value(value: notificationRepository),
         Provider<StylistRepository>.value(value: stylistRepository),
@@ -190,6 +195,11 @@ class ServeCraftApp extends StatelessWidget {
           create: (_) => LoyaltyProvider(repository: loyaltyRepository),
         ),
 
+        // Referral & Bonus Provider
+        ChangeNotifierProvider<ReferralProvider>(
+          create: (_) => ReferralProvider(repository: referralRepository),
+        ),
+
         // Waitlist Provider
         ChangeNotifierProvider<WaitlistProvider>(
           create: (_) => WaitlistProvider(repository: waitlistRepository),
@@ -207,6 +217,7 @@ class ServeCraftApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
+        navigatorKey: AppRouter.navigatorKey,
         title: appConfig.appName,
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,

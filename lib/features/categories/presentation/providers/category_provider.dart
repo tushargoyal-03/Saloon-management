@@ -22,6 +22,7 @@ class CategoryProvider extends ChangeNotifier {
   String? get errorMessage => _categoriesState.errorMessage;
 
   Future<void> fetchCategories({bool forceRefresh = false}) async {
+    if (isLoading) return;
     if (!forceRefresh && _categoriesState.isSuccess && categories.isNotEmpty) {
       return;
     }

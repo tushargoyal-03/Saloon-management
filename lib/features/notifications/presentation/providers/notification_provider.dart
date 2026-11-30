@@ -18,7 +18,14 @@ class NotificationProvider extends ChangeNotifier {
 
   int get unreadCount => notifications.where((n) => !n.isRead).length;
 
-  Future<void> loadNotifications() async {
+  Future<void> loadNotifications({bool forceRefresh = false}) async {
+    if (_notificationsState.isLoading) return;
+    if (!forceRefresh &&
+        _notificationsState.isSuccess &&
+        notifications.isNotEmpty) {
+      return;
+    }
+
     _notificationsState = ViewState.loading();
     notifyListeners();
 

@@ -12,6 +12,7 @@ class DateTimeProvider extends ChangeNotifier {
 
   ViewState<List<ServiceDateModel>> _datesState = ViewState.initial();
   ViewState<List<TimeSlotModel>> _slotsState = ViewState.initial();
+  final Map<String, List<TimeSlotModel>> _slotsCache = {};
 
   ServiceDateModel? _selectedDate;
   TimeSlotModel? _selectedTimeSlot;
@@ -82,6 +83,7 @@ class DateTimeProvider extends ChangeNotifier {
 
     _selectedDate = null;
     _selectedTimeSlot = null;
+    _slotsCache.clear();
     _datesState = ViewState.loading();
     _slotsState = ViewState.initial();
 
@@ -169,7 +171,16 @@ class DateTimeProvider extends ChangeNotifier {
 
         _selectedDate = targetDate;
 
-        if (targetDate.slots.isNotEmpty) {
+        for (final date in dates) {
+          if (date.slots.isNotEmpty) {
+            _slotsCache[date.dateKey] = date.slots;
+          }
+        }
+
+        final cachedSlots = _slotsCache[targetDate.dateKey];
+        if (cachedSlots != null && cachedSlots.isNotEmpty) {
+          _slotsState = ViewState.success(cachedSlots);
+        } else if (targetDate.slots.isNotEmpty) {
           _slotsState = ViewState.success(targetDate.slots);
         } else {
           await loadTimeSlots(targetDate.date);
@@ -191,14 +202,24 @@ class DateTimeProvider extends ChangeNotifier {
   Future<void> selectDate(ServiceDateModel date) async {
     if (!date.isAvailable) return;
 
-    if (_selectedDate?.dateKey == date.dateKey) return;
+    if (_selectedDate?.dateKey == date.dateKey && _selectedTimeSlot != null) {
+      return;
+    }
 
     _selectedDate = date;
     _selectedTimeSlot = null;
 
+    final cachedSlots = _slotsCache[date.dateKey];
+    if (cachedSlots != null && cachedSlots.isNotEmpty) {
+      _slotsState = ViewState.success(cachedSlots);
+      notifyListeners();
+      return;
+    }
+
     notifyListeners();
 
     if (date.slots.isNotEmpty) {
+      _slotsCache[date.dateKey] = date.slots;
       _slotsState = ViewState.success(date.slots);
       notifyListeners();
     } else {
@@ -207,8 +228,19 @@ class DateTimeProvider extends ChangeNotifier {
   }
 
   // Load time slots for a specific date.
-  Future<void> loadTimeSlots(DateTime date) async {
+  Future<void> loadTimeSlots(DateTime date, {bool forceRefresh = false}) async {
     final sId = _serviceId;
+    final dateKey =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+
+    if (!forceRefresh) {
+      final cachedSlots = _slotsCache[dateKey];
+      if (cachedSlots != null && cachedSlots.isNotEmpty) {
+        _slotsState = ViewState.success(cachedSlots);
+        notifyListeners();
+        return;
+      }
+    }
 
     debugPrint('========== LOAD TIME SLOTS ==========');
     debugPrint('Service ID: $sId');
@@ -250,6 +282,7 @@ class DateTimeProvider extends ChangeNotifier {
         _slotsState = ViewState.empty();
         _selectedTimeSlot = null;
       } else {
+        _slotsCache[dateKey] = slots;
         _slotsState = ViewState.success(slots);
       }
     } catch (e, stackTrace) {

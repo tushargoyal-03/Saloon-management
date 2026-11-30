@@ -55,15 +55,14 @@ class ApiClient {
     );
 
     if (enableLogging) {
-      dio.interceptors.add(AppLoggingInterceptor());
       dio.interceptors.add(
         PrettyDioLogger(
           requestHeader: true,
           requestBody: true,
           responseBody: true,
-          responseHeader: true,
+          responseHeader: false,
           error: true,
-          compact: false,
+          compact: true,
           enabled: true,
           request: true,
         ),

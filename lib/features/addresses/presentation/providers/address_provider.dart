@@ -35,6 +35,7 @@ class AddressProvider extends ChangeNotifier {
 
   /// Fetches saved addresses for the authenticated user
   Future<void> fetchAddresses({bool forceRefresh = false}) async {
+    if (isLoading) return;
     if (!forceRefresh && _addressesState.isSuccess && addresses.isNotEmpty) {
       return;
     }

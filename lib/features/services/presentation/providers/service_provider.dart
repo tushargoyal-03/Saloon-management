@@ -31,6 +31,16 @@ class ServiceProvider extends ChangeNotifier {
     String? query,
     bool forceRefresh = false,
   }) async {
+    if (isLoading) return;
+    if (!forceRefresh &&
+        _servicesState.isSuccess &&
+        services.isNotEmpty &&
+        _currentCategoryId == categoryId &&
+        (branchId == null || _currentBranchId == branchId) &&
+        (query == null || _currentQuery == query)) {
+      return;
+    }
+
     _currentCategoryId = categoryId;
     if (branchId != null) _currentBranchId = branchId;
     if (query != null) _currentQuery = query;

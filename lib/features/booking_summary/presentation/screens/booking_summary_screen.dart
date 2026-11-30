@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:prop_crm/core/widgets/app_text_field.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -66,13 +67,34 @@ class BookingSummaryScreen extends StatefulWidget {
 }
 
 class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
+  late final TextEditingController _allergiesController;
+  late final TextEditingController _serviceDescriptionController;
+  late final TextEditingController _productUsageController;
+
   @override
   void initState() {
     super.initState();
+    _allergiesController = TextEditingController(
+      text: widget.initialSummary?.allergies ?? '',
+    );
+    _serviceDescriptionController = TextEditingController(
+      text: widget.initialSummary?.serviceDescription ?? '',
+    );
+    _productUsageController = TextEditingController(
+      text: widget.initialSummary?.previousProductUsage ?? '',
+    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeSummary();
     });
+  }
+
+  @override
+  void dispose() {
+    _allergiesController.dispose();
+    _serviceDescriptionController.dispose();
+    _productUsageController.dispose();
+    super.dispose();
   }
 
   void _initializeSummary() {
@@ -80,6 +102,20 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
 
     if (widget.initialSummary != null) {
       final existingSummary = widget.initialSummary!;
+
+      if (_allergiesController.text.isEmpty &&
+          existingSummary.allergies != null) {
+        _allergiesController.text = existingSummary.allergies!;
+      }
+      if (_serviceDescriptionController.text.isEmpty &&
+          existingSummary.serviceDescription != null) {
+        _serviceDescriptionController.text =
+            existingSummary.serviceDescription!;
+      }
+      if (_productUsageController.text.isEmpty &&
+          existingSummary.previousProductUsage != null) {
+        _productUsageController.text = existingSummary.previousProductUsage!;
+      }
 
       final selectedBranch =
           existingSummary.branch ??
@@ -199,9 +235,23 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
   }
 
   void _handleProceedToPayment(BookingSummaryModel summary) {
+    final allergiesText = _allergiesController.text.trim();
+    final serviceDescText = _serviceDescriptionController.text.trim();
+    final productUsageText = _productUsageController.text.trim();
+
+    final updatedSummary = summary.copyWith(
+      allergies: allergiesText.isNotEmpty ? allergiesText : null,
+      serviceDescription:
+          serviceDescText.isNotEmpty ? serviceDescText : null,
+      previousProductUsage:
+          productUsageText.isNotEmpty ? productUsageText : null,
+    );
+
+    context.read<BookingSummaryProvider>().setSummary(updatedSummary);
+
     Navigator.of(
       context,
-    ).pushNamed(AppRoutes.payment, arguments: {'bookingSummary': summary});
+    ).pushNamed(AppRoutes.payment, arguments: {'bookingSummary': updatedSummary});
   }
 
   @override
@@ -288,6 +338,27 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                     actionText: 'Select Branch',
                     onActionPressed: _handleEditBranch,
                   ),
+                const SizedBox(height: 16),
+
+                // Any Allergies or Skin sensetive issues card
+                AppTextField(
+                  controller: _allergiesController,
+                  hint: 'Any Allergies or Skin sensetive issues',
+                  label: 'Any Allergies or Skin sensetive issues',
+                ),
+                const SizedBox(height: 16),
+                AppTextField(
+                  controller: _serviceDescriptionController,
+                  hint: 'Briefly describe the services you want',
+                  label: 'Service Description',
+                ),
+                const SizedBox(height: 16),
+                AppTextField(
+                  controller: _productUsageController,
+                  label: 'Previous Product Usage',
+                  hint:
+                      'Mention any hair, skin, nail, or beauty products/services you have used before',
+                ),
                 const SizedBox(height: 16),
 
                 // Coupon Card

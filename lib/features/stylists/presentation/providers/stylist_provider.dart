@@ -22,7 +22,13 @@ class StylistProvider extends ChangeNotifier {
     String? serviceId,
     String? date,
     String? timeSlot,
+    bool forceRefresh = false,
   }) async {
+    if (isLoading) return;
+    if (!forceRefresh && _stylistsState.isSuccess && stylists.isNotEmpty) {
+      return;
+    }
+
     _stylistsState = ViewState.loading();
     notifyListeners();
 

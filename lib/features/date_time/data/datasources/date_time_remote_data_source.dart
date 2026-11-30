@@ -182,41 +182,44 @@ class DateTimeRemoteDataSourceImpl implements DateTimeRemoteDataSource {
       (index) => today.add(Duration(days: index)),
     );
 
-    // Fetch real availability for each date in parallel.
-    final results = await Future.wait(
-      dates.map((date) async {
-        try {
-          final slots = await getTimeSlots(
-            serviceId: serviceId,
-            date: date,
-            branchId: branchId,
-            packageId: packageId,
-            categoryId: categoryId,
-            duration: duration,
-            stylistId: stylistId,
-          );
+    // Fetch initial availability only for the first date (today) to prevent
+    // spamming 14+ parallel requests. Remaining dates load slots on-demand when selected.
+    List<TimeSlotModel> todaySlots = [];
+    try {
+      todaySlots = await getTimeSlots(
+        serviceId: serviceId,
+        date: today,
+        branchId: branchId,
+        packageId: packageId,
+        categoryId: categoryId,
+        duration: duration,
+        stylistId: stylistId,
+      );
+    } catch (e) {
+      debugPrint('Error fetching slots for initial date $today: $e');
+      todaySlots = _generateDefaultSlots(today, duration: duration);
+    }
 
-          final hasAvailableSlots = slots.any((slot) => slot.isAvailable);
+    final hasTodaySlots = todaySlots.any((slot) => slot.isAvailable);
 
-          return ServiceDateModel(
-            date: date,
-            isAvailable: hasAvailableSlots,
-            unavailableReason: hasAvailableSlots ? null : 'No available slots',
-            slots: slots,
-          );
-        } catch (e) {
-          debugPrint('Error fetching slots for date $date: $e');
-          final fallbackSlots = _generateDefaultSlots(date, duration: duration);
-          final hasAvailable = fallbackSlots.any((s) => s.isAvailable);
-          return ServiceDateModel(
-            date: date,
-            isAvailable: hasAvailable,
-            unavailableReason: hasAvailable ? null : 'No available slots',
-            slots: fallbackSlots,
-          );
-        }
-      }),
-    );
+    final results = dates.map((date) {
+      final isFirst = date.year == today.year &&
+          date.month == today.month &&
+          date.day == today.day;
+      if (isFirst) {
+        return ServiceDateModel(
+          date: date,
+          isAvailable: hasTodaySlots,
+          unavailableReason: hasTodaySlots ? null : 'No available slots',
+          slots: todaySlots,
+        );
+      }
+      return ServiceDateModel(
+        date: date,
+        isAvailable: true,
+        slots: const [],
+      );
+    }).toList();
 
     debugPrint('AVAILABLE DATES RETURNED: ${results.length}');
     debugPrint(
@@ -258,6 +261,7 @@ class DateTimeRemoteDataSourceImpl implements DateTimeRemoteDataSource {
 
     List<TimeSlotModel> slots = [];
     bool isOffDay = false;
+    bool primarySucceeded = false;
 
     // 1. Primary Documented Endpoint: GET /api/customer/branches/:branchId/available-slots?date=YYYY-MM-DD
     if (branchId.trim().isNotEmpty) {
@@ -276,6 +280,7 @@ class DateTimeRemoteDataSourceImpl implements DateTimeRemoteDataSource {
         );
 
         if (response.success && response.data != null) {
+          primarySucceeded = true;
           final data = response.data;
           if (data is Map && data['isOffDay'] == true) {
             isOffDay = true;
@@ -295,8 +300,8 @@ class DateTimeRemoteDataSourceImpl implements DateTimeRemoteDataSource {
       }
     }
 
-    // 2. Secondary Fallback: GET /api/customer/services/:serviceId/availability?date=...
-    if (slots.isEmpty && !isOffDay && serviceId.trim().isNotEmpty) {
+    // 2. Secondary Fallback: only if primary endpoint was not reachable
+    if (!primarySucceeded && slots.isEmpty && !isOffDay && serviceId.trim().isNotEmpty) {
       try {
         final queryParams = <String, dynamic>{
           'date': dateStr,
@@ -324,8 +329,8 @@ class DateTimeRemoteDataSourceImpl implements DateTimeRemoteDataSource {
       }
     }
 
-    // 3. Tertiary Fallback: Query branch chair availability
-    if (slots.isEmpty && !isOffDay) {
+    // 3. Tertiary Fallback: only if previous attempts failed
+    if (!primarySucceeded && slots.isEmpty && !isOffDay) {
       try {
         final chairResponse = await apiService.get<Map<String, dynamic>>(
           ApiConstants.branchChairAvailability(branchId),

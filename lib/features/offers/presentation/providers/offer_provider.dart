@@ -27,7 +27,13 @@ class OfferProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   bool get isValidating => _isValidating;
 
-  Future<void> loadCoupons({String? branchId}) async {
+  Future<void> loadCoupons({
+    String? branchId,
+    bool forceRefresh = false,
+  }) async {
+    if (_isLoading) return;
+    if (!forceRefresh && _offers.isNotEmpty) return;
+
     _isLoading = true;
     _error = null;
     notifyListeners();

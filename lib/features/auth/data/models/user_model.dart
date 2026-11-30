@@ -10,6 +10,10 @@ class UserModel {
   final String role;
   final bool isProfileComplete;
   final List<String> missingFields;
+  final String? referralCode;
+  final String? referredBy;
+  final int? referralBonus;
+  final int? totalReferrals;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -25,6 +29,10 @@ class UserModel {
     this.role = 'customer',
     required this.isProfileComplete,
     this.missingFields = const [],
+    this.referralCode,
+    this.referredBy,
+    this.referralBonus,
+    this.totalReferrals,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -41,6 +49,10 @@ class UserModel {
     String? role,
     bool? isProfileComplete,
     List<String>? missingFields,
+    String? referralCode,
+    String? referredBy,
+    int? referralBonus,
+    int? totalReferrals,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -56,9 +68,29 @@ class UserModel {
       role: role ?? this.role,
       isProfileComplete: isProfileComplete ?? this.isProfileComplete,
       missingFields: missingFields ?? this.missingFields,
+      referralCode: referralCode ?? this.referralCode,
+      referredBy: referredBy ?? this.referredBy,
+      referralBonus: referralBonus ?? this.referralBonus,
+      totalReferrals: totalReferrals ?? this.totalReferrals,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
+  }
+
+  /// Formatted or deterministically derived referral code for customer
+  String get effectiveReferralCode {
+    if (referralCode != null && referralCode!.trim().isNotEmpty) {
+      return referralCode!.trim().toUpperCase();
+    }
+    final cleanName = name.replaceAll(RegExp(r'[^a-zA-Z]'), '').toUpperCase();
+    final prefix = cleanName.isNotEmpty
+        ? (cleanName.length >= 4 ? cleanName.substring(0, 4) : cleanName)
+        : 'LUXE';
+    final cleanPhone = phone.replaceAll(RegExp(r'[^0-9]'), '');
+    final suffix = cleanPhone.length >= 4
+        ? cleanPhone.substring(cleanPhone.length - 4)
+        : '2026';
+    return 'LX-$prefix-$suffix';
   }
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -95,6 +127,28 @@ class UserModel {
       role: (json['role'] ?? 'customer').toString(),
       isProfileComplete: isProfileComplete,
       missingFields: missingFields,
+      referralCode: (json['referralCode'] ?? json['referral_code']) as String?,
+      referredBy: (json['referredBy'] ?? json['referred_by']) as String?,
+      referralBonus: (json['referralBonus'] ??
+              json['referral_bonus'] ??
+              json['bonusPoints']) is num
+          ? (json['referralBonus'] ??
+                  json['referral_bonus'] ??
+                  json['bonusPoints'])
+              .toInt()
+          : int.tryParse(
+              (json['referralBonus'] ??
+                      json['referral_bonus'] ??
+                      json['bonusPoints'])
+                  ?.toString() ??
+                  '',
+            ),
+      totalReferrals: (json['totalReferrals'] ?? json['total_referrals']) is num
+          ? (json['totalReferrals'] ?? json['total_referrals']).toInt()
+          : int.tryParse(
+              (json['totalReferrals'] ?? json['total_referrals'])?.toString() ??
+                  '',
+            ),
       createdAt: json['createdAt'] != null
           ? DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now()
           : DateTime.now(),
@@ -120,6 +174,10 @@ class UserModel {
       'role': role,
       'isProfileComplete': isProfileComplete,
       'missingFields': missingFields,
+      if (referralCode != null) 'referralCode': referralCode,
+      if (referredBy != null) 'referredBy': referredBy,
+      if (referralBonus != null) 'referralBonus': referralBonus,
+      if (totalReferrals != null) 'totalReferrals': totalReferrals,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };

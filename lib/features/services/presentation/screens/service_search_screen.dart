@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_typography.dart';
+import 'package:prop_crm/core/constants/app_typography.dart';
 
 class ServiceSearchScreen extends StatefulWidget {
   const ServiceSearchScreen({super.key});

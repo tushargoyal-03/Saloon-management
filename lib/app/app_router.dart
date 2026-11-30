@@ -48,9 +48,13 @@ import '../features/notifications/presentation/screens/notifications_screen.dart
 import '../features/services/presentation/screens/service_search_screen.dart';
 import '../features/subscriptions/presentation/screens/subscriptions_screen.dart';
 import '../features/loyalty/presentation/screens/loyalty_wallet_screen.dart';
+import '../features/referral/presentation/screens/referral_bonus_screen.dart';
 import '../features/waitlist/presentation/screens/waitlist_screen.dart';
 
 abstract class AppRouter {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.splash:
@@ -338,6 +342,12 @@ abstract class AppRouter {
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => const LoyaltyWalletScreen(),
+        );
+
+      case AppRoutes.referral:
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) => const ReferralBonusScreen(),
         );
 
       case AppRoutes.waitlist:

@@ -213,11 +213,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       setState(() => _isLoading = true);
 
                       try {
-                        debugPrint('[LOGIN UI] Login button pressed');
-                        debugPrint(
-                          '[LOGIN UI] Email: ${_emailController.text.trim()}',
-                        );
-
                         final authProvider = Provider.of<AuthProvider>(
                           context,
                           listen: false,
@@ -228,22 +223,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           _passwordController.text,
                         );
 
-                        debugPrint('[LOGIN UI] Success: $success');
-                        debugPrint(
-                          '[LOGIN UI] Error: ${authProvider.errorMessage}',
-                        );
-                        debugPrint(
-                          '[LOGIN UI] Profile incomplete: ${authProvider.isProfileIncomplete}',
-                        );
-
                         if (!context.mounted) return;
 
                         if (success) {
                           final nextRoute = authProvider.isProfileIncomplete
                               ? AppRoutes.completeProfile
                               : AppRoutes.mainNav;
-
-                          debugPrint('[LOGIN UI] Navigating to: $nextRoute');
 
                           Navigator.of(context).pushNamedAndRemoveUntil(
                             nextRoute,
@@ -256,7 +241,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
                         }
                       } catch (e, stackTrace) {
-                        debugPrint('[LOGIN UI] Exception: $e');
                         debugPrintStack(stackTrace: stackTrace);
 
                         if (!context.mounted) return;

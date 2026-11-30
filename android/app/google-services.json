@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "814901375982",
+    "project_id": "saloonmanagement-a76f7",
+    "storage_bucket": "saloonmanagement-a76f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814901375982:android:2cff099c464da4aa0914ff",
+        "android_client_info": {
+          "package_name": "com.servecraft.app.prop_crm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2sqD-OrXVjbroOZrUgxSSPTcwYxh4pJw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

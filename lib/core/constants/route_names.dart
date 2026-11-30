@@ -50,5 +50,6 @@ abstract class AppRoutes {
 
   static const String subscriptions = '/subscriptions';
   static const String loyaltyWallet = '/loyalty/wallet';
+  static const String referral = '/referral';
   static const String waitlist = '/waitlist';
 }

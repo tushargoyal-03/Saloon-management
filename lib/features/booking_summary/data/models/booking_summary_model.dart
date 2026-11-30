@@ -22,6 +22,9 @@ class BookingSummaryModel {
   final String? stylistName;
   final String? chairNumber;
   final String? productId;
+  final String? allergies;
+  final String? serviceDescription;
+  final String? previousProductUsage;
 
   const BookingSummaryModel({
     required this.service,
@@ -37,6 +40,9 @@ class BookingSummaryModel {
     this.stylistName,
     this.chairNumber,
     this.productId,
+    this.allergies,
+    this.serviceDescription,
+    this.previousProductUsage,
   });
 
   // Package and address are optional.
@@ -77,6 +83,12 @@ class BookingSummaryModel {
     bool clearChairNumber = false,
     String? productId,
     bool clearProductId = false,
+    String? allergies,
+    bool clearAllergies = false,
+    String? serviceDescription,
+    bool clearServiceDescription = false,
+    String? previousProductUsage,
+    bool clearPreviousProductUsage = false,
   }) {
     return BookingSummaryModel(
       service: service ?? this.service,
@@ -96,6 +108,13 @@ class BookingSummaryModel {
       stylistName: clearStylistName ? null : (stylistName ?? this.stylistName),
       chairNumber: clearChairNumber ? null : (chairNumber ?? this.chairNumber),
       productId: clearProductId ? null : (productId ?? this.productId),
+      allergies: clearAllergies ? null : (allergies ?? this.allergies),
+      serviceDescription: clearServiceDescription
+          ? null
+          : (serviceDescription ?? this.serviceDescription),
+      previousProductUsage: clearPreviousProductUsage
+          ? null
+          : (previousProductUsage ?? this.previousProductUsage),
     );
   }
 
@@ -147,6 +166,9 @@ class BookingSummaryModel {
       stylistName: json['stylistName'] as String?,
       chairNumber: json['chairNumber'] as String?,
       productId: json['productId'] as String?,
+      allergies: json['allergies'] as String?,
+      serviceDescription: json['serviceDescription'] as String?,
+      previousProductUsage: json['previousProductUsage'] as String?,
     );
   }
 
@@ -172,6 +194,11 @@ class BookingSummaryModel {
       if (stylistName != null) 'stylistName': stylistName,
       if (chairNumber != null) 'chairNumber': chairNumber,
       if (productId != null) 'productId': productId,
+      if (allergies != null) 'allergies': allergies,
+      if (serviceDescription != null)
+        'serviceDescription': serviceDescription,
+      if (previousProductUsage != null)
+        'previousProductUsage': previousProductUsage,
     };
   }
 
@@ -192,7 +219,10 @@ class BookingSummaryModel {
           stylistId == other.stylistId &&
           stylistName == other.stylistName &&
           chairNumber == other.chairNumber &&
-          productId == other.productId;
+          productId == other.productId &&
+          allergies == other.allergies &&
+          serviceDescription == other.serviceDescription &&
+          previousProductUsage == other.previousProductUsage;
 
   @override
   int get hashCode => Object.hash(
@@ -209,5 +239,8 @@ class BookingSummaryModel {
     stylistName,
     chairNumber,
     productId,
+    allergies,
+    serviceDescription,
+    previousProductUsage,
   );
 }

@@ -200,6 +200,19 @@ abstract class ApiConstants {
   static const String loyaltyHistory = '/api/customer/loyalty/history';
 
   // ============================================================
+  // 6b. REFERRALS & BONUS
+  // ============================================================
+
+  /// GET /api/customer/referrals/my-code
+  static const String referralInfo = '/api/customer/referrals/my-code';
+
+  /// POST /api/customer/referrals/apply
+  static const String applyReferralCode = '/api/customer/referrals/apply';
+
+  /// GET /api/customer/referrals/history
+  static const String referralHistory = '/api/customer/referrals/history';
+
+  // ============================================================
   // 7. COUPONS & PROMOTIONAL OFFERS
   // ============================================================
 

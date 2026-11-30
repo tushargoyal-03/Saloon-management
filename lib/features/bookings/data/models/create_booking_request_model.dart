@@ -15,6 +15,9 @@ class CreateBookingRequestModel {
   final String? notes;
   final String? transactionId;
   final String? paymentId;
+  final String? allergies;
+  final String? serviceDescription;
+  final String? previousProductUsage;
 
   const CreateBookingRequestModel({
     required this.branchId,
@@ -30,6 +33,9 @@ class CreateBookingRequestModel {
     this.notes,
     this.transactionId,
     this.paymentId,
+    this.allergies,
+    this.serviceDescription,
+    this.previousProductUsage,
   });
 
   static String normalizePaymentMethod(dynamic method) {
@@ -73,11 +79,39 @@ class CreateBookingRequestModel {
     String? notes,
     String? transactionId,
     String? paymentId,
+    String? allergies,
+    String? serviceDescription,
+    String? previousProductUsage,
   }) {
     final dateStr = summary.scheduledDate.date
         .toIso8601String()
         .split('T')
         .first;
+
+    final resolvedAllergies = allergies ?? summary.allergies;
+    final resolvedServiceDescription =
+        serviceDescription ?? summary.serviceDescription;
+    final resolvedProductUsage =
+        previousProductUsage ?? summary.previousProductUsage;
+
+    final noteParts = <String>[];
+    final baseNotes = notes ?? summary.specialInstructions;
+    if (baseNotes != null && baseNotes.trim().isNotEmpty) {
+      noteParts.add(baseNotes.trim());
+    }
+    if (resolvedAllergies != null && resolvedAllergies.trim().isNotEmpty) {
+      noteParts.add('Allergies/Skin Issues: ${resolvedAllergies.trim()}');
+    }
+    if (resolvedServiceDescription != null &&
+        resolvedServiceDescription.trim().isNotEmpty) {
+      noteParts.add('Service Description: ${resolvedServiceDescription.trim()}');
+    }
+    if (resolvedProductUsage != null &&
+        resolvedProductUsage.trim().isNotEmpty) {
+      noteParts.add('Previous Product Usage: ${resolvedProductUsage.trim()}');
+    }
+
+    final combinedNotes = noteParts.isNotEmpty ? noteParts.join('\n') : null;
 
     return CreateBookingRequestModel(
       branchId: branchId,
@@ -90,9 +124,12 @@ class CreateBookingRequestModel {
       stylistId: stylistId != 'any' ? stylistId : (summary.stylistId ?? 'any'),
       couponCode: couponCode ?? summary.appliedCoupon?.code,
       pointsRedeemed: pointsRedeemed,
-      notes: notes ?? summary.specialInstructions,
+      notes: combinedNotes,
       transactionId: transactionId,
       paymentId: paymentId,
+      allergies: resolvedAllergies,
+      serviceDescription: resolvedServiceDescription,
+      previousProductUsage: resolvedProductUsage,
     );
   }
 
@@ -111,6 +148,12 @@ class CreateBookingRequestModel {
     String? notes,
     String? transactionId,
     String? paymentId,
+    String? allergies,
+    bool clearAllergies = false,
+    String? serviceDescription,
+    bool clearServiceDescription = false,
+    String? previousProductUsage,
+    bool clearPreviousProductUsage = false,
   }) {
     return CreateBookingRequestModel(
       branchId: branchId ?? this.branchId,
@@ -126,6 +169,13 @@ class CreateBookingRequestModel {
       notes: notes ?? this.notes,
       transactionId: transactionId ?? this.transactionId,
       paymentId: paymentId ?? this.paymentId,
+      allergies: clearAllergies ? null : (allergies ?? this.allergies),
+      serviceDescription: clearServiceDescription
+          ? null
+          : (serviceDescription ?? this.serviceDescription),
+      previousProductUsage: clearPreviousProductUsage
+          ? null
+          : (previousProductUsage ?? this.previousProductUsage),
     );
   }
 
@@ -152,6 +202,9 @@ class CreateBookingRequestModel {
       notes: json['notes'] as String?,
       transactionId: (json['transactionId'] ?? json['txnId']) as String?,
       paymentId: json['paymentId'] as String?,
+      allergies: json['allergies'] as String?,
+      serviceDescription: json['serviceDescription'] as String?,
+      previousProductUsage: json['previousProductUsage'] as String?,
     );
   }
 
@@ -188,6 +241,13 @@ class CreateBookingRequestModel {
       if (pointsRedeemed != null && pointsRedeemed! > 0)
         'pointsRedeemed': pointsRedeemed,
       if (notes != null && notes!.trim().isNotEmpty) 'notes': notes,
+      if (allergies != null && allergies!.trim().isNotEmpty)
+        'allergies': allergies!.trim(),
+      if (serviceDescription != null && serviceDescription!.trim().isNotEmpty)
+        'serviceDescription': serviceDescription!.trim(),
+      if (previousProductUsage != null &&
+          previousProductUsage!.trim().isNotEmpty)
+        'previousProductUsage': previousProductUsage!.trim(),
       if (transactionId != null && transactionId!.trim().isNotEmpty) ...{
         'transactionId': transactionId!.trim(),
         'txnId': transactionId!.trim(),
@@ -212,7 +272,10 @@ class CreateBookingRequestModel {
           pointsRedeemed == other.pointsRedeemed &&
           notes == other.notes &&
           transactionId == other.transactionId &&
-          paymentId == other.paymentId;
+          paymentId == other.paymentId &&
+          allergies == other.allergies &&
+          serviceDescription == other.serviceDescription &&
+          previousProductUsage == other.previousProductUsage;
 
   @override
   int get hashCode => Object.hash(
@@ -228,5 +291,8 @@ class CreateBookingRequestModel {
     notes,
     transactionId,
     paymentId,
+    allergies,
+    serviceDescription,
+    previousProductUsage,
   );
 }

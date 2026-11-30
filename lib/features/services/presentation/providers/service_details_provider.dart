@@ -86,7 +86,18 @@ class ServiceDetailsProvider extends ChangeNotifier {
 
   // New: fetch products associated with this service.
 
-  Future<void> fetchProductsForService(String serviceId) async {
+  Future<void> fetchProductsForService(
+    String serviceId, {
+    bool forceRefresh = false,
+  }) async {
+    if (isProductsLoading) return;
+    if (!forceRefresh &&
+        _productsState.isSuccess &&
+        _productsState.data != null &&
+        service?.id == serviceId) {
+      return;
+    }
+
     debugPrint('[SERVICE PRODUCTS] Fetch started');
     debugPrint('[SERVICE PRODUCTS] Service ID: $serviceId');
 

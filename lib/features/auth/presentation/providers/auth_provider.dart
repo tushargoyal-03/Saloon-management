@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/services/notification_service.dart';
 import '../../data/models/aesthetic_preferences_request.dart';
 import '../../data/models/change_password_request.dart';
 import '../../data/models/forgot_password_request.dart';
@@ -67,6 +68,7 @@ class AuthProvider extends ChangeNotifier {
           _status = AuthStatus.profileIncomplete;
         } else {
           _status = AuthStatus.authenticated;
+          unawaited(NotificationService.instance.syncTokenWithBackend(repository));
         }
       }
     } catch (e) {
@@ -138,6 +140,7 @@ class AuthProvider extends ChangeNotifier {
 
       if (response.isProfileComplete && response.user.isProfileComplete) {
         _status = AuthStatus.authenticated;
+        unawaited(NotificationService.instance.syncTokenWithBackend(repository));
       } else {
         _status = AuthStatus.profileIncomplete;
       }
@@ -184,7 +187,7 @@ class AuthProvider extends ChangeNotifier {
 
   /// Reset Password with Token
   Future<bool> resetPassword({
-    required String resetToken,
+    String? resetToken,
     required String newPassword,
   }) async {
     _status = AuthStatus.loading;
@@ -193,7 +196,10 @@ class AuthProvider extends ChangeNotifier {
 
     try {
       final response = await repository.resetPassword(
-        ResetPasswordRequest(resetToken: resetToken, newPassword: newPassword),
+        ResetPasswordRequest(
+          resetToken: resetToken ?? '',
+          newPassword: newPassword,
+        ),
       );
 
       if (!response.success) {

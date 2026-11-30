@@ -16,9 +16,7 @@ class BranchProvider extends ChangeNotifier {
   BranchModel? _selectedBranch;
   String? _errorMessage;
 
-  BranchProvider({required this.repository, this.storageService}) {
-    loadBranches();
-  }
+  BranchProvider({required this.repository, this.storageService});
 
   ViewState<List<BranchModel>> get branchesState => _branchesState;
   List<BranchModel> get branches => _branchesState.data ?? [];
@@ -35,7 +33,19 @@ class BranchProvider extends ChangeNotifier {
     String? city,
     String? search,
     bool activeOnly = false,
+    bool forceRefresh = false,
   }) async {
+    if (isLoading) return;
+    if (!forceRefresh &&
+        _branchesState.isSuccess &&
+        branches.isNotEmpty &&
+        search == null &&
+        city == null &&
+        lat == null &&
+        lng == null) {
+      return;
+    }
+
     _branchesState = ViewState.loading();
     notifyListeners();
 

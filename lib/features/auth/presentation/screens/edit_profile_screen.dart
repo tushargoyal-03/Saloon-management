@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
@@ -289,6 +290,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               controller: _nameController,
               label: 'Full Name *',
               hint: 'Ananya Sharma',
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp("[a-zA-Z ]")),
+                LengthLimitingTextInputFormatter(50),
+              ],
             ),
             const SizedBox(height: 16),
 
@@ -298,6 +303,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               label: 'Email Address',
               hint: 'ananya.new@example.com',
               keyboardType: TextInputType.emailAddress,
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp("[a-zA-Z@.0-9 ]")),
+                LengthLimitingTextInputFormatter(100),
+              ],
             ),
             const SizedBox(height: 16),
 
@@ -308,6 +317,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               hint: '9876543210',
               keyboardType: TextInputType.phone,
               maxLength: 10,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             ),
             const SizedBox(height: 20),
 
@@ -411,18 +421,30 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               controller: _skinToneController,
               label: 'Skin Tone (Optional)',
               hint: 'e.g. Fair, Wheatish, Dusky',
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp("[a-zA-Z ]")),
+                LengthLimitingTextInputFormatter(20),
+              ],
             ),
             const SizedBox(height: 14),
             AppTextField(
               controller: _hairToneController,
               label: 'Hair Texture / Tone (Optional)',
               hint: 'e.g. Curly, Dry, Straight, Wavy',
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp("[a-zA-Z ]")),
+                LengthLimitingTextInputFormatter(30),
+              ],
             ),
             const SizedBox(height: 14),
             AppTextField(
               controller: _allergiesController,
               label: 'Allergies (Optional, comma-separated)',
               hint: 'e.g. ammonia, bleach, parabens',
+              inputFormatters: [
+                FilteringTextInputFormatter.allow(RegExp("[a-zA-Z ]")),
+                LengthLimitingTextInputFormatter(50),
+              ],
             ),
             const SizedBox(height: 24),
           ],
