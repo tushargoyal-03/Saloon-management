@@ -408,7 +408,6 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       ),
 
                       const SizedBox(height: 14),
-
                       _buildIncludedGrid(),
 
                       const SizedBox(height: 24),
@@ -618,6 +617,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
     ];
 
     return GridView.builder(
+      padding: EdgeInsets.zero,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: items.length,
@@ -629,7 +629,6 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
       ),
       itemBuilder: (context, index) {
         final item = items[index];
-
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
@@ -1115,7 +1114,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       'productId': provider.selectedProduct?.id,
                       'selectedProduct': provider.selectedProduct,
                       'branchId': selectedBranchId,
-                      'duration': service.durationInMinutes,
+                      'duration': provider.totalDurationMinutes,
                     },
                   );
                 },

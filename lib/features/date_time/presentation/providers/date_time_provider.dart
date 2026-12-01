@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../../../core/storage/storage_service.dart';
 import '../../data/models/service_date_model.dart';
 import '../../data/models/time_slot_model.dart';
@@ -186,12 +187,12 @@ class DateTimeProvider extends ChangeNotifier {
           await loadTimeSlots(targetDate.date);
         }
       }
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
 
       _datesState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 
@@ -289,11 +290,11 @@ class DateTimeProvider extends ChangeNotifier {
       debugPrint('LOAD TIME SLOTS ERROR: $e');
       debugPrint('$stackTrace');
 
-      final appError = ErrorHandler.handleError(e);
+      final failure = mapToAppFailure(e, stackTrace);
 
       _slotsState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 

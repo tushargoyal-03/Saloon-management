@@ -1,3 +1,5 @@
+import 'package:prop_crm/core/constants/api_constants.dart';
+
 class CategoryModel {
   final String id;
   final String name;
@@ -46,12 +48,25 @@ class CategoryModel {
   }
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {
+    final rawImage = json['image'] ??
+        json['imageUrl'] ??
+        json['coverImage'] ??
+        json['thumbnail'] ??
+        json['photo'] ??
+        (json['images'] is List && (json['images'] as List).isNotEmpty
+            ? (json['images'] as List).first
+            : null) ??
+        (json['photos'] is List && (json['photos'] as List).isNotEmpty
+            ? (json['photos'] as List).first
+            : null);
+    final parsedImage = ApiConstants.resolveImageUrl(rawImage);
+
     return CategoryModel(
       id: (json['_id'] ?? json['id'] ?? '').toString(),
       name: json['name'] as String? ?? '',
       slug: json['slug'] as String? ?? '',
       description: json['description'] as String? ?? '',
-      image: (json['image'] ?? json['imageUrl']) as String?,
+      image: parsedImage,
       icon: json['icon'] as String?,
       gender: json['gender'] as String? ?? 'all',
       isActive: json['active'] as bool? ?? json['isActive'] as bool? ?? true,

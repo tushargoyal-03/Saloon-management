@@ -52,52 +52,38 @@ class ReferralRemoteDataSourceImpl implements ReferralRemoteDataSource {
 
   @override
   Future<ApplyReferralResult> applyReferralCode(String code) async {
-    try {
-      final response = await apiClient.post<ApplyReferralResult>(
-        ApiConstants.applyReferralCode,
-        data: {'code': code.trim().toUpperCase()},
-        fromJson: (json) {
-          if (json is Map) {
-            return ApplyReferralResult.fromJson(Map<String, dynamic>.from(json));
-          }
-          return const ApplyReferralResult(
-            success: true,
-            message: 'Referral code applied! ₹100 discount added to your account.',
-            bonusPoints: 100,
-            discountAmount: 100.0,
+    final response = await apiClient.post<ApplyReferralResult>(
+      ApiConstants.applyReferralCode,
+      data: {'code': code.trim().toUpperCase()},
+      fromJson: (json) {
+        if (json is Map) {
+          return ApplyReferralResult.fromJson(
+            Map<String, dynamic>.from(json),
           );
-        },
-      );
-
-      if (response.data != null) {
-        return response.data!;
-      }
-    } catch (e) {
-      developer.log(
-        'Apply referral API returned error/mocking fallback: $e',
-        name: 'ReferralRemoteDataSource',
-      );
-      // If code is valid formatted string, return successful simulated credit
-      final normalized = code.trim().toUpperCase();
-      if (normalized.length >= 4) {
-        return ApplyReferralResult(
+        }
+        return const ApplyReferralResult(
           success: true,
-          message: 'Referral code $normalized verified! ₹100 welcome bonus applied.',
+          message:
+              'Referral code applied! ₹100 discount added to your account.',
           bonusPoints: 100,
           discountAmount: 100.0,
         );
-      }
-      return const ApplyReferralResult(
-        success: false,
-        message: 'Invalid referral code. Please check and try again.',
-      );
+      },
+    );
+
+    if (response.data != null) {
+      return response.data!;
     }
 
-    return const ApplyReferralResult(
-      success: true,
-      message: 'Referral code redeemed successfully!',
-      bonusPoints: 100,
-      discountAmount: 100.0,
+    return ApplyReferralResult(
+      success: response.isSuccess,
+      message: response.message.isNotEmpty
+          ? response.message
+          : (response.isSuccess
+                ? 'Referral code redeemed successfully!'
+                : 'Failed to apply referral code. Please try again.'),
+      bonusPoints: response.isSuccess ? 100 : 0,
+      discountAmount: response.isSuccess ? 100.0 : 0.0,
     );
   }
 
@@ -109,11 +95,19 @@ class ReferralRemoteDataSourceImpl implements ReferralRemoteDataSource {
         fromJson: (json) {
           if (json is Map && json['data'] is List) {
             return (json['data'] as List)
-                .map((e) => ReferralHistoryItem.fromJson(Map<String, dynamic>.from(e as Map)))
+                .map(
+                  (e) => ReferralHistoryItem.fromJson(
+                    Map<String, dynamic>.from(e as Map),
+                  ),
+                )
                 .toList();
           } else if (json is List) {
             return json
-                .map((e) => ReferralHistoryItem.fromJson(Map<String, dynamic>.from(e as Map)))
+                .map(
+                  (e) => ReferralHistoryItem.fromJson(
+                    Map<String, dynamic>.from(e as Map),
+                  ),
+                )
                 .toList();
           }
           return <ReferralHistoryItem>[];

@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:error_handling/error_handling.dart'
+    hide ApiClient, DioFactory, TimeoutException;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../config/app_config.dart';
 import '../constants/api_constants.dart';
@@ -549,4 +551,46 @@ class UnexpectedException extends ApiException {
     super.statusCode,
     super.details,
   });
+}
+
+extension ApiExceptionFailureMapper on ApiException {
+  AppFailure toFailure([StackTrace? stackTrace]) {
+    return switch (this) {
+      NetworkException() => NetworkFailure(message, stackTrace),
+      TimeoutException() => TimeoutFailure(message, stackTrace),
+      BadRequestException() => ServerFailure(
+        message,
+        statusCode: statusCode ?? 400,
+        stackTrace: stackTrace,
+        cause: this,
+      ),
+      UnauthorizedException() => UnauthorizedFailure(message, stackTrace),
+      ForbiddenException() => ForbiddenFailure(message, stackTrace),
+      NotFoundException() => NotFoundFailure(message, stackTrace),
+      ConflictException() => ConflictFailure(message, stackTrace),
+      ValidationException(:final fieldErrors) => ValidationFailure(
+        message,
+        statusCode: statusCode ?? 422,
+        fieldErrors: fieldErrors.isEmpty ? null : fieldErrors,
+        stackTrace: stackTrace,
+        cause: this,
+      ),
+      ServerException() => ServerFailure(
+        message,
+        statusCode: statusCode ?? 500,
+        stackTrace: stackTrace,
+        cause: this,
+      ),
+      _ => UnknownFailure(message, stackTrace).withContext(cause: this),
+    };
+  }
+}
+
+/// Maps any thrown [error] (including [ApiException], [DioException], or
+/// platform exceptions) into a typed [AppFailure] from `package:error_handling`.
+AppFailure mapToAppFailure(Object error, [StackTrace? stackTrace]) {
+  if (error is ApiException) {
+    return error.toFailure(stackTrace);
+  }
+  return ErrorMapper.from(error, stackTrace);
 }

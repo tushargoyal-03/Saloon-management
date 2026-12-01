@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 
 import '../../data/models/service_model.dart';
 import '../../data/models/service_package_model.dart';
@@ -73,11 +74,11 @@ class ServiceDetailsProvider extends ChangeNotifier {
       if (fetchedService.packages.isNotEmpty) {
         _selectedPackage = fetchedService.packages.first;
       }
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _serviceState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 
@@ -125,10 +126,10 @@ class ServiceDetailsProvider extends ChangeNotifier {
       debugPrint('[SERVICE PRODUCTS] ERROR: $e');
       debugPrintStack(stackTrace: stackTrace);
 
-      final appError = ErrorHandler.handleError(e);
+      final failure = mapToAppFailure(e, stackTrace);
       _productsState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 

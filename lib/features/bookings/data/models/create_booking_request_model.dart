@@ -120,7 +120,9 @@ class CreateBookingRequestModel {
       chairNumber: chairNumber ?? summary.chairNumber,
       paymentMethod: normalizePaymentMethod(paymentMethod),
       serviceId: summary.service.id,
-      productId: productId ?? summary.productId,
+      productId: (productId != null && productId.trim().isNotEmpty)
+          ? productId
+          : (summary.selectedProduct?.id ?? summary.productId),
       stylistId: stylistId != 'any' ? stylistId : (summary.stylistId ?? 'any'),
       couponCode: couponCode ?? summary.appliedCoupon?.code,
       pointsRedeemed: pointsRedeemed,
@@ -212,6 +214,9 @@ class CreateBookingRequestModel {
     final cartItem = <String, dynamic>{'serviceId': serviceId};
     if (stylistId.isNotEmpty && stylistId != 'any') {
       cartItem['stylist'] = stylistId;
+    }
+    if (productId != null && productId!.trim().isNotEmpty) {
+      cartItem['productId'] = productId!.trim();
     }
 
     final legacyItem = <String, dynamic>{

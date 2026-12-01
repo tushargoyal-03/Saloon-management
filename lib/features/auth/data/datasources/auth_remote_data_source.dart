@@ -337,13 +337,24 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       formData: formData,
       fromJson: (json) {
         if (json is Map<String, dynamic>) {
-          return (json['profilePhoto'] ??
+          final data = json['data'] is Map ? json['data'] as Map<String, dynamic> : json;
+          final raw = (data['profilePhoto'] ??
+                  data['photo'] ??
+                  data['imageUrl'] ??
+                  data['url'] ??
+                  data['image'] ??
+                  data['profileImage'] ??
+                  json['profilePhoto'] ??
                   json['photo'] ??
                   json['imageUrl'] ??
+                  json['url'] ??
+                  json['image'] ??
                   '')
               .toString();
+          return ApiConstants.resolveImageUrl(raw) ?? raw;
         }
-        return json.toString();
+        final raw = json.toString();
+        return ApiConstants.resolveImageUrl(raw) ?? raw;
       },
     );
 

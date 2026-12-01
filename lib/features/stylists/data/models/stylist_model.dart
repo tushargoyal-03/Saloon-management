@@ -1,3 +1,5 @@
+import 'package:prop_crm/core/constants/api_constants.dart';
+
 class StylistModel {
   final String id;
   final String name;
@@ -23,16 +25,26 @@ class StylistModel {
         ? rawSpecs.map((e) => e.toString()).toList()
         : <String>[];
 
-    final workPics = json['workPic'];
-    String? img;
+    final workPics = json['workPic'] ?? json['workPics'] ?? json['photos'];
+    String? rawImg;
     if (json['profileImage'] != null &&
         json['profileImage'].toString().isNotEmpty) {
-      img = json['profileImage'].toString();
+      rawImg = json['profileImage'].toString();
+    } else if (json['imageUrl'] != null &&
+        json['imageUrl'].toString().isNotEmpty) {
+      rawImg = json['imageUrl'].toString();
+    } else if (json['avatar'] != null &&
+        json['avatar'].toString().isNotEmpty) {
+      rawImg = json['avatar'].toString();
+    } else if (json['photo'] != null &&
+        json['photo'].toString().isNotEmpty) {
+      rawImg = json['photo'].toString();
     } else if (json['image'] != null && json['image'].toString().isNotEmpty) {
-      img = json['image'].toString();
+      rawImg = json['image'].toString();
     } else if (workPics is List && workPics.isNotEmpty) {
-      img = workPics.first.toString();
+      rawImg = workPics.first.toString();
     }
+    final parsedImg = ApiConstants.resolveImageUrl(rawImg);
 
     final rawRole = (json['role'] ?? 'Stylist').toString();
     final formattedRole = rawRole
@@ -49,7 +61,7 @@ class StylistModel {
       role: formattedRole,
       specializations: specs,
       rating: (json['rating'] as num?)?.toDouble() ?? 5.0,
-      imageUrl: img,
+      imageUrl: parsedImg,
       isAvailable: json['isAvailable'] as bool? ?? true,
     );
   }

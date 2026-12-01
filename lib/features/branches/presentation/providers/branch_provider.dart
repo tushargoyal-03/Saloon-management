@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import '../../../../core/base/view_state.dart';
-import '../../../../core/error/error_handler.dart';
+import '../../../../core/networking/api_client.dart' show mapToAppFailure;
 import '../../../../core/storage/storage_service.dart';
 import '../../data/models/branch_model.dart';
 import '../../data/models/chair_availability_model.dart';
@@ -77,13 +78,13 @@ class BranchProvider extends ChangeNotifier {
       }
 
       _errorMessage = null;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _branchesState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
-      _errorMessage = appError.message;
+      _errorMessage = failure.userMessage;
       _selectedBranch = null;
     }
 
@@ -143,8 +144,8 @@ class BranchProvider extends ChangeNotifier {
         timeSlot: timeSlot,
         duration: duration,
       );
-    } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+    } catch (e, st) {
+      _errorMessage = mapToAppFailure(e, st).userMessage;
       notifyListeners();
       return null;
     }

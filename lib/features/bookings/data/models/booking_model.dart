@@ -1,3 +1,4 @@
+import 'package:prop_crm/core/constants/api_constants.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/features/addresses/data/models/address_model.dart';
 import 'package:prop_crm/features/branches/data/models/branch_model.dart';
@@ -244,6 +245,7 @@ class BookingModel {
     String serviceName = 'Salon Service';
     String serviceCategory = '';
     String serviceDescription = '';
+    String? serviceImage;
     double servicePrice = 0.0;
     int? serviceDurationMinutes;
 
@@ -270,6 +272,7 @@ class BookingModel {
           serviceCategory = (sMap['categoryId'] ?? sMap['category'] ?? '')
               .toString();
           serviceDescription = (sMap['description'] ?? '').toString();
+          serviceImage = (sMap['imageUrl'] ?? sMap['image'] ?? sMap['coverImage'] ?? itemMap['imageUrl'] ?? itemMap['image'])?.toString();
           if (sMap['price'] is num) {
             servicePrice = (sMap['price'] as num).toDouble();
           }
@@ -282,12 +285,14 @@ class BookingModel {
           serviceName =
               (itemMap['serviceName'] ?? itemMap['name'] ?? serviceName)
                   .toString();
+          serviceImage = (itemMap['imageUrl'] ?? itemMap['image'])?.toString();
         } else if (itemMap['serviceId'] != null &&
             itemMap['serviceId'].toString().isNotEmpty) {
           serviceId = itemMap['serviceId'].toString();
           serviceName =
               (itemMap['serviceName'] ?? itemMap['name'] ?? serviceName)
                   .toString();
+          serviceImage = (itemMap['imageUrl'] ?? itemMap['image'])?.toString();
         }
 
         if (servicePrice == 0.0 && itemMap['price'] is num) {
@@ -308,6 +313,7 @@ class BookingModel {
         serviceCategory = (sMap['categoryId'] ?? sMap['category'] ?? '')
             .toString();
         serviceDescription = (sMap['description'] ?? '').toString();
+        serviceImage ??= (sMap['imageUrl'] ?? sMap['image'] ?? sMap['coverImage'])?.toString();
         if (sMap['price'] is num) {
           servicePrice = (sMap['price'] as num).toDouble();
         }
@@ -327,6 +333,7 @@ class BookingModel {
         serviceCategory = (sMap['categoryId'] ?? sMap['category'] ?? '')
             .toString();
         serviceDescription = (sMap['description'] ?? '').toString();
+        serviceImage ??= (sMap['imageUrl'] ?? sMap['image'] ?? sMap['coverImage'])?.toString();
         if (sMap['price'] is num) {
           servicePrice = (sMap['price'] as num).toDouble();
         }
@@ -345,6 +352,7 @@ class BookingModel {
     if (root['serviceName'] != null && serviceName == 'Salon Service') {
       serviceName = root['serviceName'].toString();
     }
+    serviceImage ??= (root['serviceImage'] ?? root['serviceImageUrl'] ?? root['image'] ?? root['imageUrl'])?.toString();
 
     // Branch extraction supporting nested object or ID
     BranchModel? branch;
@@ -376,6 +384,9 @@ class BookingModel {
         name: (root['branchName'] ?? 'Salon Branch').toString(),
         address: (root['branchAddress'] ?? '').toString(),
         phone: (root['branchPhone'] ?? '').toString(),
+        imageUrl: ApiConstants.resolveImageUrl(
+          root['branchImage'] ?? root['branchImageUrl'],
+        ),
       );
     }
 
@@ -416,6 +427,7 @@ class BookingModel {
       categoryId: serviceCategory,
       name: serviceName,
       description: serviceDescription,
+      image: ApiConstants.resolveImageUrl(serviceImage),
       startingPrice: servicePrice > 0 ? servicePrice : total,
       duration: durationMinutes != null ? '$durationMinutes mins' : '45 mins',
     );

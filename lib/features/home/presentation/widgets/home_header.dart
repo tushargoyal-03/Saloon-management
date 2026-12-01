@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
+import 'package:prop_crm/core/widgets/app_avatar.dart';
+import 'package:prop_crm/features/auth/presentation/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
 import '../providers/home_provider.dart';
 
@@ -11,6 +13,9 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final homeProvider = context.watch<HomeProvider>();
+
+    final authProvider = context.watch<AuthProvider>();
+    final user = authProvider.currentUser;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -118,27 +123,32 @@ class HomeHeader extends StatelessWidget {
         const SizedBox(width: 8),
 
         // Profile Icon Button
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: IconButton(
-            key: const Key('dashboard_profile_button'),
-            padding: EdgeInsets.zero,
-            icon: const Icon(
-              Icons.person_outline_rounded,
-              color: AppColors.textPrimary,
-              size: 20,
+        InkWell(
+          key: const Key('dashboard_profile_button'),
+          onTap: () {
+            Navigator.of(context).pushNamed(AppRoutes.profile);
+          },
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.border),
             ),
-            tooltip: 'Profile',
-            splashRadius: 20,
-            onPressed: () {
-              Navigator.of(context).pushNamed(AppRoutes.profile);
-            },
+            alignment: Alignment.center,
+            child: (user?.profileImage != null && user!.profileImage!.isNotEmpty)
+                ? AppAvatar(
+                    imageUrl: user.profileImage,
+                    name: user.name,
+                    radius: 16,
+                  )
+                : const Icon(
+                    Icons.person_outline_rounded,
+                    color: AppColors.textPrimary,
+                    size: 20,
+                  ),
           ),
         ),
       ],

@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../data/models/join_waitlist_response_model.dart';
 import '../../data/models/waitlist_entry_model.dart';
 import '../../domain/repositories/waitlist_repository.dart';
@@ -26,9 +27,9 @@ class WaitlistProvider extends ChangeNotifier {
     try {
       final data = await repository.getMyWaitlist();
       _waitlistState = ViewState.success(data);
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _waitlistState = ViewState.error(appError.message);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _waitlistState = ViewState.error(failure.userMessage);
     }
 
     notifyListeners();
@@ -54,9 +55,9 @@ class WaitlistProvider extends ChangeNotifier {
       _joinMessage = response.message;
       await loadMyWaitlist();
       return response;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _joinMessage = appError.message;
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _joinMessage = failure.userMessage;
       return null;
     } finally {
       _isJoining = false;

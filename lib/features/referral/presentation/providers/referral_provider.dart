@@ -1,4 +1,6 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../data/models/referral_model.dart';
 import '../../domain/repositories/referral_repository.dart';
 
@@ -31,8 +33,8 @@ class ReferralProvider extends ChangeNotifier {
       _referralInfo = info;
       final historyList = await repository.getReferralHistory();
       _history = historyList;
-    } catch (e) {
-      _errorMessage = 'Unable to load referral info';
+    } catch (e, st) {
+      _errorMessage = mapToAppFailure(e, st).userMessage;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -81,12 +83,13 @@ class ReferralProvider extends ChangeNotifier {
         _errorMessage = result.message;
       }
       return result;
-    } catch (e) {
-      const fail = ApplyReferralResult(
+    } catch (e, st) {
+      final message = mapToAppFailure(e, st).userMessage;
+      final fail = ApplyReferralResult(
         success: false,
-        message: 'Failed to apply referral code. Please try again.',
+        message: message,
       );
-      _errorMessage = fail.message;
+      _errorMessage = message;
       return fail;
     } finally {
       _isApplying = false;

@@ -15,9 +15,33 @@ class LoyaltyTransactionModel {
     required this.createdAt,
   });
 
-  bool get isEarn => type.toUpperCase() == 'EARN';
-  bool get isRedeem => type.toUpperCase() == 'REDEEM';
-  bool get isRefund => type.toUpperCase() == 'REFUND';
+  bool get isEarn {
+    final t = type.toUpperCase();
+    return t == 'EARN' ||
+        t == 'EARNED' ||
+        t == 'CREDIT' ||
+        t == 'CREDITED' ||
+        t == 'CASHBACK' ||
+        t == 'BONUS' ||
+        t == 'REFERRAL' ||
+        t == 'ADD';
+  }
+
+  bool get isRedeem {
+    final t = type.toUpperCase();
+    return t == 'REDEEM' ||
+        t == 'REDEEMED' ||
+        t == 'DEBIT' ||
+        t == 'DEBITED' ||
+        t == 'DEDUCT' ||
+        t == 'SPEND' ||
+        t == 'USED';
+  }
+
+  bool get isRefund {
+    final t = type.toUpperCase();
+    return t == 'REFUND' || t == 'REFUNDED' || t == 'REVERSAL' || t == 'REVERT';
+  }
 
   factory LoyaltyTransactionModel.fromJson(Map<String, dynamic> json) {
     return LoyaltyTransactionModel(

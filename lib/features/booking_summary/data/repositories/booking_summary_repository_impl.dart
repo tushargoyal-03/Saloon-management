@@ -3,6 +3,7 @@ import 'package:prop_crm/features/date_time/data/models/service_date_model.dart'
 import 'package:prop_crm/features/date_time/data/models/time_slot_model.dart';
 import 'package:prop_crm/features/services/data/models/service_model.dart';
 import 'package:prop_crm/features/services/data/models/service_package_model.dart';
+import 'package:prop_crm/features/services/data/models/service_products_response.dart';
 import '../../domain/repositories/booking_summary_repository.dart';
 import '../datasources/booking_summary_remote_data_source.dart';
 import '../models/booking_summary_model.dart';
@@ -20,6 +21,7 @@ class BookingSummaryRepositoryImpl implements BookingSummaryRepository {
     required AddressModel address,
     required ServiceDateModel date,
     required TimeSlotModel timeSlot,
+    ConsumableProduct? selectedProduct,
     double discount = 0.0,
     double taxRate = PricingBreakdown.defaultTaxRate,
   }) async {
@@ -29,6 +31,7 @@ class BookingSummaryRepositoryImpl implements BookingSummaryRepository {
       address: address,
       date: date,
       timeSlot: timeSlot,
+      selectedProduct: selectedProduct,
       discount: discount,
       taxRate: taxRate,
     );

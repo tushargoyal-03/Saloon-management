@@ -1,4 +1,6 @@
+import 'package:error_handling/error_handling.dart' hide ApiClient, DioFactory;
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
 import 'core/services/notification_service.dart';
@@ -60,167 +62,203 @@ import 'features/referral/data/datasources/referral_remote_data_source.dart';
 import 'features/referral/data/repositories/referral_repository_impl.dart';
 import 'features/referral/domain/repositories/referral_repository.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+Future<void> main() async {
+  late SharedPrefsStorageService storageService;
+  late AuthRepository authRepository;
+  late BranchRepository branchRepository;
+  late CategoryRepository categoryRepository;
+  late ServiceRepositoryImpl serviceRepository;
+  late HomeRepository homeRepository;
+  late AddressRepository addressRepository;
+  late DateTimeRepository dateTimeRepository;
+  late CouponRepository couponRepository;
+  late BookingSummaryRepository bookingSummaryRepository;
+  late PaymentRepository paymentRepository;
+  late BookingRepository bookingRepository;
+  late SubscriptionRepository subscriptionRepository;
+  late LoyaltyRepository loyaltyRepository;
+  late WaitlistRepository waitlistRepository;
+  late NotificationRepository notificationRepository;
+  late StylistRepository stylistRepository;
+  late ReferralRepository referralRepository;
 
-  // Initialize Firebase
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await ErrorKit.bootstrap(
+    config: ErrorKitConfig(
+      initSteps: [
+        () async {
+          // Initialize Firebase
+          await Firebase.initializeApp(
+            options: DefaultFirebaseOptions.currentPlatform,
+          );
 
-  // 1. Initialize environment configuration
-  AppConfig.initialize(
-    config: const AppConfig(
-      environment: AppEnvironment.development,
-      appName: 'Luxe Salon & Spa',
-      appVersion: '1.0.0',
-      apiBaseUrl: ApiConstants.defaultBaseUrl,
-      enableLogging: true,
-      enablePromoOffers: true,
+          // 1. Initialize environment configuration
+          AppConfig.initialize(
+            config: const AppConfig(
+              environment: AppEnvironment.development,
+              appName: 'Luxe Salon & Spa',
+              appVersion: '1.0.0',
+              apiBaseUrl: ApiConstants.defaultBaseUrl,
+              enableLogging: true,
+              enablePromoOffers: true,
+            ),
+          );
+
+          // 2. Initialize local storage
+          storageService = SharedPrefsStorageService();
+          await storageService.init();
+        },
+      ],
+      onAfterInit: () async {
+        // 3. Initialize network client and API service
+        final apiClient = ApiClient.create(
+          storageService: storageService,
+          onUnauthorized: () {
+            storageService.remove(StorageKeys.authToken);
+            storageService.remove(StorageKeys.refreshToken);
+            storageService.remove(StorageKeys.userId);
+            storageService.remove(StorageKeys.userPhone);
+            storageService.remove(StorageKeys.isProfileComplete);
+            storageService.remove(StorageKeys.userCachedJson);
+          },
+        );
+
+        // 4. Initialize Data Sources & Repositories
+        final AuthRemoteDataSource authRemoteDataSource =
+            AuthRemoteDataSourceImpl(
+              apiService: apiClient,
+              storageService: storageService,
+            );
+        authRepository = AuthRepositoryImpl(
+          remoteDataSource: authRemoteDataSource,
+          storageService: storageService,
+        );
+
+        final BranchRemoteDataSource branchRemoteDataSource =
+            BranchRemoteDataSourceImpl(apiService: apiClient);
+        branchRepository = BranchRepositoryImpl(
+          remoteDataSource: branchRemoteDataSource,
+        );
+
+        final CategoryRemoteDataSource categoryRemoteDataSource =
+            CategoryRemoteDataSourceImpl(apiService: apiClient);
+        categoryRepository = CategoryRepositoryImpl(
+          remoteDataSource: categoryRemoteDataSource,
+        );
+
+        final ServiceRemoteDataSource serviceRemoteDataSource =
+            ServiceRemoteDataSourceImpl(apiService: apiClient);
+
+        serviceRepository = ServiceRepositoryImpl(
+          remoteDataSource: serviceRemoteDataSource,
+          productsRemoteDataSource: ServiceProductsRemoteDataSourceImpl(
+            apiService: apiClient,
+          ),
+        );
+
+        final HomeRemoteDataSource homeRemoteDataSource =
+            HomeRemoteDataSourceImpl(apiService: apiClient);
+        homeRepository = HomeRepositoryImpl(
+          remoteDataSource: homeRemoteDataSource,
+        );
+
+        final AddressRemoteDataSource addressRemoteDataSource =
+            AddressRemoteDataSourceImpl(apiService: apiClient);
+        addressRepository = AddressRepositoryImpl(
+          remoteDataSource: addressRemoteDataSource,
+        );
+
+        final DateTimeRemoteDataSource dateTimeRemoteDataSource =
+            DateTimeRemoteDataSourceImpl(apiService: apiClient);
+        dateTimeRepository = DateTimeRepositoryImpl(
+          remoteDataSource: dateTimeRemoteDataSource,
+        );
+
+        final CouponRemoteDataSource couponRemoteDataSource =
+            CouponRemoteDataSourceImpl(apiClient: apiClient);
+        couponRepository = CouponRepositoryImpl(
+          remoteDataSource: couponRemoteDataSource,
+        );
+
+        final BookingSummaryRemoteDataSource bookingSummaryRemoteDataSource =
+            BookingSummaryRemoteDataSourceImpl(apiService: apiClient);
+        bookingSummaryRepository = BookingSummaryRepositoryImpl(
+          remoteDataSource: bookingSummaryRemoteDataSource,
+        );
+
+        final PaymentRemoteDataSource paymentRemoteDataSource =
+            PaymentRemoteDataSourceImpl(apiService: apiClient);
+        paymentRepository = PaymentRepositoryImpl(
+          remoteDataSource: paymentRemoteDataSource,
+        );
+
+        final BookingRemoteDataSource bookingRemoteDataSource =
+            BookingRemoteDataSourceImpl(apiService: apiClient);
+        bookingRepository = BookingRepositoryImpl(
+          remoteDataSource: bookingRemoteDataSource,
+        );
+
+        final SubscriptionRemoteDataSource subscriptionRemoteDataSource =
+            SubscriptionRemoteDataSourceImpl(apiClient: apiClient);
+        subscriptionRepository = SubscriptionRepositoryImpl(
+          remoteDataSource: subscriptionRemoteDataSource,
+        );
+
+        final LoyaltyRemoteDataSource loyaltyRemoteDataSource =
+            LoyaltyRemoteDataSourceImpl(apiService: apiClient);
+        loyaltyRepository = LoyaltyRepositoryImpl(
+          remoteDataSource: loyaltyRemoteDataSource,
+        );
+
+        final WaitlistRemoteDataSource waitlistRemoteDataSource =
+            WaitlistRemoteDataSourceImpl(apiClient: apiClient);
+        waitlistRepository = WaitlistRepositoryImpl(
+          remoteDataSource: waitlistRemoteDataSource,
+        );
+
+        final NotificationRemoteDataSource notificationRemoteDataSource =
+            NotificationRemoteDataSourceImpl(apiClient: apiClient);
+        notificationRepository = NotificationRepositoryImpl(
+          remoteDataSource: notificationRemoteDataSource,
+        );
+
+        final StylistRemoteDataSource stylistRemoteDataSource =
+            StylistRemoteDataSourceImpl(apiClient: apiClient);
+        stylistRepository = StylistRepositoryImpl(
+          remoteDataSource: stylistRemoteDataSource,
+        );
+
+        final ReferralRemoteDataSource referralRemoteDataSource =
+            ReferralRemoteDataSourceImpl(apiClient: apiClient);
+        referralRepository = ReferralRepositoryImpl(
+          remoteDataSource: referralRemoteDataSource,
+        );
+
+        // 5. Initialize Push & Local Notification Service
+        await NotificationService.initialize(
+          storageService: storageService,
+          authRepository: authRepository,
+        );
+      },
+      logger: (failure) async {
+        try {
+          if (Firebase.apps.isNotEmpty) {
+            await FirebaseCrashlytics.instance.recordError(
+              failure.cause ?? failure,
+              failure.stackTrace,
+              reason: failure.message,
+              information: [
+                if (failure.correlationId != null)
+                  'corr=${failure.correlationId}',
+                if (failure.statusCode != null) 'status=${failure.statusCode}',
+              ],
+            );
+          }
+        } catch (_) {
+          // Ignore Crashlytics errors during early bootstrap.
+        }
+      },
     ),
-  );
-
-  // 2. Initialize local storage
-  final storageService = SharedPrefsStorageService();
-  await storageService.init();
-
-  // 3. Initialize network client and API service
-  final apiClient = ApiClient.create(
-    storageService: storageService,
-    onUnauthorized: () {
-      storageService.remove(StorageKeys.authToken);
-      storageService.remove(StorageKeys.refreshToken);
-      storageService.remove(StorageKeys.userId);
-      storageService.remove(StorageKeys.userPhone);
-      storageService.remove(StorageKeys.isProfileComplete);
-      storageService.remove(StorageKeys.userCachedJson);
-    },
-  );
-
-  // 4. Initialize Data Sources & Repositories
-  final AuthRemoteDataSource authRemoteDataSource = AuthRemoteDataSourceImpl(
-    apiService: apiClient,
-    storageService: storageService,
-  );
-  final AuthRepository authRepository = AuthRepositoryImpl(
-    remoteDataSource: authRemoteDataSource,
-    storageService: storageService,
-  );
-
-  final BranchRemoteDataSource branchRemoteDataSource =
-      BranchRemoteDataSourceImpl(apiService: apiClient);
-  final BranchRepository branchRepository = BranchRepositoryImpl(
-    remoteDataSource: branchRemoteDataSource,
-  );
-
-  final CategoryRemoteDataSource categoryRemoteDataSource =
-      CategoryRemoteDataSourceImpl(apiService: apiClient);
-  final CategoryRepository categoryRepository = CategoryRepositoryImpl(
-    remoteDataSource: categoryRemoteDataSource,
-  );
-
-  final ServiceRemoteDataSource serviceRemoteDataSource =
-      ServiceRemoteDataSourceImpl(apiService: apiClient);
-
-  final serviceRepository = ServiceRepositoryImpl(
-    remoteDataSource: serviceRemoteDataSource,
-    productsRemoteDataSource: ServiceProductsRemoteDataSourceImpl(
-      apiService: apiClient,
-    ),
-  );
-
-  final HomeRemoteDataSource homeRemoteDataSource = MockHomeRemoteDataSource(
-    categoryDataSource: categoryRemoteDataSource,
-    serviceDataSource: serviceRemoteDataSource,
-  );
-  final HomeRepository homeRepository = HomeRepositoryImpl(
-    remoteDataSource: homeRemoteDataSource,
-  );
-
-  final AddressRemoteDataSource addressRemoteDataSource =
-      AddressRemoteDataSourceImpl(apiService: apiClient);
-  final AddressRepository addressRepository = AddressRepositoryImpl(
-    remoteDataSource: addressRemoteDataSource,
-  );
-
-  final DateTimeRemoteDataSource dateTimeRemoteDataSource =
-      DateTimeRemoteDataSourceImpl(apiService: apiClient);
-  final DateTimeRepository dateTimeRepository = DateTimeRepositoryImpl(
-    remoteDataSource: dateTimeRemoteDataSource,
-  );
-
-  final CouponRemoteDataSource couponRemoteDataSource =
-      CouponRemoteDataSourceImpl(apiClient: apiClient);
-  final CouponRepository couponRepository = CouponRepositoryImpl(
-    remoteDataSource: couponRemoteDataSource,
-  );
-
-  final BookingSummaryRemoteDataSource bookingSummaryRemoteDataSource =
-      BookingSummaryRemoteDataSourceImpl(apiService: apiClient);
-  final BookingSummaryRepository bookingSummaryRepository =
-      BookingSummaryRepositoryImpl(
-        remoteDataSource: bookingSummaryRemoteDataSource,
-      );
-
-  final PaymentRemoteDataSource paymentRemoteDataSource =
-      PaymentRemoteDataSourceImpl(apiService: apiClient);
-  final PaymentRepository paymentRepository = PaymentRepositoryImpl(
-    remoteDataSource: paymentRemoteDataSource,
-  );
-
-  final BookingRemoteDataSource bookingRemoteDataSource =
-      BookingRemoteDataSourceImpl(apiService: apiClient);
-  final BookingRepository bookingRepository = BookingRepositoryImpl(
-    remoteDataSource: bookingRemoteDataSource,
-  );
-
-  final SubscriptionRemoteDataSource subscriptionRemoteDataSource =
-      SubscriptionRemoteDataSourceImpl(apiClient: apiClient);
-  final SubscriptionRepository subscriptionRepository =
-      SubscriptionRepositoryImpl(
-        remoteDataSource: subscriptionRemoteDataSource,
-      );
-
-  final LoyaltyRemoteDataSource loyaltyRemoteDataSource =
-      LoyaltyRemoteDataSourceImpl(apiService: apiClient);
-  final LoyaltyRepository loyaltyRepository = LoyaltyRepositoryImpl(
-    remoteDataSource: loyaltyRemoteDataSource,
-  );
-
-  final WaitlistRemoteDataSource waitlistRemoteDataSource =
-      WaitlistRemoteDataSourceImpl(apiClient: apiClient);
-  final WaitlistRepository waitlistRepository = WaitlistRepositoryImpl(
-    remoteDataSource: waitlistRemoteDataSource,
-  );
-
-  final NotificationRemoteDataSource notificationRemoteDataSource =
-      NotificationRemoteDataSourceImpl(apiClient: apiClient);
-  final NotificationRepository notificationRepository =
-      NotificationRepositoryImpl(
-        remoteDataSource: notificationRemoteDataSource,
-      );
-
-  final StylistRemoteDataSource stylistRemoteDataSource =
-      StylistRemoteDataSourceImpl(apiClient: apiClient);
-  final StylistRepository stylistRepository = StylistRepositoryImpl(
-    remoteDataSource: stylistRemoteDataSource,
-  );
-
-  final ReferralRemoteDataSource referralRemoteDataSource =
-      ReferralRemoteDataSourceImpl(apiClient: apiClient);
-  final ReferralRepository referralRepository = ReferralRepositoryImpl(
-    remoteDataSource: referralRemoteDataSource,
-  );
-
-  // 5. Initialize Push & Local Notification Service
-  await NotificationService.initialize(
-    storageService: storageService,
-    authRepository: authRepository,
-  );
-
-  // 6. Launch application
-  runApp(
-    ServeCraftApp(
+    appBuilder: () => ServeCraftApp(
       storageService: storageService,
       authRepository: authRepository,
       branchRepository: branchRepository,

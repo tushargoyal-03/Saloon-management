@@ -8,6 +8,7 @@ import 'package:prop_crm/features/date_time/data/models/service_date_model.dart'
 import 'package:prop_crm/features/date_time/data/models/time_slot_model.dart';
 import 'package:prop_crm/features/payment/data/models/payment_method_model.dart';
 import 'package:prop_crm/features/services/data/models/service_model.dart';
+import 'package:prop_crm/features/services/data/models/service_products_response.dart';
 
 void main() {
   group('CreateBookingRequestModel & BookingSummaryModel Tests', () {
@@ -138,6 +139,53 @@ void main() {
         expect(json['notes'], request.notes);
         expect(json['branchId'], 'branch_999');
         expect(json['paymentMethod'], 'cash');
+      },
+    );
+
+    test(
+      'PricingBreakdown and CreateBookingRequestModel preserve selectedProduct price and productId',
+      () {
+        const product = ConsumableProduct(
+          id: 'prod_loreal',
+          name: 'Loreal Xtenso',
+          brand: 'Loreal',
+          description: 'Hair',
+          addedPrice: 400.0,
+          addedDuration: 15,
+          price: 400.0,
+        );
+
+        final calcPricing = PricingBreakdown.calculate(
+          packagePrice: 1800.0,
+          productAddonPrice: product.addedPrice,
+        );
+        expect(calcPricing.packagePrice, 1800.0);
+        expect(calcPricing.productAddonPrice, 400.0);
+        expect(calcPricing.totalAmount, 2200.0);
+
+        final summary = BookingSummaryModel(
+          service: service,
+          address: address,
+          branch: branch,
+          scheduledDate: scheduledDate,
+          timeSlot: timeSlot,
+          pricing: calcPricing,
+          productId: product.id,
+          selectedProduct: product,
+        );
+
+        final paymentMethod = PaymentMethodModel.fromDynamic('online');
+        final request = CreateBookingRequestModel.fromSummaryAndPayment(
+          summary: summary,
+          paymentMethod: paymentMethod,
+          branchId: branch.id,
+          productId: '',
+        );
+
+        expect(request.productId, 'prod_loreal');
+        final json = request.toJson();
+        expect((json['cartItems'] as List).first['productId'], 'prod_loreal');
+        expect((json['items'] as List).first['productId'], 'prod_loreal');
       },
     );
   });

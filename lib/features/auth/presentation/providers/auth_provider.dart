@@ -1,6 +1,7 @@
 import 'dart:async';
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import 'package:prop_crm/core/services/notification_service.dart';
 import '../../data/models/aesthetic_preferences_request.dart';
 import '../../data/models/change_password_request.dart';
@@ -72,7 +73,7 @@ class AuthProvider extends ChangeNotifier {
         }
       }
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.unauthenticated;
       _currentUser = null;
     }
@@ -114,7 +115,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -148,7 +149,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -178,7 +179,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -214,7 +215,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -245,7 +246,7 @@ class AuthProvider extends ChangeNotifier {
       }
       throw Exception('Failed to update password');
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -287,7 +288,7 @@ class AuthProvider extends ChangeNotifier {
       debugPrint('PROFILE UPDATE [Provider] Failed: $e');
       debugPrintStack(stackTrace: stackTrace);
 
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -309,7 +310,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return true;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;
@@ -326,7 +327,7 @@ class AuthProvider extends ChangeNotifier {
       }
       return url;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       notifyListeners();
       return null;
     }
@@ -355,7 +356,7 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return success;
     } catch (e) {
-      _errorMessage = ErrorHandler.handleError(e).message;
+      _errorMessage = mapToAppFailure(e).userMessage;
       _status = AuthStatus.error;
       notifyListeners();
       return false;

@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
 import '../../data/models/aesthetic_preferences_request.dart';
@@ -233,33 +234,40 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             Center(
               child: Stack(
                 children: [
-                  CircleAvatar(
-                    radius: 46,
-                    backgroundColor: AppColors.primaryLight,
-                    backgroundImage: _selectedImageFile != null && !kIsWeb
-                        ? FileImage(_selectedImageFile!) as ImageProvider
-                        : (user?.profileImage != null &&
-                              user!.profileImage!.startsWith('http'))
-                        ? NetworkImage(user.profileImage!)
-                        : null,
-                    child:
-                        (_selectedImageFile == null &&
-                            (user?.profileImage == null ||
-                                !user!.profileImage!.startsWith('http')))
-                        ? (_isUploadingPhoto
-                              ? const CircularProgressIndicator()
-                              : Text(
-                                  _nameController.text.isNotEmpty
-                                      ? _nameController.text
-                                            .substring(0, 1)
-                                            .toUpperCase()
-                                      : 'A',
-                                  style: AppTypography.displayMedium.copyWith(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ))
-                        : null,
+                  Builder(
+                    builder: (context) {
+                      final imageProvider = _selectedImageFile != null && !kIsWeb
+                          ? FileImage(_selectedImageFile!) as ImageProvider
+                          : AppNetworkImage.provider(user?.profileImage);
+
+                      return CircleAvatar(
+                        radius: 46,
+                        backgroundColor: AppColors.primaryLight,
+                        backgroundImage: imageProvider,
+                        child: _isUploadingPhoto
+                            ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: AppColors.primary,
+                                ),
+                              )
+                            : (imageProvider == null
+                                ? Text(
+                                    _nameController.text.isNotEmpty
+                                        ? _nameController.text
+                                              .substring(0, 1)
+                                              .toUpperCase()
+                                        : 'A',
+                                    style: AppTypography.displayMedium.copyWith(
+                                      color: AppColors.primary,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  )
+                                : null),
+                      );
+                    },
                   ),
                   Positioned(
                     bottom: 0,

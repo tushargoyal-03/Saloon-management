@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show BadRequestException;
 import 'package:prop_crm/features/auth/data/models/user_model.dart';
 import 'package:prop_crm/features/referral/data/models/referral_model.dart';
 import 'package:prop_crm/features/referral/domain/repositories/referral_repository.dart';
@@ -24,8 +25,13 @@ class MockReferralRepository implements ReferralRepository {
     );
   }
 
+  Object? throwOnApply;
+
   @override
   Future<ApplyReferralResult> applyReferralCode(String code) async {
+    if (throwOnApply != null) {
+      throw throwOnApply!;
+    }
     if (code == 'INVALID') {
       return const ApplyReferralResult(
         success: false,
@@ -203,5 +209,24 @@ void main() {
       expect(provider.referralInfo?.referredBy, equals('FRIEND-2026'));
       expect(provider.successMessage, isNotNull);
     });
+
+    test(
+      'surfaces backend ApiException message through mapToAppFailure when applyReferralCode throws',
+      () async {
+        const apiMessage =
+            'Referral codes can only be applied before your first completed appointment.';
+        repository.throwOnApply = const BadRequestException(message: apiMessage);
+
+        final result = await provider.applyReferralCode(
+          code: 'FRIEND-2026',
+          userOwnCode: 'LX-USER-111',
+        );
+
+        expect(result.success, isFalse);
+        expect(result.message, equals(apiMessage));
+        expect(provider.errorMessage, equals(apiMessage));
+        expect(provider.isApplying, isFalse);
+      },
+    );
   });
 }

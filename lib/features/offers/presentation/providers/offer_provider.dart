@@ -1,5 +1,6 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import 'package:prop_crm/core/utilities/formatters.dart';
 import '../../data/models/coupon_model.dart';
 import '../../data/models/validate_coupon_response_model.dart';
@@ -40,8 +41,8 @@ class OfferProvider extends ChangeNotifier {
 
     try {
       _offers = await repository.getCoupons(branchId: branchId);
-    } catch (e) {
-      _error = ErrorHandler.handleError(e).message;
+    } catch (e, st) {
+      _error = mapToAppFailure(e, st).userMessage;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -111,8 +112,8 @@ class OfferProvider extends ChangeNotifier {
       _appliedCoupon = match;
 
       return result;
-    } catch (e) {
-      _couponError = ErrorHandler.handleError(e).message;
+    } catch (e, st) {
+      _couponError = mapToAppFailure(e, st).userMessage;
       _appliedCoupon = null;
       _validationResult = null;
       return null;

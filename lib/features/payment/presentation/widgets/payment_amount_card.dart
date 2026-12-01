@@ -22,6 +22,7 @@ class PaymentAmountCard extends StatelessWidget {
       borderRadius: 14,
       padding: const EdgeInsets.all(18.0),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(

@@ -12,6 +12,11 @@ dependencies:
   flutter:
     sdk: flutter
 
+  error_handling:
+    git:
+      url: https://github.com/tushargoyal-03/App-Error-Handler.git
+      ref: main 
+
   # State Management
   provider: ^6.1.2
 

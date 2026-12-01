@@ -1,5 +1,6 @@
 class PricingBreakdown {
   final double packagePrice;
+  final double productAddonPrice;
   final double discount;
   final double taxRate;
   final double taxAmount;
@@ -7,6 +8,7 @@ class PricingBreakdown {
 
   const PricingBreakdown({
     required this.packagePrice,
+    this.productAddonPrice = 0.0,
     required this.discount,
     required this.taxRate,
     required this.taxAmount,
@@ -22,30 +24,23 @@ class PricingBreakdown {
   /// Calculates pricing with exact integer rupee precision to eliminate floating-point inaccuracies
   factory PricingBreakdown.calculate({
     required double packagePrice,
+    double productAddonPrice = 0.0,
     double discount = 0.0,
     double taxRate = defaultTaxRate,
   }) {
-    // 1. Sanitize inputs to 2 decimal places to avoid IEEE 754 precision issues
     final cleanPackagePrice = (packagePrice * 100).round() / 100.0;
+    final cleanProductPrice = (productAddonPrice * 100).round() / 100.0;
     final cleanDiscount = (discount * 100).round() / 100.0;
 
-    // 2. Compute taxable amount
-    final taxableAmount = (cleanPackagePrice - cleanDiscount > 0)
-        ? (cleanPackagePrice - cleanDiscount)
-        : 0.0;
-
-    // 3. Compute tax amount and round to the nearest whole rupee for consumer-facing INR
-    final calculatedTax = taxableAmount * taxRate;
-    final roundedTax = calculatedTax.roundToDouble();
-
-    // 4. Compute final total: package price - discount + tax
-    final calculatedTotal = cleanPackagePrice - cleanDiscount + roundedTax;
-    final cleanTotal = calculatedTotal > 0
-        ? calculatedTotal.roundToDouble()
-        : 0.0;
+    final subtotal = cleanPackagePrice + cleanProductPrice;
+    final taxableAmount = (subtotal - cleanDiscount > 0) ? (subtotal - cleanDiscount) : 0.0;
+    final roundedTax = (taxableAmount * taxRate).roundToDouble();
+    final calculatedTotal = subtotal - cleanDiscount + roundedTax;
+    final cleanTotal = calculatedTotal > 0 ? calculatedTotal.roundToDouble() : 0.0;
 
     return PricingBreakdown(
       packagePrice: cleanPackagePrice.roundToDouble(),
+      productAddonPrice: cleanProductPrice.roundToDouble(),
       discount: cleanDiscount.roundToDouble(),
       taxRate: taxRate,
       taxAmount: roundedTax,
@@ -55,6 +50,7 @@ class PricingBreakdown {
 
   PricingBreakdown copyWith({
     double? packagePrice,
+    double? productAddonPrice,
     double? discount,
     double? taxRate,
     double? taxAmount,
@@ -62,6 +58,7 @@ class PricingBreakdown {
   }) {
     return PricingBreakdown(
       packagePrice: packagePrice ?? this.packagePrice,
+      productAddonPrice: productAddonPrice ?? this.productAddonPrice,
       discount: discount ?? this.discount,
       taxRate: taxRate ?? this.taxRate,
       taxAmount: taxAmount ?? this.taxAmount,
@@ -72,6 +69,7 @@ class PricingBreakdown {
   factory PricingBreakdown.fromJson(Map<String, dynamic> json) {
     return PricingBreakdown(
       packagePrice: (json['packagePrice'] as num?)?.toDouble() ?? 0.0,
+      productAddonPrice: (json['productAddonPrice'] as num?)?.toDouble() ?? 0.0,
       discount: (json['discount'] as num?)?.toDouble() ?? 0.0,
       taxRate: (json['taxRate'] as num?)?.toDouble() ?? defaultTaxRate,
       taxAmount: (json['taxAmount'] as num?)?.toDouble() ?? 0.0,
@@ -82,6 +80,7 @@ class PricingBreakdown {
   Map<String, dynamic> toJson() {
     return {
       'packagePrice': packagePrice,
+      if (productAddonPrice > 0) 'productAddonPrice': productAddonPrice,
       'discount': discount,
       'taxRate': taxRate,
       'taxAmount': taxAmount,
@@ -95,6 +94,7 @@ class PricingBreakdown {
       other is PricingBreakdown &&
           runtimeType == other.runtimeType &&
           packagePrice == other.packagePrice &&
+          productAddonPrice == other.productAddonPrice &&
           discount == other.discount &&
           taxRate == other.taxRate &&
           taxAmount == other.taxAmount &&
@@ -103,6 +103,7 @@ class PricingBreakdown {
   @override
   int get hashCode =>
       packagePrice.hashCode ^
+      productAddonPrice.hashCode ^
       discount.hashCode ^
       taxRate.hashCode ^
       taxAmount.hashCode ^

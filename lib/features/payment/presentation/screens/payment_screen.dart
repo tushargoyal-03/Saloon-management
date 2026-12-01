@@ -114,9 +114,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      isDismissible: !bookingProvider.isCreating &&
+      isDismissible:
+          !bookingProvider.isCreating &&
           !paymentProvider.createPaymentState.isLoading,
-      enableDrag: !bookingProvider.isCreating &&
+      enableDrag:
+          !bookingProvider.isCreating &&
           !paymentProvider.createPaymentState.isLoading,
       builder: (bottomSheetContext) {
         return MultiProvider(
@@ -130,11 +132,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
           ],
           child: Consumer2<BookingProvider, PaymentProvider>(
             builder: (ctx, bp, pp, _) {
-              final isBusy = bp.isCreating ||
+              final isBusy =
+                  bp.isCreating ||
                   pp.createPaymentState.isLoading ||
                   pp.isProcessing;
 
-              final displayError = pp.createPaymentState.errorMessage ??
+              final displayError =
+                  pp.createPaymentState.errorMessage ??
                   (bp.hasError ? bp.errorMessage : null);
 
               return Container(
@@ -312,8 +316,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                         text: (displayError != null)
                             ? 'Retry'
                             : (selectedMethod.type.isOnline
-                                ? 'Pay & Confirm Booking'
-                                : 'Confirm Booking'),
+                                  ? 'Pay & Confirm Booking'
+                                  : 'Confirm Booking'),
                         isLoading: isBusy,
                         onPressed: isBusy
                             ? null
@@ -326,8 +330,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 if (selectedMethod.type.isOnline) {
                                   // ONLINE PAYMENT FLOW:
                                   // 1. Call createPaymentOrder via _confirmPayment with real amount and user info
-                                  final paymentResponse =
-                                      await _confirmPayment(summary);
+                                  final paymentResponse = await _confirmPayment(
+                                    summary,
+                                  );
 
                                   if (!context.mounted) return;
 
@@ -366,7 +371,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   if (booking != null && context.mounted) {
                                     Navigator.of(bottomSheetContext).pop();
 
-                                    Navigator.of(context).pushNamedAndRemoveUntil(
+                                    Navigator.of(
+                                      context,
+                                    ).pushNamedAndRemoveUntil(
                                       AppRoutes.bookingConfirmation,
                                       (route) =>
                                           route.settings.name ==
@@ -398,104 +405,101 @@ class _PaymentScreenState extends State<PaymentScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: const CustomAppBar(title: 'Payment'),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: Builder(
-            builder: (context) {
-              // Loading state
-              if (paymentProvider.isLoading) {
-                return _buildLoadingState();
-              }
+      body: Builder(
+        builder: (context) {
+          // Loading state
+          if (paymentProvider.isLoading) {
+            return _buildLoadingState();
+          }
 
-              // Error state
-              if (paymentProvider.hasError) {
-                return AppErrorView(
-                  message:
-                      paymentProvider.errorMessage ??
-                      "Couldn't load payment options",
-                  onRetry: () =>
-                      paymentProvider.loadPaymentMethods(forceRefresh: true),
-                );
-              }
+          // Error state
+          if (paymentProvider.hasError) {
+            return Center(
+              child: AppErrorView(
+                message:
+                    paymentProvider.errorMessage ??
+                    "Couldn't load payment options",
+                onRetry: () =>
+                    paymentProvider.loadPaymentMethods(forceRefresh: true),
+              ),
+            );
+          }
 
-              // Fallback when booking summary is missing
-              if (summary == null || payableAmount <= 0) {
-                return _buildIncompleteState();
-              }
+          // Fallback when booking summary is missing
+          if (summary == null || payableAmount <= 0) {
+            return _buildIncompleteState();
+          }
 
-              final methods = paymentProvider.paymentMethods;
-              final selectedMethod = paymentProvider.selectedMethod;
+          final methods = paymentProvider.paymentMethods;
+          final selectedMethod = paymentProvider.selectedMethod;
 
-              // Main Payment Selection Content
-              return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20.0,
-                  vertical: 16.0,
+          // Main Payment Selection Content
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 16.0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Amount Card
+                PaymentAmountCard(
+                  amount: payableAmount,
+                  serviceName: summary.service.name,
+                  packageName: summary.package?.name ?? 'Standard Service',
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Amount Card
-                    PaymentAmountCard(
-                      amount: payableAmount,
-                      serviceName: summary.service.name,
-                      packageName: summary.package?.name ?? 'Standard Service',
-                    ),
-                    const SizedBox(height: 24),
+                const SizedBox(height: 24),
 
-                    // Section Heading
-                    Text(
-                      'Select Payment Method',
-                      style: AppTypography.titleMedium.copyWith(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                        color: AppColors.textPrimary,
+                // Section Heading
+                Text(
+                  'Select Payment Method',
+                  style: AppTypography.titleMedium.copyWith(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 14),
+
+                // Payment Method List
+                if (methods.isEmpty)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    margin: const EdgeInsets.only(bottom: 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.surfaceMuted,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Text(
+                      'No payment methods available right now. Please try again later.',
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.textSecondary,
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 14),
+                  )
+                else
+                  ...methods.map((method) {
+                    final isSelected = selectedMethod?.id == method.id;
 
-                    // Payment Method List
-                    if (methods.isEmpty)
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(16),
-                        margin: const EdgeInsets.only(bottom: 12),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.border),
-                        ),
-                        child: Text(
-                          'No payment methods available right now. Please try again later.',
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      )
-                    else
-                      ...methods.map((method) {
-                        final isSelected = selectedMethod?.id == method.id;
+                    return PaymentMethodTile(
+                      method: method,
+                      isSelected: isSelected,
+                      onTap: () => paymentProvider.selectPaymentMethod(method),
+                    );
+                  }),
+                const SizedBox(height: 12),
 
-                        return PaymentMethodTile(
-                          method: method,
-                          isSelected: isSelected,
-                          onTap: () =>
-                              paymentProvider.selectPaymentMethod(method),
-                        );
-                      }),
-                    const SizedBox(height: 12),
-
-                    // Security Reassurance Note
-                    const PaymentSecurityNote(),
-                    const SizedBox(height: 24),
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
+                // Security Reassurance Note
+                const PaymentSecurityNote(),
+                const SizedBox(height: 24),
+              ],
+            ),
+          );
+        },
       ),
 
       // Sticky Bottom CTA Bar

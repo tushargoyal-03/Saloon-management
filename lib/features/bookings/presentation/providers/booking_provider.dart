@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import 'package:prop_crm/features/booking_summary/data/models/booking_summary_model.dart';
 import 'package:prop_crm/features/date_time/data/models/service_date_model.dart';
 import 'package:prop_crm/features/date_time/data/models/time_slot_model.dart';
@@ -148,8 +149,8 @@ class BookingProvider extends ChangeNotifier {
       final list = await repository.getBookings(status: status);
       _bookingsState = ViewState.success(list);
     } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _bookingsState = ViewState.error(appError.message);
+      final failure = mapToAppFailure(e);
+      _bookingsState = ViewState.error(failure.userMessage);
     }
 
     notifyListeners();
@@ -169,8 +170,8 @@ class BookingProvider extends ChangeNotifier {
       notifyListeners();
       return booking;
     } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _detailsState = ViewState.error(appError.message);
+      final failure = mapToAppFailure(e);
+      _detailsState = ViewState.error(failure.userMessage);
       notifyListeners();
       return null;
     }
@@ -256,8 +257,8 @@ class BookingProvider extends ChangeNotifier {
 
       return pricing;
     } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _pricingState = ViewState.error(appError.message);
+      final failure = mapToAppFailure(e);
+      _pricingState = ViewState.error(failure.userMessage);
       notifyListeners();
 
       return null;
@@ -294,7 +295,9 @@ class BookingProvider extends ChangeNotifier {
         summary: summary,
         paymentMethod: paymentMethod,
         branchId: branchId,
-        productId: selectedProduct?.id ?? '',
+        productId: (selectedProduct?.id.isNotEmpty == true)
+            ? selectedProduct!.id
+            : null,
         transactionId: transactionId,
         paymentId: paymentId,
       );
@@ -311,8 +314,8 @@ class BookingProvider extends ChangeNotifier {
       notifyListeners();
       return bookingResponse;
     } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _bookingState = ViewState.error(appError.message);
+      final failure = mapToAppFailure(e);
+      _bookingState = ViewState.error(failure.userMessage);
       notifyListeners();
       return null;
     }
@@ -411,8 +414,8 @@ class BookingProvider extends ChangeNotifier {
       notifyListeners();
       return updatedBooking;
     } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _cancellationState = ViewState.error(appError.message);
+      final failure = mapToAppFailure(e);
+      _cancellationState = ViewState.error(failure.userMessage);
       notifyListeners();
       return null;
     }
@@ -532,8 +535,8 @@ class BookingProvider extends ChangeNotifier {
       notifyListeners();
       return updatedBooking;
     } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _rescheduleState = ViewState.error(appError.message);
+      final failure = mapToAppFailure(e);
+      _rescheduleState = ViewState.error(failure.userMessage);
       notifyListeners();
       return null;
     }

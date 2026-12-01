@@ -3,6 +3,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_card.dart';
+import '../../../../core/widgets/app_network_image.dart';
 import '../../data/models/branch_model.dart';
 
 class BranchCard extends StatelessWidget {
@@ -36,21 +37,12 @@ class BranchCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             child: Stack(
               children: [
-                Image.network(
-                  branch.imageUrl ??
-                      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
+                AppNetworkImage(
+                  imageUrl: branch.imageUrl,
                   height: 140,
                   width: double.infinity,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    height: 140,
-                    color: AppColors.primaryLight,
-                    child: const Icon(
-                      Icons.storefront_rounded,
-                      size: 48,
-                      color: AppColors.primary,
-                    ),
-                  ),
+                  fallbackIcon: Icons.storefront_rounded,
                 ),
                 Positioned(
                   top: 10,

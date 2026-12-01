@@ -7,12 +7,17 @@ import '../../../../core/constants/route_names.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../../../../core/utilities/formatters.dart';
 import '../../../bookings/data/models/booking_model.dart';
 import '../../../bookings/presentation/providers/booking_provider.dart';
 import '../../../branches/data/models/branch_model.dart';
 import '../../../branches/presentation/providers/branch_provider.dart';
 import '../../../branches/presentation/screens/branch_details_screen.dart';
 import '../../../branches/presentation/screens/branch_selection_screen.dart';
+import '../../../categories/data/models/category_model.dart';
+import '../../../categories/presentation/providers/category_provider.dart';
+import '../../data/models/events_model.dart';
+import '../providers/home_provider.dart';
 import '../../../services/presentation/screens/service_listing_screen.dart';
 import '../../../services/presentation/screens/service_search_screen.dart';
 
@@ -159,6 +164,8 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) {
         context.read<BookingProvider>().loadBookings();
         context.read<BranchProvider>().loadBranches();
+        context.read<CategoryProvider>().fetchCategories();
+        context.read<HomeProvider>().fetchEventData();
       }
     });
   }
@@ -202,6 +209,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final upcomingBooking = upcomingBookings.isNotEmpty
         ? upcomingBookings.first
         : null;
+
+    final categoryProvider = context.watch<CategoryProvider>();
+    final apiCategories = categoryProvider.categories;
+
+    final homeProvider = context.watch<HomeProvider>();
+    final events =
+        homeProvider.eventData?.events ??
+        homeProvider.eventData?.data?.events ??
+        const <Events>[];
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -435,18 +451,31 @@ class _HomeScreenState extends State<HomeScreen> {
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 104,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: _categories.length,
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(width: 12),
-                  itemBuilder: (context, index) {
-                    final cat = _categories[index];
-                    return _buildCategoryItem(cat);
-                  },
-                ),
+                child: apiCategories.isNotEmpty
+                    ? ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        itemCount: apiCategories.length,
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(width: 12),
+                        itemBuilder: (context, index) {
+                          final cat = apiCategories[index];
+                          return _buildApiCategoryItem(cat);
+                        },
+                      )
+                    : ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        itemCount: _categories.length,
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(width: 12),
+                        itemBuilder: (context, index) {
+                          final cat = _categories[index];
+                          return _buildCategoryItem(cat);
+                        },
+                      ),
               ),
             ),
 
@@ -506,57 +535,69 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
 
-            // 6. Popular Services
-            // SliverToBoxAdapter(
-            //   child: Padding(
-            //     padding: const EdgeInsets.fromLTRB(20, 28, 20, 14),
-            //     child: Row(
-            //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //       children: [
-            //         Text(
-            //           'Popular Salon Services',
-            //           style: AppTypography.titleLarge.copyWith(
-            //             fontWeight: FontWeight.w800,
-            //             fontSize: 18,
-            //           ),
-            //         ),
-            //         InkWell(
-            //           onTap: () {
-            //             Navigator.pushNamed(
-            //               context,
-            //               AppRoutes.serviceListing,
-            //               arguments: {'categoryName': 'Haircut & Styling'},
-            //             );
-            //           },
-            //           child: Text(
-            //             'View All',
-            //             style: AppTypography.labelSmall.copyWith(
-            //               color: AppColors.primary,
-            //               fontWeight: FontWeight.w700,
-            //             ),
-            //           ),
-            //         ),
-            //       ],
-            //     ),
-            //   ),
-            // ),
-            // SliverToBoxAdapter(
-            //   child: SizedBox(
-            //     height: 250,
-            //     child: ListView.separated(
-            //       scrollDirection: Axis.horizontal,
-            //       physics: const BouncingScrollPhysics(),
-            //       padding: const EdgeInsets.symmetric(horizontal: 20),
-            //       itemCount: _popularServices.length,
-            //       separatorBuilder: (context, index) =>
-            //           const SizedBox(width: 14),
-            //       itemBuilder: (context, index) {
-            //         final service = _popularServices[index];
-            //         return _buildPopularServiceCard(service);
-            //       },
-            //     ),
-            //   ),
-            // ),
+            // 6. Upcoming Events (Loaded dynamically from API)
+            if (homeProvider.eventState.isLoading && events.isEmpty) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 28, 20, 14),
+                  child: Text(
+                    'Upcoming Events',
+                    style: AppTypography.titleLarge.copyWith(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ),
+              const SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 220,
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+              ),
+            ] else if (events.isNotEmpty) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 28, 20, 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Upcoming Events',
+                        style: AppTypography.titleLarge.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 18,
+                        ),
+                      ),
+                      Text(
+                        '${events.length} ${events.length == 1 ? 'Event' : 'Events'}',
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 262,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    itemCount: events.length,
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(width: 14),
+                    itemBuilder: (context, index) {
+                      final event = events[index];
+                      return _buildEventCard(event);
+                    },
+                  ),
+                ),
+              ),
+            ],
 
             // 7. Branches Section
             SliverToBoxAdapter(
@@ -748,6 +789,68 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildApiCategoryItem(CategoryModel cat) {
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ServiceListingScreen(category: cat.name),
+          ),
+        );
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        width: 70,
+        child: Column(
+          children: [
+            Container(
+              width: 58,
+              height: 58,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.border),
+                boxShadow: const [
+                  BoxShadow(
+                    color: AppColors.shadow,
+                    offset: Offset(0, 2),
+                    blurRadius: 6,
+                  ),
+                ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(15),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    AppNetworkImage(
+                      imageUrl: cat.image,
+                      fit: BoxFit.cover,
+                      fallbackIcon: Icons.spa_rounded,
+                    ),
+                    Container(color: Colors.black.withValues(alpha: 0.15)),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              cat.name,
+              style: AppTypography.bodySmall.copyWith(
+                fontWeight: FontWeight.w700,
+                fontSize: 11,
+                color: AppColors.textPrimary,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildCategoryItem(Map<String, dynamic> cat) {
     return InkWell(
       onTap: () {
@@ -903,145 +1006,352 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // Widget _buildPopularServiceCard(Map<String, dynamic> service) {
-  //   return Container(
-  //     width: 170,
-  //     decoration: BoxDecoration(
-  //       color: AppColors.surface,
-  //       borderRadius: BorderRadius.circular(16),
-  //       border: Border.all(color: AppColors.border),
-  //       boxShadow: const [
-  //         BoxShadow(
-  //           color: AppColors.shadow,
-  //           offset: Offset(0, 2),
-  //           blurRadius: 8,
-  //         ),
-  //       ],
-  //     ),
-  //     child: Material(
-  //       color: Colors.transparent,
-  //       borderRadius: BorderRadius.circular(16),
-  //       child: InkWell(
-  //         borderRadius: BorderRadius.circular(16),
-  //         onTap: () {
-  //           Navigator.pushNamed(
-  //             context,
-  //             AppRoutes.serviceDetails,
-  //             arguments: {'serviceId': service['id']},
-  //           );
-  //         },
-  //         child: Column(
-  //           crossAxisAlignment: CrossAxisAlignment.start,
-  //           children: [
-  //             ClipRRect(
-  //               borderRadius: const BorderRadius.vertical(
-  //                 top: Radius.circular(15),
-  //               ),
-  //               child: Stack(
-  //                 children: [
-  //                   AppNetworkImage(
-  //                     imageUrl: service['image'],
-  //                     height: 115,
-  //                     width: 170,
-  //                     fit: BoxFit.cover,
-  //                   ),
-  //                   Positioned(
-  //                     top: 8,
-  //                     right: 8,
-  //                     child: Container(
-  //                       padding: const EdgeInsets.symmetric(
-  //                         horizontal: 6,
-  //                         vertical: 2,
-  //                       ),
-  //                       decoration: BoxDecoration(
-  //                         color: AppColors.surface.withValues(alpha: 0.9),
-  //                         borderRadius: BorderRadius.circular(10),
-  //                       ),
-  //                       child: Row(
-  //                         mainAxisSize: MainAxisSize.min,
-  //                         children: [
-  //                           const Icon(
-  //                             Icons.star_rounded,
-  //                             size: 12,
-  //                             color: AppColors.warning,
-  //                           ),
-  //                           const SizedBox(width: 2),
-  //                           Text(
-  //                             service['rating'].toString(),
-  //                             style: AppTypography.labelSmall.copyWith(
-  //                               fontWeight: FontWeight.w700,
-  //                               fontSize: 10,
-  //                             ),
-  //                           ),
-  //                         ],
-  //                       ),
-  //                     ),
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //             Padding(
-  //               padding: const EdgeInsets.all(10.0),
-  //               child: Column(
-  //                 crossAxisAlignment: CrossAxisAlignment.start,
-  //                 children: [
-  //                   Text(
-  //                     service['name'],
-  //                     style: AppTypography.titleSmall.copyWith(
-  //                       fontWeight: FontWeight.w700,
-  //                       fontSize: 12,
-  //                     ),
-  //                     maxLines: 2,
-  //                     overflow: TextOverflow.ellipsis,
-  //                   ),
-  //                   const SizedBox(height: 4),
-  //                   Text(
-  //                     service['duration'],
-  //                     style: AppTypography.bodySmall.copyWith(
-  //                       color: AppColors.textTertiary,
-  //                       fontSize: 10,
-  //                     ),
-  //                   ),
-  //                   const SizedBox(height: 8),
-  //                   Row(
-  //                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //                     children: [
-  //                       Text(
-  //                         AppFormatters.formatCurrency(service['price']),
-  //                         style: AppTypography.priceMedium.copyWith(
-  //                           fontSize: 14,
-  //                           fontWeight: FontWeight.w800,
-  //                         ),
-  //                       ),
-  //                       Container(
-  //                         padding: const EdgeInsets.symmetric(
-  //                           horizontal: 8,
-  //                           vertical: 3,
-  //                         ),
-  //                         decoration: BoxDecoration(
-  //                           color: AppColors.primary,
-  //                           borderRadius: BorderRadius.circular(8),
-  //                         ),
-  //                         child: Text(
-  //                           'Book',
-  //                           style: AppTypography.labelSmall.copyWith(
-  //                             color: Colors.white,
-  //                             fontWeight: FontWeight.w700,
-  //                             fontSize: 10,
-  //                           ),
-  //                         ),
-  //                       ),
-  //                     ],
-  //                   ),
-  //                 ],
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
+  String _formatEventDate(String? rawDate) {
+    if (rawDate == null || rawDate.trim().isEmpty) return 'Date TBA';
+    final parsed = DateTime.tryParse(rawDate)?.toLocal();
+    if (parsed == null) return rawDate;
+    return '${AppFormatters.formatShortDateWithDay(parsed)} • ${AppFormatters.formatTime(parsed)}';
+  }
+
+  Widget _buildEventCard(Events event) {
+    final badgeText = (event.offerBadge?.isNotEmpty == true)
+        ? event.offerBadge!
+        : (event.category?.isNotEmpty == true ? event.category! : null);
+    final locationText =
+        event.branch?.name ?? event.location ?? 'Luxe Salon Lounge';
+    final isRegistered = event.alreadyRegistered == true;
+    final isOpen = event.isRegistrationOpen == true;
+
+    return Container(
+      width: 250,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+        boxShadow: const [
+          BoxShadow(
+            color: AppColors.shadow,
+            offset: Offset(0, 2),
+            blurRadius: 8,
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: () => _showEventDetailsSheet(event),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(15),
+                ),
+                child: Stack(
+                  children: [
+                    AppNetworkImage(
+                      imageUrl: event.imageUrl ?? event.image,
+                      height: 120,
+                      width: 245,
+                      fit: BoxFit.cover,
+                      fallbackIcon: Icons.event_rounded,
+                    ),
+                    if (badgeText != null)
+                      Positioned(
+                        top: 8,
+                        left: 8,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withValues(alpha: 0.92),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            badgeText,
+                            style: AppTypography.labelSmall.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (event.availableSeats != null)
+                      Positioned(
+                        top: 8,
+                        right: 8,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surface.withValues(alpha: 0.92),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            '${event.availableSeats} seats left',
+                            style: AppTypography.labelSmall.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        event.title ?? 'Salon Event',
+                        style: AppTypography.titleSmall.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.calendar_today_rounded,
+                            size: 12,
+                            color: AppColors.primary,
+                          ),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Text(
+                              _formatEventDate(event.startDateTime),
+                              style: AppTypography.bodySmall.copyWith(
+                                color: AppColors.textSecondary,
+                                fontSize: 11,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.location_on_outlined,
+                            size: 13,
+                            color: AppColors.textTertiary,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              locationText,
+                              style: AppTypography.bodySmall.copyWith(
+                                color: AppColors.textTertiary,
+                                fontSize: 11,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            event.status ??
+                                (isOpen ? 'Registration Open' : 'Upcoming'),
+                            style: AppTypography.labelSmall.copyWith(
+                              color: isOpen
+                                  ? AppColors.success
+                                  : AppColors.textSecondary,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isRegistered
+                                  ? AppColors.success.withValues(alpha: 0.14)
+                                  : AppColors.primary,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              isRegistered ? 'Registered' : 'View',
+                              style: AppTypography.labelSmall.copyWith(
+                                color: isRegistered
+                                    ? AppColors.success
+                                    : Colors.white,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 10,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showEventDetailsSheet(Events event) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.border,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: AppNetworkImage(
+                    imageUrl: event.imageUrl ?? event.image,
+                    height: 170,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    fallbackIcon: Icons.event_rounded,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                if (event.category?.isNotEmpty == true ||
+                    event.offerBadge?.isNotEmpty == true)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        if (event.category?.isNotEmpty == true)
+                          Chip(
+                            label: Text(event.category!),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        if (event.offerBadge?.isNotEmpty == true)
+                          Chip(
+                            label: Text(event.offerBadge!),
+                            backgroundColor: AppColors.primary.withValues(
+                              alpha: 0.12,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                      ],
+                    ),
+                  ),
+                Text(
+                  event.title ?? 'Salon Event',
+                  style: AppTypography.titleLarge.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+
+                ListTile(
+                  leading: const Icon(
+                    Icons.calendar_today_rounded,
+                    size: 14,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(
+                    _formatEventDate(event.startDateTime),
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                ListTile(
+                  leading: const Icon(
+                    Icons.location_on_outlined,
+                    size: 15,
+                    color: AppColors.textTertiary,
+                  ),
+                  title: Text(
+                    event.branch?.address ??
+                        event.branch?.name ??
+                        event.location ??
+                        'Luxe Salon Lounge',
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+                if (event.description?.isNotEmpty == true) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    event.description!,
+                    style: AppTypography.bodyMedium.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+                if (event.availableSeats != null ||
+                    event.totalSeats != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    'Seats: ${event.availableSeats ?? 0} available'
+                    '${event.totalSeats != null ? ' of ${event.totalSeats}' : ''}',
+                    style: AppTypography.labelSmall.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.primary,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 18),
+                SizedBox(
+                  width: double.infinity,
+                  child: AppButton(
+                    text: 'Close',
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   Widget _buildBranchHomeCard(BranchModel branch) {
     return Container(

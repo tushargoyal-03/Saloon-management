@@ -1,8 +1,65 @@
+import 'package:prop_crm/core/config/app_config.dart';
+
 abstract class ApiConstants {
   // Base URL (overridden dynamically by AppConfig)
   static const String liveBaseUrl = 'http://157.20.51.180:5004';
   // static const String localBaseUrl = 'http://localhost:5000';
   static const String defaultBaseUrl = liveBaseUrl;
+
+  /// Retrieves the active base URL from [AppConfig], falling back to [defaultBaseUrl].
+  static String get activeBaseUrl {
+    try {
+      final config = AppConfig.instance;
+      if (config.apiBaseUrl.isNotEmpty) {
+        return config.apiBaseUrl;
+      }
+    } catch (_) {}
+    return defaultBaseUrl;
+  }
+
+  /// Resolves any relative, partial, or malformed image URL returned by the backend
+  /// into a fully qualified, loadable URL or data string.
+  static String? resolveImageUrl(dynamic rawUrl) {
+    if (rawUrl == null) return null;
+    final path = rawUrl.toString().trim();
+    if (path.isEmpty || path == 'null' || path == 'undefined') return null;
+
+    // 1. Data URI (Base64)
+    if (path.startsWith('data:image')) {
+      return path;
+    }
+
+    // 2. Local Asset
+    if (path.startsWith('assets/') || path.startsWith('asset:')) {
+      return path.replaceFirst('asset:', '');
+    }
+
+    // 3. Remote URL (HTTP / HTTPS)
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      // If localhost or 127.0.0.1 was baked into the database by a dev backend,
+      // redirect it to the actual active host so physical devices and emulators can reach it.
+      final uri = Uri.tryParse(path);
+      if (uri != null && (uri.host == 'localhost' || uri.host == '127.0.0.1')) {
+        final base = Uri.tryParse(activeBaseUrl);
+        if (base != null) {
+          return uri
+              .replace(
+                scheme: base.scheme,
+                host: base.host,
+                port: base.hasPort ? base.port : null,
+              )
+              .toString();
+        }
+      }
+      return path;
+    }
+
+    // 4. Relative Path (e.g. '/uploads/image.png' or 'uploads\image.png')
+    final cleanPath = path.replaceAll(r'\', '/');
+    final base = activeBaseUrl.replaceAll(RegExp(r'/+$'), '');
+    final relative = cleanPath.startsWith('/') ? cleanPath : '/$cleanPath';
+    return '$base$relative';
+  }
 
   // Timeouts
   static const Duration connectTimeout = Duration(seconds: 30);
@@ -292,4 +349,10 @@ abstract class ApiConstants {
   static const String reviews = '/reviews';
   static String reviewsByServiceId(String serviceId) =>
       '/services/$serviceId/reviews';
+
+  // ============================================================
+  // EVENTS
+  // ============================================================
+
+  static const String events = '/api/customer/events';
 }

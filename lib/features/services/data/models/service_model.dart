@@ -1,3 +1,4 @@
+import 'package:prop_crm/core/constants/api_constants.dart';
 import 'service_package_model.dart';
 
 class ServiceModel {
@@ -102,12 +103,26 @@ class ServiceModel {
         ? (json['inclusions'] as List).map((item) => item.toString()).toList()
         : <String>[];
 
+    final rawImage = json['imageUrl'] ??
+        json['image'] ??
+        json['coverImage'] ??
+        json['thumbnail'] ??
+        json['photo'] ??
+        json['pic'] ??
+        (json['images'] is List && (json['images'] as List).isNotEmpty
+            ? (json['images'] as List).first
+            : null) ??
+        (json['photos'] is List && (json['photos'] as List).isNotEmpty
+            ? (json['photos'] as List).first
+            : null);
+    final parsedImage = ApiConstants.resolveImageUrl(rawImage);
+
     return ServiceModel(
       id: (json['_id'] ?? json['id'] ?? '').toString(),
       categoryId: parsedCategoryId,
       name: json['name'] as String? ?? '',
       description: json['description'] as String? ?? '',
-      image: (json['imageUrl'] ?? json['image']) as String?,
+      image: parsedImage,
       rating: (json['rating'] as num?)?.toDouble() ?? 4.8,
       reviewCount: (json['reviewCount'] as num?)?.toInt() ?? 0,
       startingPrice: (rawPrice as num?)?.toDouble() ?? 0.0,

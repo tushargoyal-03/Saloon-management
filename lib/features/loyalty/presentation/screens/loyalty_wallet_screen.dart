@@ -175,7 +175,21 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                 ),
                 const SizedBox(height: 12),
 
-                if (provider.transactions.isEmpty)
+                if (provider.historyState.isLoading &&
+                    provider.transactions.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(32),
+                    child: Center(child: AppLoadingIndicator()),
+                  )
+                else if (provider.historyState.isError &&
+                    provider.transactions.isEmpty)
+                  AppErrorView(
+                    message:
+                        provider.historyState.errorMessage ??
+                        'Failed to load transaction history',
+                    onRetry: () => provider.loadHistory(),
+                  )
+                else if (provider.transactions.isEmpty)
                   Container(
                     padding: const EdgeInsets.all(32),
                     alignment: Alignment.center,
@@ -187,9 +201,10 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                       ),
                     ),
                   )
-                else
+                else ...[
                   ...provider.transactions.map((tx) {
-                    final isPositive = tx.isEarn || tx.isRefund;
+                    final isPositive =
+                        tx.isEarn || tx.isRefund || (!tx.isRedeem && tx.points > 0);
                     final formattedDate = DateFormat(
                       'dd MMM yyyy, hh:mm a',
                     ).format(tx.createdAt);
@@ -258,6 +273,42 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                       ),
                     );
                   }),
+                  if (provider.isLoadingMore)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 16),
+                      child: Center(child: AppLoadingIndicator()),
+                    )
+                  else if (provider.loadMoreError != null)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Column(
+                        children: [
+                          Text(
+                            provider.loadMoreError!,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.error,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton(
+                            onPressed: () => provider.loadMoreHistory(),
+                            child: const Text('Retry'),
+                          ),
+                        ],
+                      ),
+                    )
+                  else if (provider.hasMoreHistory)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      child: Center(
+                        child: OutlinedButton(
+                          onPressed: () => provider.loadMoreHistory(),
+                          child: const Text('Load More'),
+                        ),
+                      ),
+                    ),
+                ],
               ],
             ),
           );

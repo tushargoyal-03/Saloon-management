@@ -16,22 +16,121 @@ class LoyaltyWalletModel {
   });
 
   factory LoyaltyWalletModel.fromJson(Map<String, dynamic> json) {
-    final data = json['data'] is Map
-        ? Map<String, dynamic>.from(json['data'] as Map)
-        : json;
+    var data = json;
+    for (final key in ['data', 'wallet', 'loyalty', 'loyaltyWallet']) {
+      if (data[key] is Map) {
+        data = Map<String, dynamic>.from(data[key] as Map);
+      }
+    }
+
+    final points =
+        _parseInt(
+          _firstNonNull(data, [
+            'loyaltyPoints',
+            'points',
+            'balance',
+            'availablePoints',
+            'currentBalance',
+            'walletBalance',
+            'totalPoints',
+            'loyalty_points',
+            'available_points',
+          ]),
+        ) ??
+        0;
+
+    final rupeeVal =
+        _parseDouble(
+          _firstNonNull(data, [
+            'rupeeValue',
+            'rupee_value',
+            'cashValue',
+            'cash_value',
+            'valueInRupees',
+            'monetaryValue',
+            'amount',
+          ]),
+        ) ??
+        points.toDouble();
+
+    final lifetime =
+        _parseInt(
+          _firstNonNull(data, [
+            'lifetimeEarnedPoints',
+            'lifetimePoints',
+            'totalEarnedPoints',
+            'totalEarned',
+            'lifetimeEarned',
+            'earnedPoints',
+            'lifetime_earned_points',
+            'total_earned_points',
+          ]),
+        ) ??
+        0;
+
+    final tierValue =
+        _firstNonNull(data, [
+          'tier',
+          'tierName',
+          'loyaltyTier',
+          'level',
+          'tier_name',
+        ])?.toString() ??
+        'Standard';
+
+    final cashback =
+        _parseDouble(
+          _firstNonNull(data, [
+            'cashbackRate',
+            'cashbackPercentage',
+            'cashbackPercent',
+            'earnRate',
+            'cashback_rate',
+            'cashback_percentage',
+          ]),
+        ) ??
+        5.0;
+
+    final maxRedemption =
+        _parseDouble(
+          _firstNonNull(data, [
+            'maxRedemptionPercentage',
+            'maxRedemptionPercent',
+            'maxRedeemPercentage',
+            'maxRedemption',
+            'redemptionLimitPercentage',
+            'max_redemption_percentage',
+          ]),
+        ) ??
+        10.0;
 
     return LoyaltyWalletModel(
-      loyaltyPoints: (data['loyaltyPoints'] as num?)?.toInt() ?? 0,
-      rupeeValue:
-          (data['rupeeValue'] as num?)?.toDouble() ??
-          ((data['loyaltyPoints'] as num?)?.toDouble() ?? 0.0),
-      lifetimeEarnedPoints:
-          (data['lifetimeEarnedPoints'] as num?)?.toInt() ?? 0,
-      tier: (data['tier']?.toString() ?? 'Standard'),
-      cashbackRate: (data['cashbackRate'] as num?)?.toDouble() ?? 5.0,
-      maxRedemptionPercentage:
-          (data['maxRedemptionPercentage'] as num?)?.toDouble() ?? 10.0,
+      loyaltyPoints: points,
+      rupeeValue: rupeeVal,
+      lifetimeEarnedPoints: lifetime,
+      tier: tierValue.isNotEmpty ? tierValue : 'Standard',
+      cashbackRate: cashback,
+      maxRedemptionPercentage: maxRedemption,
     );
+  }
+
+  static dynamic _firstNonNull(Map<String, dynamic> map, List<String> keys) {
+    for (final key in keys) {
+      if (map[key] != null) return map[key];
+    }
+    return null;
+  }
+
+  static int? _parseInt(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toInt();
+    return num.tryParse(value.toString())?.toInt();
+  }
+
+  static double? _parseDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble();
+    return num.tryParse(value.toString())?.toDouble();
   }
 
   Map<String, dynamic> toJson() {

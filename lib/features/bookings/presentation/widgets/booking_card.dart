@@ -3,6 +3,7 @@ import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
+import 'package:prop_crm/core/widgets/app_network_image.dart';
 import '../../data/models/booking_model.dart';
 import 'booking_status_badge.dart';
 
@@ -26,35 +27,49 @@ class BookingCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. Header: Service Name + Status Badge
+          // 1. Header: Service Thumbnail + Service Name + Package + Status Badge
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: AppNetworkImage(
+                  imageUrl: booking.service.image,
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.cover,
+                  fallbackIcon: Icons.spa_rounded,
+                ),
+              ),
+              const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  booking.service.name,
-                  style: AppTypography.titleMedium.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      booking.service.name,
+                      style: AppTypography.titleMedium.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${booking.package.name} • ${booking.package.duration}',
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: 8),
               BookingStatusBadge(status: booking.status),
             ],
-          ),
-          const SizedBox(height: 4),
-
-          // 2. Package Name & Duration
-          Text(
-            '${booking.package.name} • ${booking.package.duration}',
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 12),
 

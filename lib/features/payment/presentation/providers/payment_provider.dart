@@ -1,7 +1,7 @@
 import 'dart:async';
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
 import 'package:prop_crm/core/networking/api_client.dart';
 import 'package:prop_crm/features/booking_summary/data/models/booking_summary_model.dart';
 import 'package:prop_crm/features/payment/data/models/create_payment_model.dart';
@@ -105,11 +105,11 @@ class PaymentProvider extends ChangeNotifier {
           );
         }
       }
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _methodsState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 
@@ -144,11 +144,11 @@ class PaymentProvider extends ChangeNotifier {
       _isProcessing = false;
       notifyListeners();
       return payment;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _createPaymentState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
       _isProcessing = false;
       notifyListeners();
@@ -157,10 +157,7 @@ class PaymentProvider extends ChangeNotifier {
   }
 
   /// Starts automatic 3-second payment status polling using the transaction ID
-  void startPaymentPolling({
-    required String txnId,
-    String? paymentId,
-  }) {
+  void startPaymentPolling({required String txnId, String? paymentId}) {
     if (txnId.trim().isEmpty) return;
 
     // Prevent duplicate polling loops for the same active transaction
@@ -259,10 +256,10 @@ class PaymentProvider extends ChangeNotifier {
     } catch (e) {
       // Temporary network failure or timeout:
       // Do NOT mark transaction as failed. Preserve existing transaction and pending status.
-      final appError = ErrorHandler.handleError(e);
+      final failure = mapToAppFailure(e, StackTrace.current);
       _verificationState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
       _isVerifying = false;
       notifyListeners();

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/utilities/extensions.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
@@ -30,6 +29,7 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
   final TextEditingController _codeController = TextEditingController();
   bool _isSuccess = false;
   String _successMsg = '';
+  String? _errorMsg;
 
   @override
   void dispose() {
@@ -40,9 +40,15 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
   Future<void> _handleApply() async {
     final code = _codeController.text.trim();
     if (code.isEmpty) {
-      context.showErrorSnackBar('Please enter a referral code');
+      setState(() {
+        _errorMsg = 'Please enter a referral code';
+      });
       return;
     }
+
+    setState(() {
+      _errorMsg = null;
+    });
 
     final authProvider = context.read<AuthProvider>();
     final userOwnCode = authProvider.currentUser?.effectiveReferralCode;
@@ -64,9 +70,12 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
       setState(() {
         _isSuccess = true;
         _successMsg = result.message;
+        _errorMsg = null;
       });
     } else {
-      context.showErrorSnackBar(result.message);
+      setState(() {
+        _errorMsg = result.message;
+      });
     }
   }
 
@@ -145,6 +154,39 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                   size: 20,
                 ),
               ),
+              if (_errorMsg != null) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.error.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.error.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.error_outline_rounded,
+                        color: AppColors.error,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _errorMsg!,
+                          style: AppTypography.labelSmall.copyWith(
+                            color: AppColors.error,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.all(12),

@@ -51,6 +51,14 @@ class SummaryPriceDetailsCard extends StatelessWidget {
             amount: AppFormatters.formatCurrency(pricing.packagePrice),
           ),
 
+          if (pricing.productAddonPrice > 0) ...[
+            const SizedBox(height: 10),
+            _buildPriceRow(
+              label: 'Product Add-on',
+              amount: AppFormatters.formatCurrency(pricing.productAddonPrice),
+            ),
+          ],
+
           // 2. Discount Row (if applied)
           if (pricing.hasDiscount) ...[
             const SizedBox(height: 10),

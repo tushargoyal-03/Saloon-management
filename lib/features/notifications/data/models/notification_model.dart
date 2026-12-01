@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:prop_crm/core/constants/api_constants.dart';
 
 enum NotificationType {
   bookingConfirmed,
@@ -18,6 +19,7 @@ class SalonNotificationModel {
   final NotificationType type;
   final bool isRead;
   final String? appointmentId;
+  final String? imageUrl;
 
   const SalonNotificationModel({
     required this.id,
@@ -27,6 +29,7 @@ class SalonNotificationModel {
     required this.type,
     this.isRead = false,
     this.appointmentId,
+    this.imageUrl,
   });
 
   SalonNotificationModel copyWith({
@@ -37,6 +40,7 @@ class SalonNotificationModel {
     NotificationType? type,
     bool? isRead,
     String? appointmentId,
+    String? imageUrl,
   }) {
     return SalonNotificationModel(
       id: id ?? this.id,
@@ -46,6 +50,7 @@ class SalonNotificationModel {
       type: type ?? this.type,
       isRead: isRead ?? this.isRead,
       appointmentId: appointmentId ?? this.appointmentId,
+      imageUrl: imageUrl ?? this.imageUrl,
     );
   }
 
@@ -87,6 +92,12 @@ class SalonNotificationModel {
       }
     }
 
+    final rawImage = json['imageUrl'] ??
+        json['image'] ??
+        json['banner'] ??
+        json['photo'] ??
+        json['iconUrl'];
+
     return SalonNotificationModel(
       id: (json['_id'] ?? json['id'] ?? '').toString(),
       title: title,
@@ -96,6 +107,7 @@ class SalonNotificationModel {
       isRead: json['isRead'] as bool? ?? false,
       appointmentId: (json['appointmentId'] ?? json['appointment']?['_id'])
           ?.toString(),
+      imageUrl: ApiConstants.resolveImageUrl(rawImage),
     );
   }
 

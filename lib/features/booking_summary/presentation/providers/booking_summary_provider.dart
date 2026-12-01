@@ -1,6 +1,6 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
 import 'package:prop_crm/core/networking/api_client.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/features/addresses/data/models/address_model.dart';
@@ -84,9 +84,15 @@ class BookingSummaryProvider extends ChangeNotifier {
     String? stylistName,
     String? chairNumber,
     String? productId,
+    ConsumableProduct? selectedProduct,
   }) async {
     _discount = discount ?? _discount;
     _taxRate = taxRate ?? _taxRate;
+    if (selectedProduct != null) {
+      _selectedProduct = selectedProduct;
+    } else if (productId == null) {
+      _selectedProduct = null;
+    }
 
     _summaryState = ViewState.loading();
     notifyListeners();
@@ -105,12 +111,15 @@ class BookingSummaryProvider extends ChangeNotifier {
             pincode: '',
           );
 
+      final effectiveProduct = selectedProduct ?? _selectedProduct;
+
       final result = await repository.getBookingSummary(
         service: service,
         package: package,
         address: safeAddress,
         date: date,
         timeSlot: timeSlot,
+        selectedProduct: effectiveProduct,
         discount: _discount,
         taxRate: _taxRate,
       );
@@ -121,15 +130,16 @@ class BookingSummaryProvider extends ChangeNotifier {
         stylistId: stylistId,
         stylistName: stylistName,
         chairNumber: chairNumber,
-        productId: productId,
+        productId: productId ?? effectiveProduct?.id,
+        selectedProduct: effectiveProduct,
       );
 
       _summaryState = ViewState.success(updatedWithBranch);
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _summaryState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 
@@ -177,6 +187,9 @@ class BookingSummaryProvider extends ChangeNotifier {
     _discount = summary.pricing.discount;
     _taxRate = summary.pricing.taxRate;
     _appliedCoupon = summary.appliedCoupon;
+    if (summary.selectedProduct != null) {
+      _selectedProduct = summary.selectedProduct;
+    }
     notifyListeners();
   }
 
@@ -261,9 +274,13 @@ class BookingSummaryProvider extends ChangeNotifier {
     final effectiveBookingRepo = bookingRepo ?? bookingRepository;
 
     try {
-      final currentSubtotal = current.pricing.packagePrice > 0
+      final basePrice = current.pricing.packagePrice > 0
           ? current.pricing.packagePrice
           : (current.package?.price ?? current.service.startingPrice);
+      final productPrice = current.pricing.productAddonPrice > 0
+          ? current.pricing.productAddonPrice
+          : ((current.selectedProduct ?? _selectedProduct)?.addedPrice ?? 0.0);
+      final currentSubtotal = basePrice + productPrice;
 
       ValidateCouponResponseModel? validationResult;
       String? backendValidationMessage;
@@ -280,9 +297,9 @@ class BookingSummaryProvider extends ChangeNotifier {
           _isApplyingCoupon = false;
           notifyListeners();
           return false;
-        } catch (e) {
-          final appError = ErrorHandler.handleError(e);
-          _couponError = appError.message;
+        } catch (e, st) {
+          final failure = mapToAppFailure(e, st);
+          _couponError = failure.userMessage;
           _isApplyingCoupon = false;
           notifyListeners();
           return false;
@@ -330,9 +347,8 @@ class BookingSummaryProvider extends ChangeNotifier {
         _couponError = null;
 
         final newPricing = PricingBreakdown(
-          packagePrice: pricing.subtotal > 0
-              ? pricing.subtotal
-              : currentSubtotal,
+          packagePrice: basePrice,
+          productAddonPrice: productPrice,
           discount: effectiveDiscount,
           taxAmount: pricing.tax,
           taxRate: pricing.subtotal > 0
@@ -374,7 +390,8 @@ class BookingSummaryProvider extends ChangeNotifier {
         _couponError = null;
 
         final newPricing = PricingBreakdown.calculate(
-          packagePrice: currentSubtotal,
+          packagePrice: basePrice,
+          productAddonPrice: productPrice,
           discount: discountAmount,
           taxRate: _taxRate,
         );
@@ -389,9 +406,9 @@ class BookingSummaryProvider extends ChangeNotifier {
         notifyListeners();
         return true;
       }
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _couponError = appError.message;
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _couponError = failure.userMessage;
       _isApplyingCoupon = false;
       notifyListeners();
       return false;
@@ -424,8 +441,13 @@ class BookingSummaryProvider extends ChangeNotifier {
           couponCode: null,
         );
 
+        final basePrice = current.package?.price ?? current.service.startingPrice;
+        final productPrice = current.pricing.productAddonPrice > 0
+            ? current.pricing.productAddonPrice
+            : ((current.selectedProduct ?? _selectedProduct)?.addedPrice ?? 0.0);
         final newPricing = PricingBreakdown(
-          packagePrice: pricing.subtotal,
+          packagePrice: basePrice,
+          productAddonPrice: productPrice,
           discount: 0.0,
           taxAmount: pricing.tax,
           taxRate: pricing.subtotal > 0
@@ -448,8 +470,12 @@ class BookingSummaryProvider extends ChangeNotifier {
 
     final bookingPrice =
         current.package?.price ?? current.service.startingPrice;
+    final productPrice = current.pricing.productAddonPrice > 0
+        ? current.pricing.productAddonPrice
+        : ((current.selectedProduct ?? _selectedProduct)?.addedPrice ?? 0.0);
     final newPricing = PricingBreakdown.calculate(
       packagePrice: bookingPrice,
+      productAddonPrice: productPrice,
       discount: 0.0,
       taxRate: _taxRate,
     );
@@ -477,6 +503,11 @@ class BookingSummaryProvider extends ChangeNotifier {
       timeSlot: current.timeSlot,
       discount: _discount,
       taxRate: _taxRate,
+      stylistId: current.stylistId,
+      stylistName: current.stylistName,
+      chairNumber: current.chairNumber,
+      productId: current.productId,
+      selectedProduct: current.selectedProduct ?? _selectedProduct,
     );
   }
 

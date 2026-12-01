@@ -4,6 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/utilities/formatters.dart';
+import '../../../../core/widgets/app_avatar.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_dialog.dart';
@@ -58,45 +59,22 @@ class ProfileScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20.0),
               child: Column(
                 children: [
-                  Stack(
-                    children: [
-                      CircleAvatar(
-                        radius: 44,
-                        backgroundColor: AppColors.primaryLight,
-                        backgroundImage:
-                            (user?.profileImage != null &&
-                                user!.profileImage!.startsWith('http'))
-                            ? NetworkImage(user.profileImage!)
-                            : null,
-                        child:
-                            (user?.profileImage == null ||
-                                !user!.profileImage!.startsWith('http'))
-                            ? Text(
-                                displayName.substring(0, 1).toUpperCase(),
-                                style: AppTypography.displayLarge.copyWith(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              )
-                            : null,
+                  AppAvatar(
+                    imageUrl: user?.profileImage,
+                    name: displayName,
+                    radius: 44,
+                    badge: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: const BoxDecoration(
+                        color: AppColors.secondary,
+                        shape: BoxShape.circle,
                       ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: AppColors.secondary,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.verified_rounded,
-                            size: 14,
-                            color: Colors.white,
-                          ),
-                        ),
+                      child: const Icon(
+                        Icons.verified_rounded,
+                        size: 14,
+                        color: Colors.white,
                       ),
-                    ],
+                    ),
                   ),
                   const SizedBox(height: 14),
                   Text(

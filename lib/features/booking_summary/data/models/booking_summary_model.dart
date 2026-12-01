@@ -5,6 +5,7 @@ import 'package:prop_crm/features/date_time/data/models/time_slot_model.dart';
 import 'package:prop_crm/features/offers/data/models/coupon_model.dart';
 import 'package:prop_crm/features/services/data/models/service_model.dart';
 import 'package:prop_crm/features/services/data/models/service_package_model.dart';
+import 'package:prop_crm/features/services/data/models/service_products_response.dart';
 
 import 'pricing_breakdown_model.dart';
 
@@ -22,6 +23,7 @@ class BookingSummaryModel {
   final String? stylistName;
   final String? chairNumber;
   final String? productId;
+  final ConsumableProduct? selectedProduct;
   final String? allergies;
   final String? serviceDescription;
   final String? previousProductUsage;
@@ -40,6 +42,7 @@ class BookingSummaryModel {
     this.stylistName,
     this.chairNumber,
     this.productId,
+    this.selectedProduct,
     this.allergies,
     this.serviceDescription,
     this.previousProductUsage,
@@ -83,6 +86,8 @@ class BookingSummaryModel {
     bool clearChairNumber = false,
     String? productId,
     bool clearProductId = false,
+    ConsumableProduct? selectedProduct,
+    bool clearSelectedProduct = false,
     String? allergies,
     bool clearAllergies = false,
     String? serviceDescription,
@@ -108,6 +113,7 @@ class BookingSummaryModel {
       stylistName: clearStylistName ? null : (stylistName ?? this.stylistName),
       chairNumber: clearChairNumber ? null : (chairNumber ?? this.chairNumber),
       productId: clearProductId ? null : (productId ?? this.productId),
+      selectedProduct: clearSelectedProduct ? null : (selectedProduct ?? this.selectedProduct),
       allergies: clearAllergies ? null : (allergies ?? this.allergies),
       serviceDescription: clearServiceDescription
           ? null
@@ -166,6 +172,9 @@ class BookingSummaryModel {
       stylistName: json['stylistName'] as String?,
       chairNumber: json['chairNumber'] as String?,
       productId: json['productId'] as String?,
+      selectedProduct: json['selectedProduct'] is Map<String, dynamic>
+          ? ConsumableProduct.fromJson(json['selectedProduct'] as Map<String, dynamic>)
+          : null,
       allergies: json['allergies'] as String?,
       serviceDescription: json['serviceDescription'] as String?,
       previousProductUsage: json['previousProductUsage'] as String?,
@@ -194,6 +203,16 @@ class BookingSummaryModel {
       if (stylistName != null) 'stylistName': stylistName,
       if (chairNumber != null) 'chairNumber': chairNumber,
       if (productId != null) 'productId': productId,
+      if (selectedProduct != null)
+        'selectedProduct': {
+          '_id': selectedProduct!.id,
+          'name': selectedProduct!.name,
+          'brand': selectedProduct!.brand,
+          'category': selectedProduct!.description,
+          'servicePriceModifier': selectedProduct!.addedPrice,
+          'durationModifier': selectedProduct!.addedDuration,
+          'price': selectedProduct!.price,
+        },
       if (allergies != null) 'allergies': allergies,
       if (serviceDescription != null)
         'serviceDescription': serviceDescription,
@@ -220,6 +239,7 @@ class BookingSummaryModel {
           stylistName == other.stylistName &&
           chairNumber == other.chairNumber &&
           productId == other.productId &&
+          selectedProduct?.id == other.selectedProduct?.id &&
           allergies == other.allergies &&
           serviceDescription == other.serviceDescription &&
           previousProductUsage == other.previousProductUsage;
@@ -239,6 +259,7 @@ class BookingSummaryModel {
     stylistName,
     chairNumber,
     productId,
+    selectedProduct?.id,
     allergies,
     serviceDescription,
     previousProductUsage,

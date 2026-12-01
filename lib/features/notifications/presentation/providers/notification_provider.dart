@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../data/models/notification_model.dart';
 import '../../domain/repositories/notification_repository.dart';
 
@@ -32,9 +33,9 @@ class NotificationProvider extends ChangeNotifier {
     try {
       final data = await repository.getNotifications();
       _notificationsState = ViewState.success(data);
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _notificationsState = ViewState.error(appError.message);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _notificationsState = ViewState.error(failure.userMessage);
     }
 
     notifyListeners();

@@ -13,6 +13,7 @@ import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/core/utilities/validators.dart';
 import 'package:prop_crm/core/widgets/app_button.dart';
+import 'package:prop_crm/core/widgets/app_network_image.dart';
 import 'package:prop_crm/core/widgets/app_text_field.dart';
 import 'package:prop_crm/core/widgets/custom_app_bar.dart';
 import 'package:provider/provider.dart';
@@ -321,7 +322,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                             ),
                           ),
                           child: ClipOval(
-                            child: Image.network(url, fit: BoxFit.cover),
+                            child: AppNetworkImage(
+                              imageUrl: url,
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       );
@@ -373,15 +379,15 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         fit: BoxFit.cover,
       );
     } else if (_webImagePath != null) {
-      imageContent = Image.network(
-        _webImagePath!,
+      imageContent = AppNetworkImage(
+        imageUrl: _webImagePath!,
         width: 104,
         height: 104,
         fit: BoxFit.cover,
       );
     } else if (_selectedAvatarUrl != null) {
-      imageContent = Image.network(
-        _selectedAvatarUrl!,
+      imageContent = AppNetworkImage(
+        imageUrl: _selectedAvatarUrl!,
         width: 104,
         height: 104,
         fit: BoxFit.cover,

@@ -1,3 +1,5 @@
+import 'package:prop_crm/core/constants/api_constants.dart';
+
 class UserModel {
   final String id;
   final String name;
@@ -115,12 +117,23 @@ class UserModel {
         ? rawAge.toInt()
         : int.tryParse(rawAge?.toString() ?? '');
 
+    final rawProfileImage = json['profilePhoto'] ??
+        json['profileImage'] ??
+        json['photo'] ??
+        json['avatar'] ??
+        json['image'] ??
+        json['imageUrl'] ??
+        json['profilePic'] ??
+        json['profile_photo'] ??
+        json['profile_image'];
+    final parsedProfileImage = ApiConstants.resolveImageUrl(rawProfileImage);
+
     return UserModel(
       id: (json['id'] ?? json['_id'])?.toString() ?? '',
       name: name,
       phone: (json['phone'] ?? json['mobileNumber'] ?? '') as String? ?? '',
       email: json['email'] as String? ?? '',
-      profileImage: (json['profilePhoto'] ?? json['profileImage']) as String?,
+      profileImage: parsedProfileImage,
       gender: json['gender'] as String?,
       dateOfBirth: (json['dob'] ?? json['dateOfBirth']) as String?,
       age: age,

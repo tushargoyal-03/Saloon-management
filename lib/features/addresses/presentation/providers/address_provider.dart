@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../data/models/address_model.dart';
 import '../../domain/repositories/address_repository.dart';
 
@@ -65,11 +66,11 @@ class AddressProvider extends ChangeNotifier {
           _selectedAddress = defaultAddress;
         }
       }
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _addressesState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 
@@ -97,9 +98,9 @@ class AddressProvider extends ChangeNotifier {
       _isActionLoading = false;
       notifyListeners();
       return true;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _actionError = appError.message;
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _actionError = failure.userMessage;
       _isActionLoading = false;
       notifyListeners();
       return false;
@@ -121,9 +122,9 @@ class AddressProvider extends ChangeNotifier {
       _isActionLoading = false;
       notifyListeners();
       return true;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _actionError = appError.message;
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _actionError = failure.userMessage;
       _isActionLoading = false;
       notifyListeners();
       return false;
@@ -145,9 +146,9 @@ class AddressProvider extends ChangeNotifier {
       _isActionLoading = false;
       notifyListeners();
       return true;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _actionError = appError.message;
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _actionError = failure.userMessage;
       _isActionLoading = false;
       notifyListeners();
       return false;
@@ -166,9 +167,9 @@ class AddressProvider extends ChangeNotifier {
       _isActionLoading = false;
       notifyListeners();
       return true;
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
-      _actionError = appError.message;
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
+      _actionError = failure.userMessage;
       _isActionLoading = false;
       notifyListeners();
       return false;

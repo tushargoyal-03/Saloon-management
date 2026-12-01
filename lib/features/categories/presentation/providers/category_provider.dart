@@ -1,6 +1,7 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import 'package:prop_crm/core/base/view_state.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../data/models/category_model.dart';
 import '../../domain/repositories/category_repository.dart';
 
@@ -39,11 +40,11 @@ class CategoryProvider extends ChangeNotifier {
         result.sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
         _categoriesState = ViewState.success(result);
       }
-    } catch (e) {
-      final appError = ErrorHandler.handleError(e);
+    } catch (e, st) {
+      final failure = mapToAppFailure(e, st);
       _categoriesState = ViewState.error(
-        appError.message,
-        statusCode: appError.statusCode,
+        failure.userMessage,
+        statusCode: failure.statusCode,
       );
     }
 

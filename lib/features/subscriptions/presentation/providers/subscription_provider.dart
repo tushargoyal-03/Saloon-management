@@ -1,5 +1,6 @@
+import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
-import 'package:prop_crm/core/error/error_handler.dart';
+import 'package:prop_crm/core/networking/api_client.dart' show mapToAppFailure;
 import '../../data/models/subscription_invoice_model.dart';
 import '../../data/models/subscription_plan_model.dart';
 import '../../data/models/subscription_purchase_response_model.dart';
@@ -32,8 +33,8 @@ class SubscriptionProvider extends ChangeNotifier {
 
     try {
       _plans = await repository.getSubscriptionPlans(branchId: branchId);
-    } catch (e) {
-      _error = ErrorHandler.handleError(e).message;
+    } catch (e, st) {
+      _error = mapToAppFailure(e, st).userMessage;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -47,8 +48,8 @@ class SubscriptionProvider extends ChangeNotifier {
 
     try {
       _invoices = await repository.getSubscriptionInvoices();
-    } catch (e) {
-      _error = ErrorHandler.handleError(e).message;
+    } catch (e, st) {
+      _error = mapToAppFailure(e, st).userMessage;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -74,8 +75,8 @@ class SubscriptionProvider extends ChangeNotifier {
       _purchaseSuccessMessage = result.message;
       await loadInvoices();
       return result;
-    } catch (e) {
-      _error = ErrorHandler.handleError(e).message;
+    } catch (e, st) {
+      _error = mapToAppFailure(e, st).userMessage;
       return null;
     } finally {
       _isPurchasing = false;

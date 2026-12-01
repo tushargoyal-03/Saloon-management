@@ -5,12 +5,19 @@ import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/core/widgets/app_network_image.dart';
 import 'package:prop_crm/features/services/data/models/service_model.dart';
 import 'package:prop_crm/features/services/data/models/service_package_model.dart';
+import 'package:prop_crm/features/services/data/models/service_products_response.dart';
 
 class SummaryServiceCard extends StatelessWidget {
   final ServiceModel service;
   final ServicePackageModel? package;
+  final ConsumableProduct? selectedProduct;
 
-  const SummaryServiceCard({super.key, required this.service, this.package});
+  const SummaryServiceCard({
+    super.key,
+    required this.service,
+    this.package,
+    this.selectedProduct,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +78,18 @@ class SummaryServiceCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
+                if (selectedProduct != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    'Product: ${selectedProduct!.name}${selectedProduct!.brand.isNotEmpty ? ' (${selectedProduct!.brand})' : ''}',
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textSecondary,
+                      fontSize: 12,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
                 const SizedBox(height: 6),
 
                 // Duration & Rating Row

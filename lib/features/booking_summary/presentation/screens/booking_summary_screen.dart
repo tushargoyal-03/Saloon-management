@@ -156,6 +156,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
 
     // Package is optional. Service, date and time are still required.
     if (service != null && scheduledDate != null && timeSlot != null) {
+      provider.setSelectedProduct(widget.selectedProduct);
       provider.loadSummary(
         service: service,
         package: package,
@@ -167,6 +168,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
         stylistName: widget.stylistName,
         chairNumber: widget.chairNumber,
         productId: widget.productId,
+        selectedProduct: widget.selectedProduct,
       );
     }
   }
@@ -306,6 +308,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                 SummaryServiceCard(
                   service: summary.service,
                   package: summary.package,
+                  selectedProduct: summary.selectedProduct ?? summaryProvider.selectedProduct,
                 ),
                 const SizedBox(height: 16),
 

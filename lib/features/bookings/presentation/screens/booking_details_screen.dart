@@ -4,7 +4,9 @@ import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
+import 'package:prop_crm/core/widgets/app_avatar.dart';
 import 'package:prop_crm/core/widgets/app_button.dart';
+import 'package:prop_crm/core/widgets/app_network_image.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/core/widgets/app_loading_indicator.dart';
 import 'package:prop_crm/core/widgets/custom_app_bar.dart';
@@ -422,17 +424,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Icon(
-                  Icons.content_cut_rounded,
-                  color: AppColors.primary,
-                  size: 24,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: AppNetworkImage(
+                  imageUrl: booking.service.image,
+                  width: 48,
+                  height: 48,
+                  fit: BoxFit.cover,
+                  fallbackIcon: Icons.content_cut_rounded,
                 ),
               ),
               const SizedBox(width: 12),
@@ -612,34 +611,10 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              CircleAvatar(
+              AppAvatar(
+                imageUrl: authUser?.profileImage,
+                name: authUser?.name ?? 'Guest',
                 radius: 20,
-                backgroundColor: AppColors.primaryLight,
-                child:
-                    (authUser?.profileImage != null &&
-                        authUser!.profileImage!.isNotEmpty)
-                    ? ClipOval(
-                        child: Image.network(
-                          authUser.profileImage!,
-                          width: 40,
-                          height: 40,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => Text(
-                            initials,
-                            style: AppTypography.titleSmall.copyWith(
-                              color: AppColors.primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      )
-                    : Text(
-                        initials,
-                        style: AppTypography.titleSmall.copyWith(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
               ),
               const SizedBox(width: 12),
               Expanded(

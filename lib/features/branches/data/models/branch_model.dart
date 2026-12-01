@@ -1,3 +1,5 @@
+import 'package:prop_crm/core/constants/api_constants.dart';
+
 class BranchModel {
   final String id;
   final String name;
@@ -120,6 +122,21 @@ class BranchModel {
     final rawDist = json['distanceKm'] ?? json['distance'];
     final double? distanceKm = (rawDist as num?)?.toDouble();
 
+    final rawImage = json['imageUrl'] ??
+        json['image'] ??
+        json['coverImage'] ??
+        json['photo'] ??
+        json['thumbnail'] ??
+        json['banner'] ??
+        json['bannerImage'] ??
+        (json['images'] is List && (json['images'] as List).isNotEmpty
+            ? (json['images'] as List).first
+            : null) ??
+        (json['photos'] is List && (json['photos'] as List).isNotEmpty
+            ? (json['photos'] as List).first
+            : null);
+    final parsedImageUrl = ApiConstants.resolveImageUrl(rawImage);
+
     return BranchModel(
       id: (json['_id'] ?? json['id'] ?? '').toString(),
       name: json['name'] as String? ?? '',
@@ -131,7 +148,7 @@ class BranchModel {
           .toSet()
           .join(', '),
       phone: json['phone'] as String? ?? '',
-      imageUrl: json['imageUrl'] as String?,
+      imageUrl: parsedImageUrl,
       rating: (json['rating'] as num?)?.toDouble() ?? 4.8,
       reviewCount: (json['reviewCount'] as num?)?.toInt() ?? 0,
       workingDays: workingDays,

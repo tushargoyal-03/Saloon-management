@@ -99,7 +99,7 @@ class ProfileReferralCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      '₹150 Bonus',
+                      '₹500 Bonus',
                       style: AppTypography.labelSmall.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
@@ -112,7 +112,7 @@ class ProfileReferralCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Share your referral code. Friends get flat ₹100 OFF, and you get 150 Loyalty Bonus Points after their appointment!',
+            'Share your referral code. Friends get flat ₹200 OFF, and you get 500 Loyalty Bonus Points after their appointment!',
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.textSecondary,
               height: 1.4,
@@ -209,7 +209,7 @@ class ProfileReferralCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Have a referral code? Add code & claim ₹100',
+                        'Have a referral code? Add code & claim ₹200',
                         style: AppTypography.bodySmall.copyWith(
                           color: AppColors.secondary,
                           fontWeight: FontWeight.w600,

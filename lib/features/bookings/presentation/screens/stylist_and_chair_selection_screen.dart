@@ -5,6 +5,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/utilities/formatters.dart';
+import '../../../../core/widgets/app_avatar.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_loading_indicator.dart';
@@ -437,29 +438,27 @@ class _StylistAndChairSelectionScreenState
       child: Row(
         children: [
           // Avatar
-          CircleAvatar(
-            radius: 24,
-            backgroundColor: isSelected
-                ? AppColors.primary
-                : AppColors.primaryLight,
-            child: isAnyAvailable
-                ? Icon(
+          isAnyAvailable
+              ? CircleAvatar(
+                  radius: 24,
+                  backgroundColor: isSelected
+                      ? AppColors.primary
+                      : AppColors.primaryLight,
+                  child: Icon(
                     Icons.people_outline_rounded,
                     color: isSelected ? Colors.white : AppColors.primary,
                     size: 24,
-                  )
-                : (stylist.imageUrl != null && stylist.imageUrl!.isNotEmpty)
-                ? ClipOval(
-                    child: Image.network(
-                      stylist.imageUrl!,
-                      width: 48,
-                      height: 48,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => _buildInitials(stylist.name),
-                    ),
-                  )
-                : _buildInitials(stylist.name),
-          ),
+                  ),
+                )
+              : AppAvatar(
+                  imageUrl: stylist.imageUrl,
+                  name: stylist.name,
+                  radius: 24,
+                  backgroundColor: isSelected
+                      ? AppColors.primary
+                      : AppColors.primaryLight,
+                  textColor: isSelected ? Colors.white : AppColors.primary,
+                ),
           const SizedBox(width: 14),
 
           // Info
