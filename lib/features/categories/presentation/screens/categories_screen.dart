@@ -187,7 +187,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                   Navigator.pushNamed(
                                     context,
                                     AppRoutes.serviceListing,
-                                    arguments: {'categoryName': category.name},
+                                    arguments: {
+                                      'categoryId': category.id,
+                                      'categoryName': category.name,
+                                    },
                                   );
                                 },
                                 child: Padding(

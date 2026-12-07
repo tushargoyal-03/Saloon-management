@@ -170,8 +170,12 @@ abstract class ApiConstants {
 
   static String categoryById(String id) => '/api/customer/categories/$id';
 
-  /// GET /api/customer/services (query: branch, category, gender)
+  /// GET /api/customer/services (query: branch, categoryId, gender)
   static const String services = '/api/customer/services';
+
+  /// GET `/api/customer/services?categoryId=<id>`
+  static String servicesByCategory(String categoryId) =>
+      '/api/customer/services?categoryId=$categoryId';
 
   static String serviceById(String id) => '/api/customer/services/$id';
 

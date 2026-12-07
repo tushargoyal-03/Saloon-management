@@ -123,8 +123,10 @@ abstract class AppRouter {
 
           return MaterialPageRoute(
             settings: settings,
-            builder: (_) =>
-                ServiceListingScreen(category: args!['categoryName']),
+            builder: (_) => ServiceListingScreen(
+              categoryId: args?['categoryId'] as String?,
+              categoryName: args?['categoryName'] as String?,
+            ),
           );
         }
 

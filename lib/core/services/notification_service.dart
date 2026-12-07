@@ -1,11 +1,14 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:dio/dio.dart';
+import 'dart:ui';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:path_provider/path_provider.dart';
+
 import 'package:prop_crm/app/app_router.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
 import 'package:prop_crm/core/storage/storage_keys.dart';
@@ -13,22 +16,89 @@ import 'package:prop_crm/core/storage/storage_service.dart';
 import 'package:prop_crm/features/auth/domain/repositories/auth_repository.dart';
 import 'package:prop_crm/firebase_options.dart';
 
-/// Background FCM handler — must be top-level and annotated.
+const AndroidNotificationChannel notificationChannel =
+    AndroidNotificationChannel(
+      'high_importance_channel',
+      'High Importance Notifications',
+      description: 'Important application notifications.',
+      importance: Importance.high,
+    );
+
+const String notificationIcon = '@mipmap/ic_launcher';
+
+final FlutterLocalNotificationsPlugin backgroundNotifications =
+    FlutterLocalNotificationsPlugin();
+
+/// Must remain a top-level function.
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  DartPluginRegistrant.ensureInitialized();
+
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  debugPrint(
-    '[FCM:BG] id=${message.messageId} | '
-    'title=${message.notification?.title ?? message.data['title']}',
+
+  debugPrint('[FCM][BACKGROUND] Message received: ${message.messageId}');
+
+  // Notification payloads are automatically displayed by the OS
+  // when the app is in the background.
+  // Do not display them again.
+  if (message.notification != null) {
+    return;
+  }
+
+  // Data-only message: display a local notification.
+  final title = message.data['title']?.toString();
+  final body = message.data['body']?.toString();
+
+  if ((title == null || title.isEmpty) && (body == null || body.isEmpty)) {
+    debugPrint('[FCM][BACKGROUND] Empty notification data.');
+    return;
+  }
+
+  await backgroundNotifications.initialize(
+    settings: const InitializationSettings(
+      android: AndroidInitializationSettings(notificationIcon),
+      iOS: DarwinInitializationSettings(),
+    ),
   );
+
+  if (!kIsWeb && Platform.isAndroid) {
+    await backgroundNotifications
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(notificationChannel);
+  }
+
+  await backgroundNotifications.show(
+    id:
+        message.messageId?.hashCode ??
+        DateTime.now().microsecondsSinceEpoch.remainder(2147483647),
+    title: title ?? 'Notification',
+    body: body ?? '',
+    notificationDetails: const NotificationDetails(
+      android: AndroidNotificationDetails(
+        'high_importance_channel',
+        'High Importance Notifications',
+        channelDescription: 'Important application notifications.',
+        importance: Importance.high,
+        priority: Priority.high,
+        icon: notificationIcon,
+      ),
+      iOS: DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+    ),
+    payload: jsonEncode(message.data),
+  );
+
+  debugPrint('[FCM][BACKGROUND] Local notification displayed.');
 }
 
-/// Centralised notification service for Prop CRM (Salon Craft).
-///
-/// Handles FCM remote messages and flutter_local_notifications for both Android and iOS.
-/// Call [NotificationService.initialize()] in [main()] after initializing Firebase.
 class NotificationService {
   NotificationService._();
+
   static final NotificationService instance = NotificationService._();
 
   final FlutterLocalNotificationsPlugin _localNotifications =
@@ -36,174 +106,239 @@ class NotificationService {
 
   StorageService? _storageService;
   AuthRepository? _authRepository;
+
   String? _fcmToken;
+
+  bool _initialized = false;
+  bool _initializing = false;
+
+  StreamSubscription<RemoteMessage>? _foregroundSubscription;
+  StreamSubscription<RemoteMessage>? _openedSubscription;
+  StreamSubscription<String>? _tokenSubscription;
+
+  Map<String, dynamic>? _pendingNavigation;
 
   String? get fcmToken => _fcmToken;
 
-  static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
-    'high_importance_channel',
-    'High Importance Notifications',
-    description: 'Used for important Prop CRM notifications.',
-    importance: Importance.high,
-  );
+  // ------------------------------------------------------------
+  // INITIALIZATION
+  // ------------------------------------------------------------
 
-  // ── Initialization ────────────────────────────────────────────────────────────
-
-  static Future<void> initialize({
-    StorageService? storageService,
+  Future<void> initialize({
+    required StorageService storageService,
     AuthRepository? authRepository,
   }) async {
-    instance._storageService = storageService;
-    instance._authRepository = authRepository;
+    if (_initialized || _initializing) return;
 
-    // 1. Register background handler
-    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    _initializing = true;
 
-    final messaging = FirebaseMessaging.instance;
+    try {
+      _storageService = storageService;
+      _authRepository = authRepository;
 
-    // 2. Request permissions for iOS and web
-    final settings = await messaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-      provisional: false,
-    );
-    debugPrint('[FCM] Permission status: ${settings.authorizationStatus}');
+      // Register before handling incoming background messages.
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-    // 3. Android 13+ runtime notification permission
-    if (!kIsWeb && Platform.isAndroid) {
-      await instance._localNotifications
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.requestNotificationsPermission();
-    }
+      await _initializeLocalNotifications();
 
-    // 4. Initialise local notifications plugin
-    const androidSettings = AndroidInitializationSettings(
-      '@mipmap/launcher_icon',
-    );
-    const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
-    );
+      final messaging = FirebaseMessaging.instance;
 
-    await instance._localNotifications.initialize(
-      settings: const InitializationSettings(
-        android: androidSettings,
-        iOS: iosSettings,
-      ),
-      onDidReceiveNotificationResponse: (NotificationResponse response) {
-        debugPrint('[FCM:local] tapped payload=${response.payload}');
-        instance._handleNotificationTap(response.payload);
-      },
-    );
+      // Request permission.
+      final permission = await messaging.requestPermission(
+        alert: true,
+        badge: true,
+        sound: true,
+        provisional: false,
+      );
 
-    // 5. Create Android high-importance channel
-    await instance._localNotifications
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.createNotificationChannel(_channel);
+      debugPrint('[FCM] Permission: ${permission.authorizationStatus}');
 
-    // 6. Set iOS foreground presentation (delegated to flutter_local_notifications to avoid duplicates)
-    await messaging.setForegroundNotificationPresentationOptions(
-      alert: false,
-      badge: true,
-      sound: false,
-    );
+      if (!kIsWeb && Platform.isAndroid) {
+        await _localNotifications
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.requestNotificationsPermission();
+      }
 
-    // 7. Fetch & persist FCM token
-    await instance._retrieveAndSyncToken(messaging);
+      // Android channel.
+      if (!kIsWeb && Platform.isAndroid) {
+        await _localNotifications
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.createNotificationChannel(notificationChannel);
+      }
 
-    // Listen for token refreshes
-    // ignore: deprecated_member_use
-    messaging.onTokenRefresh.listen((token) async {
-      debugPrint('[FCM] Token refreshed: $token');
-      await instance._saveAndRegisterToken(token);
-    });
+      // iOS: We display foreground notifications ourselves.
+      await messaging.setForegroundNotificationPresentationOptions(
+        alert: false,
+        badge: false,
+        sound: false,
+      );
 
-    // 8. Listen for foreground messages
-    FirebaseMessaging.onMessage.listen(instance._onForegroundMessage);
+      // Listen before fetching the token.
+      _foregroundSubscription = FirebaseMessaging.onMessage.listen(
+        _onForegroundMessage,
+        onError: (error) {
+          debugPrint('[FCM] Foreground stream error: $error');
+        },
+      );
 
-    // 9. Background open (app was in background, user tapped notification)
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage msg) {
-      debugPrint('[FCM:BG-open] id=${msg.messageId}');
-      instance._handleMessageNavigation(msg.data);
-    });
+      _openedSubscription = FirebaseMessaging.onMessageOpenedApp.listen(
+        (message) {
+          debugPrint('[FCM] Background notification tapped.');
+          _queueNavigation(message.data);
+        },
+        onError: (error) {
+          debugPrint('[FCM] Opened stream error: $error');
+        },
+      );
 
-    // 10. Terminated open (app was terminated, user tapped notification)
-    final initialMessage = await messaging.getInitialMessage();
-    if (initialMessage != null) {
-      debugPrint('[FCM:terminated-open] id=${initialMessage.messageId}');
-      instance._handleMessageNavigation(initialMessage.data);
+      _tokenSubscription = messaging.onRegistered.listen(
+        (token) async {
+          debugPrint('[FCM] Token refreshed.');
+
+          await _saveToken(token);
+          await syncTokenWithBackend();
+        },
+        onError: (error) {
+          debugPrint('[FCM] Token refresh error: $error');
+        },
+      );
+
+      // Terminated-state notification tap.
+      final initialMessage = await messaging.getInitialMessage();
+
+      if (initialMessage != null) {
+        debugPrint('[FCM] App opened from terminated state.');
+        _queueNavigation(initialMessage.data);
+      }
+
+      // Retrieve FCM token.
+      await retrieveAndSyncToken();
+
+      // Handle local notification launch.
+      final launchDetails = await _localNotifications
+          .getNotificationAppLaunchDetails();
+
+      if (launchDetails?.didNotificationLaunchApp ?? false) {
+        final payload = launchDetails?.notificationResponse?.payload;
+
+        if (payload != null) {
+          _handlePayload(payload);
+        }
+      }
+
+      _initialized = true;
+
+      debugPrint('[FCM] Notification service initialized.');
+    } catch (e, stackTrace) {
+      debugPrint('[FCM] Initialization failed: $e');
+      debugPrintStack(stackTrace: stackTrace);
+      rethrow;
+    } finally {
+      _initializing = false;
     }
   }
 
-  // ── Token Management ──────────────────────────────────────────────────────────
+  // ------------------------------------------------------------
+  // LOCAL NOTIFICATION INITIALIZATION
+  // ------------------------------------------------------------
 
-  Future<void> _retrieveAndSyncToken(FirebaseMessaging messaging) async {
+  Future<void> _initializeLocalNotifications() async {
+    await _localNotifications.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings(notificationIcon),
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
+      ),
+      onDidReceiveNotificationResponse: (response) {
+        _handlePayload(response.payload);
+      },
+    );
+  }
+
+  // ------------------------------------------------------------
+  // FCM TOKEN MANAGEMENT
+  // ------------------------------------------------------------
+
+  Future<void> retrieveAndSyncToken() async {
     try {
+      final messaging = FirebaseMessaging.instance;
+
       if (!kIsWeb && Platform.isIOS) {
-        String? apnsToken = await messaging.getAPNSToken();
-        int attempts = 0;
-        while (apnsToken == null && attempts < 10) {
-          await Future.delayed(const Duration(seconds: 1));
+        String? apnsToken;
+
+        for (int i = 0; i < 15; i++) {
           apnsToken = await messaging.getAPNSToken();
-          attempts++;
+
+          if (apnsToken != null) break;
+
+          await Future.delayed(const Duration(seconds: 1));
         }
 
         if (apnsToken == null) {
           debugPrint(
-            '[FCM] APNS token is null after $attempts attempts. Note: iOS Simulators cannot receive remote APNs notifications.',
+            '[FCM] APNs token unavailable. '
+            'Cannot safely retrieve iOS FCM token yet.',
           );
-        } else {
-          debugPrint('[FCM] APNS token obtained successfully.');
+          return;
         }
       }
 
-      // ignore: deprecated_member_use
       final token = await messaging.getToken();
-      if (token != null) {
-        debugPrint('[FCM] FCM registration token: $token');
-        await _saveAndRegisterToken(token);
+
+      if (token == null || token.isEmpty) {
+        debugPrint('[FCM] FCM token is null.');
+        return;
       }
-    } catch (e) {
-      debugPrint('[FCM] Failed to get token: $e');
+
+      await _saveToken(token);
+      await syncTokenWithBackend();
+    } catch (e, stackTrace) {
+      debugPrint('[FCM] Token retrieval failed: $e');
+      debugPrintStack(stackTrace: stackTrace);
     }
   }
 
-  Future<void> _saveAndRegisterToken(String token) async {
+  Future<void> _saveToken(String token) async {
     _fcmToken = token;
-    if (_storageService != null) {
-      await _storageService!.setString(StorageKeys.fcmToken, token);
-    }
-    // If user is already authenticated, register with the backend
-    await syncTokenWithBackend();
+
+    await _storageService?.setString(StorageKeys.fcmToken, token);
+
+    debugPrint('[FCM] Token saved successfully.');
   }
 
-  /// Syncs the current FCM token with the backend API
-  Future<bool> syncTokenWithBackend([AuthRepository? authRepository]) async {
+  Future<bool> syncTokenWithBackend({AuthRepository? authRepository}) async {
     final repo = authRepository ?? _authRepository;
+
     final token = _fcmToken ?? _storageService?.getString(StorageKeys.fcmToken);
 
     if (token == null || token.isEmpty || repo == null) {
+      debugPrint('[FCM] Missing token or repository.');
       return false;
     }
 
     final authToken = _storageService?.getString(StorageKeys.authToken);
+
     if (authToken == null || authToken.isEmpty) {
-      // User is not authenticated yet; token is cached and will sync on login
+      debugPrint('[FCM] User not authenticated. Token cached.');
       return false;
     }
 
     try {
       final success = await repo.registerFcmToken(token);
-      debugPrint('[FCM] Synced FCM token with backend: success=$success');
+
+      debugPrint('[FCM] Backend registration: $success');
+
       return success;
-    } catch (e) {
-      debugPrint('[FCM] Failed to sync token with backend: $e');
+    } catch (e, stackTrace) {
+      debugPrint('[FCM] Backend registration failed: $e');
+      debugPrintStack(stackTrace: stackTrace);
       return false;
     }
   }
@@ -212,153 +347,144 @@ class NotificationService {
     StorageService? storageService,
     AuthRepository? authRepository,
   }) {
-    if (storageService != null) _storageService = storageService;
-    if (authRepository != null) _authRepository = authRepository;
+    if (storageService != null) {
+      _storageService = storageService;
+    }
+
+    if (authRepository != null) {
+      _authRepository = authRepository;
+    }
   }
 
-  // ── Foreground message handler ────────────────────────────────────────────────
+  // ------------------------------------------------------------
+  // FOREGROUND MESSAGE
+  // ------------------------------------------------------------
 
   Future<void> _onForegroundMessage(RemoteMessage message) async {
-    debugPrint(
-      '[FCM:FG] id=${message.messageId} | '
-      'title=${message.notification?.title ?? message.data['title']}',
-    );
+    debugPrint('[FCM][FOREGROUND] Received: ${message.messageId}');
 
-    final notification = message.notification;
     final title =
-        notification?.title ??
-        message.data['title'] as String? ??
+        message.notification?.title ??
+        message.data['title']?.toString() ??
         'Notification';
-    final body = notification?.body ?? message.data['body'] as String? ?? '';
 
-    final imageUrl =
-        notification?.android?.imageUrl ??
-        notification?.apple?.imageUrl ??
-        message.data['image'] as String? ??
-        message.data['imageUrl'] as String?;
+    final body =
+        message.notification?.body ?? message.data['body']?.toString() ?? '';
 
-    BigPictureStyleInformation? bigPicture;
-    String? iosImagePath;
-
-    if (imageUrl != null && imageUrl.isNotEmpty) {
-      final androidBitmap = await _downloadBitmap(imageUrl);
-      if (androidBitmap != null) {
-        bigPicture = BigPictureStyleInformation(
-          androidBitmap,
-          largeIcon: androidBitmap,
-          contentTitle: title,
-          summaryText: body,
-        );
-      }
-      iosImagePath = await _downloadFile(imageUrl, 'fcm_img.jpg');
+    if (title.isEmpty && body.isEmpty) {
+      debugPrint('[FCM] Empty foreground notification.');
+      return;
     }
 
     final id =
-        notification?.hashCode ??
-        (DateTime.now().millisecondsSinceEpoch ~/ 1000).abs();
+        message.messageId?.hashCode ??
+        DateTime.now().microsecondsSinceEpoch.remainder(2147483647);
 
     await _localNotifications.show(
       id: id,
       title: title,
       body: body,
-      notificationDetails: NotificationDetails(
+      notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
-          _channel.id,
-          _channel.name,
-          channelDescription: _channel.description,
-          icon: '@mipmap/launcher_icon',
+          'high_importance_channel',
+          'High Importance Notifications',
+          channelDescription: 'Important application notifications.',
+          icon: notificationIcon,
           importance: Importance.high,
           priority: Priority.high,
-          styleInformation: bigPicture,
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,
           presentBadge: true,
           presentSound: true,
-          attachments: iosImagePath != null
-              ? [DarwinNotificationAttachment(iosImagePath)]
-              : null,
         ),
       ),
-      payload: message.data.isNotEmpty ? jsonEncode(message.data) : null,
+      payload: jsonEncode(message.data),
     );
   }
 
-  // ── Notification Tap Navigation ───────────────────────────────────────────────
+  // ------------------------------------------------------------
+  // NOTIFICATION NAVIGATION
+  // ------------------------------------------------------------
 
-  void _handleNotificationTap(String? payload) {
+  void _queueNavigation(Map<String, dynamic> data) {
+    _pendingNavigation = Map<String, dynamic>.from(data);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      handlePendingNavigation();
+    });
+  }
+
+  void handlePendingNavigation() {
+    final data = _pendingNavigation;
+
+    if (data == null) return;
+
+    final navigator = AppRouter.navigatorKey.currentState;
+
+    if (navigator == null) {
+      debugPrint('[FCM] Navigator not ready. Navigation queued.');
+      return;
+    }
+
+    _pendingNavigation = null;
+
+    final route = data['route']?.toString() ?? data['screen']?.toString();
+
+    if (route == null || route.isEmpty) {
+      navigator.pushNamed(AppRoutes.notifications);
+      return;
+    }
+
+    // Only navigate to routes registered by your application.
+    final allowedRoutes = <String>{
+      AppRoutes.notifications,
+      // Add other valid route constants here.
+    };
+
+    if (!allowedRoutes.contains(route)) {
+      debugPrint('[FCM] Invalid notification route: $route');
+
+      navigator.pushNamed(AppRoutes.notifications);
+      return;
+    }
+
+    navigator.pushNamed(route);
+  }
+
+  void _handlePayload(String? payload) {
     if (payload == null || payload.isEmpty) {
-      _navigateTo(AppRoutes.notifications);
+      _queueNavigation({});
       return;
     }
 
     try {
       final decoded = jsonDecode(payload);
-      if (decoded is Map<String, dynamic>) {
-        _handleMessageNavigation(decoded);
-        return;
-      }
-    } catch (_) {}
 
-    _navigateTo(AppRoutes.notifications);
-  }
-
-  void _handleMessageNavigation(Map<String, dynamic> data) {
-    final route = data['route'] as String? ?? data['screen'] as String?;
-    if (route != null && route.isNotEmpty) {
-      _navigateTo(route);
-    } else {
-      _navigateTo(AppRoutes.notifications);
-    }
-  }
-
-  void _navigateTo(String routeName) {
-    final nav = AppRouter.navigatorKey.currentState;
-    if (nav != null) {
-      nav.pushNamed(routeName);
-    } else {
-      debugPrint(
-        '[FCM] Navigator state was null when trying to route to $routeName',
-      );
-    }
-  }
-
-  // ── Image download helpers (using Dio) ────────────────────────────────────────
-
-  static final _dio = Dio(
-    BaseOptions(connectTimeout: const Duration(seconds: 10)),
-  );
-
-  static Future<ByteArrayAndroidBitmap?> _downloadBitmap(String url) async {
-    try {
-      final response = await _dio.get<List<int>>(
-        url,
-        options: Options(responseType: ResponseType.bytes),
-      );
-      if (response.statusCode == 200 && response.data != null) {
-        return ByteArrayAndroidBitmap(Uint8List.fromList(response.data!));
+      if (decoded is Map) {
+        _queueNavigation(Map<String, dynamic>.from(decoded));
+      } else {
+        _queueNavigation({});
       }
     } catch (e) {
-      debugPrint('[NotificationService] bitmap download error: $e');
+      debugPrint('[FCM] Invalid notification payload: $e');
+      _queueNavigation({});
     }
-    return null;
   }
 
-  static Future<String?> _downloadFile(String url, String fileName) async {
-    try {
-      final dir = await getTemporaryDirectory();
-      final filePath = '${dir.path}/$fileName';
-      final response = await _dio.get<List<int>>(
-        url,
-        options: Options(responseType: ResponseType.bytes),
-      );
-      if (response.statusCode == 200 && response.data != null) {
-        await File(filePath).writeAsBytes(response.data!);
-        return filePath;
-      }
-    } catch (e) {
-      debugPrint('[NotificationService] file download error: $e');
-    }
-    return null;
+  // ------------------------------------------------------------
+  // CLEANUP
+  // ------------------------------------------------------------
+
+  Future<void> disposeListeners() async {
+    await _foregroundSubscription?.cancel();
+    await _openedSubscription?.cancel();
+    await _tokenSubscription?.cancel();
+
+    _foregroundSubscription = null;
+    _openedSubscription = null;
+    _tokenSubscription = null;
+
+    _initialized = false;
   }
 }

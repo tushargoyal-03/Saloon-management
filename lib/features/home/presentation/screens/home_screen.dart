@@ -300,34 +300,44 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
 
                     // Notification Icon with unread badge
-                    Stack(
-                      children: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.notifications_none_rounded,
-                            size: 24,
-                            color: AppColors.textPrimary,
-                          ),
-                          onPressed: () {
-                            Navigator.pushNamed(
-                              context,
-                              AppRoutes.notifications,
-                            );
-                          },
-                        ),
-                        Positioned(
-                          top: 10,
-                          right: 12,
-                          child: Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              color: AppColors.primary,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                      ],
+                    // Stack(
+                    //   children: [
+                    //     IconButton(
+                    //       icon: const Icon(
+                    //         Icons.notifications_none_rounded,
+                    //         size: 24,
+                    //         color: AppColors.textPrimary,
+                    //       ),
+                    //       onPressed: () {
+                    //         Navigator.pushNamed(
+                    //           context,
+                    //           AppRoutes.notifications,
+                    //         );
+                    //       },
+                    //     ),
+                    //     Positioned(
+                    //       top: 10,
+                    //       right: 12,
+                    //       child: Container(
+                    //         width: 8,
+                    //         height: 8,
+                    //         decoration: const BoxDecoration(
+                    //           color: AppColors.primary,
+                    //           shape: BoxShape.circle,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
+                    IconButton(
+                      icon: const Icon(
+                        Icons.notifications_none_rounded,
+                        size: 24,
+                        color: AppColors.textPrimary,
+                      ),
+                      onPressed: () {
+                        Navigator.pushNamed(context, AppRoutes.notifications);
+                      },
                     ),
 
                     // Profile Avatar
@@ -792,11 +802,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildApiCategoryItem(CategoryModel cat) {
     return InkWell(
       onTap: () {
-        Navigator.push(
+        Navigator.pushNamed(
           context,
-          MaterialPageRoute(
-            builder: (_) => ServiceListingScreen(category: cat.name),
-          ),
+          AppRoutes.serviceListing,
+          arguments: {'categoryId': cat.id, 'categoryName': cat.name},
         );
       },
       borderRadius: BorderRadius.circular(16),
@@ -857,7 +866,10 @@ class _HomeScreenState extends State<HomeScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ServiceListingScreen(category: cat['title']),
+            builder: (_) => ServiceListingScreen(
+              categoryId: cat['id'] as String?,
+              categoryName: cat['title'] as String?,
+            ),
           ),
         );
       },

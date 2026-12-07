@@ -75,9 +75,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
           if (provider.notifications.isEmpty) {
             return RefreshIndicator(
-              onRefresh: () => provider.loadNotifications(),
+              onRefresh: () => provider.loadNotifications(forceRefresh: true),
               color: AppColors.primary,
               child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 children: [
                   SizedBox(height: MediaQuery.of(context).size.height * 0.25),
                   _buildEmptyState(),
@@ -87,14 +88,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           }
 
           return RefreshIndicator(
-            onRefresh: () => provider.loadNotifications(),
+            onRefresh: () => provider.loadNotifications(forceRefresh: true),
             color: AppColors.primary,
             child: ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               itemCount: provider.notifications.length,
               separatorBuilder: (context, index) => const SizedBox(height: 10),
               itemBuilder: (context, index) {
                 final notif = provider.notifications[index];
+
                 return GestureDetector(
                   onTap: () {
                     if (!notif.isRead) {

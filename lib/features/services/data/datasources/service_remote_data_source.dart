@@ -28,9 +28,6 @@ class ServiceRemoteDataSourceImpl implements ServiceRemoteDataSource {
     String? query,
   }) async {
     final queryParams = <String, dynamic>{};
-    if (categoryId != null && categoryId.isNotEmpty) {
-      queryParams['category'] = categoryId;
-    }
     if (branchId != null && branchId.isNotEmpty) {
       queryParams['branch'] = branchId;
     }
@@ -41,8 +38,19 @@ class ServiceRemoteDataSourceImpl implements ServiceRemoteDataSource {
       queryParams['q'] = query;
     }
 
+    final bool hasCategoryId = categoryId != null && categoryId.isNotEmpty;
+    final String endpoint;
+    if (hasCategoryId && queryParams.isEmpty) {
+      endpoint = ApiConstants.servicesByCategory(categoryId);
+    } else {
+      endpoint = ApiConstants.services;
+      if (hasCategoryId) {
+        queryParams['categoryId'] = categoryId;
+      }
+    }
+
     final response = await apiService.get<List<ServiceModel>>(
-      ApiConstants.services,
+      endpoint,
       queryParameters: queryParams.isNotEmpty ? queryParams : null,
       fromJson: (json) {
         final List<dynamic> items;

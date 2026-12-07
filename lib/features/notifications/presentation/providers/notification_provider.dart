@@ -21,6 +21,7 @@ class NotificationProvider extends ChangeNotifier {
 
   Future<void> loadNotifications({bool forceRefresh = false}) async {
     if (_notificationsState.isLoading) return;
+
     if (!forceRefresh &&
         _notificationsState.isSuccess &&
         notifications.isNotEmpty) {
@@ -32,13 +33,14 @@ class NotificationProvider extends ChangeNotifier {
 
     try {
       final data = await repository.getNotifications();
+
       _notificationsState = ViewState.success(data);
     } catch (e, st) {
       final failure = mapToAppFailure(e, st);
       _notificationsState = ViewState.error(failure.userMessage);
+    } finally {
+      notifyListeners();
     }
-
-    notifyListeners();
   }
 
   Future<void> markAsRead(String id) async {

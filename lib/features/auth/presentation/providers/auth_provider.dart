@@ -69,7 +69,7 @@ class AuthProvider extends ChangeNotifier {
           _status = AuthStatus.profileIncomplete;
         } else {
           _status = AuthStatus.authenticated;
-          unawaited(NotificationService.instance.syncTokenWithBackend(repository));
+          unawaited(NotificationService.instance.syncTokenWithBackend());
         }
       }
     } catch (e) {
@@ -141,7 +141,7 @@ class AuthProvider extends ChangeNotifier {
 
       if (response.isProfileComplete && response.user.isProfileComplete) {
         _status = AuthStatus.authenticated;
-        unawaited(NotificationService.instance.syncTokenWithBackend(repository));
+        unawaited(NotificationService.instance.syncTokenWithBackend());
       } else {
         _status = AuthStatus.profileIncomplete;
       }
