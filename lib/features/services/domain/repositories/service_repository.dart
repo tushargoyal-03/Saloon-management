@@ -14,5 +14,5 @@ abstract class ServiceRepository {
 
   Future<List<ServicePackageModel>> getPackagesByServiceId(String serviceId);
 
-  Future<ServiceProductsResponse> getProductsForService(String serviceId);
+  Future<ServiceProductsResponse> getProductsForService(String branchId);
 }

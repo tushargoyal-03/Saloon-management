@@ -10,15 +10,19 @@ class ServiceProductsResponse {
   });
 
   factory ServiceProductsResponse.fromJson(Map<String, dynamic> json) {
-    // Actual API response: { count: 2, data: { products: [] } }
-    final data = json['data'] is Map
-        ? Map<String, dynamic>.from(json['data'] as Map)
+    // Handles: { data: { products: [] } }, { data: [] }, or { products: [] }
+    final rawData = json['data'];
+    final data = rawData is Map
+        ? Map<String, dynamic>.from(rawData)
         : <String, dynamic>{};
 
-    final rawProducts = (data['products'] ?? json['products']) as List? ?? [];
+    final rawProducts = (data['products'] ??
+            (rawData is List ? rawData : null) ??
+            json['products']) as List? ??
+        [];
 
     return ServiceProductsResponse(
-      success: json['success'] == true,
+      success: json['success'] == true || !json.containsKey('success'),
       service: json['service'] is Map
           ? ServiceProductInfo.fromJson(
               Map<String, dynamic>.from(json['service'] as Map),
@@ -79,10 +83,10 @@ class ConsumableProduct {
 
   factory ConsumableProduct.fromJson(Map<String, dynamic> json) {
     return ConsumableProduct(
-      id: json['_id']?.toString() ?? '',
+      id: (json['_id'] ?? json['id'])?.toString() ?? '',
       name: json['name']?.toString() ?? '',
       brand: json['brand']?.toString() ?? '',
-      description: json['category']?.toString() ?? '',
+      description: (json['category'] ?? json['description'])?.toString() ?? '',
       addedPrice: (json['servicePriceModifier'] as num?)?.toDouble() ?? 0,
       addedDuration: (json['durationModifier'] as num?)?.toInt() ?? 0,
       price: (json['price'] as num?)?.toDouble() ?? 0,

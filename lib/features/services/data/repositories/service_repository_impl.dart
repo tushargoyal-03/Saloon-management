@@ -42,13 +42,13 @@ class ServiceRepositoryImpl implements ServiceRepository {
   }
 
   @override
-  Future<ServiceProductsResponse> getProductsForService(String serviceId) {
+  Future<ServiceProductsResponse> getProductsForService(String branchId) {
     final dataSource = productsRemoteDataSource;
 
     if (dataSource == null) {
       throw StateError('Service products data source has not been configured.');
     }
 
-    return dataSource.getProductsForService(serviceId);
+    return dataSource.getProductsForService(branchId);
   }
 }

@@ -4,7 +4,7 @@ import 'package:prop_crm/core/networking/api_client.dart';
 import '../models/service_products_response.dart';
 
 abstract class ServiceProductsRemoteDataSource {
-  Future<ServiceProductsResponse> getProductsForService(String serviceId);
+  Future<ServiceProductsResponse> getProductsForService(String branchId);
 }
 
 class ServiceProductsRemoteDataSourceImpl
@@ -15,25 +15,38 @@ class ServiceProductsRemoteDataSourceImpl
 
   @override
   Future<ServiceProductsResponse> getProductsForService(
-    String serviceId,
+    String branchId,
   ) async {
-    final id = serviceId.trim();
+    final id = branchId.trim();
 
     if (id.isEmpty) {
-      throw ArgumentError('Service ID cannot be empty');
+      throw ArgumentError('Branch ID cannot be empty');
     }
 
     final response = await apiService.get<ServiceProductsResponse>(
-      '${ApiConstants.productsForService}/${Uri.encodeComponent(id)}',
+      ApiConstants.productsForService,
+      queryParameters: {'branchId': id},
       fromJson: (json) {
+        if (json is List) {
+          return ServiceProductsResponse.fromJson({
+            'success': true,
+            'data': {'products': json},
+          });
+        }
+
         if (json is! Map) {
           throw const FormatException('Invalid products API response format');
         }
 
-        return ServiceProductsResponse.fromJson({
-          'success': true,
-          'data': Map<String, dynamic>.from(json),
-        });
+        final map = Map<String, dynamic>.from(json);
+        if (map.containsKey('products')) {
+          return ServiceProductsResponse.fromJson({
+            'success': true,
+            'data': map,
+          });
+        }
+
+        return ServiceProductsResponse.fromJson(map);
       },
     );
 

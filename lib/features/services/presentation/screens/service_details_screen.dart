@@ -33,6 +33,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = context.read<ServiceDetailsProvider>();
+      final branchId = context.read<BranchProvider>().selectedBranch?.id ?? '';
 
       // Retrieve navigation arguments; may contain the full ServiceModel.
       final args =
@@ -43,13 +44,13 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
       if (passedService != null) {
         // Use the passed service data directly, avoiding the unsupported /services/:id call.
         provider.setService(passedService);
-        // Still need to load products for this service.
-        provider.fetchProductsForService(passedService.id);
       } else {
         // Fallback to fetching from the repository if the model was not provided.
         provider.fetchServiceDetails(widget.serviceId);
-        provider.fetchProductsForService(widget.serviceId);
       }
+
+      // Load products for the currently selected branch.
+      provider.fetchProductsForService(branchId);
     });
   }
 
@@ -309,8 +310,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                               ),
                             ),
                             child: InkWell(
-                              onTap: () {
-                                Navigator.push(
+                              onTap: () async {
+                                await Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                     builder: (_) => const BranchSelectionScreen(
@@ -318,6 +319,17 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                     ),
                                   ),
                                 );
+                                if (!context.mounted) return;
+                                final newBranchId = context
+                                    .read<BranchProvider>()
+                                    .selectedBranch
+                                    ?.id;
+                                if (newBranchId != null &&
+                                    newBranchId.isNotEmpty) {
+                                  context
+                                      .read<ServiceDetailsProvider>()
+                                      .fetchProductsForService(newBranchId);
+                                }
                               },
                               child: Row(
                                 children: [
@@ -440,9 +452,18 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       const SizedBox(height: 24),
 
                       // =================================================
+                      // PRODUCTS & ADD-ONS (BELOW ABOUT THIS SERVICE)
+                      // =================================================
+                      _buildProductsSection(provider),
+
+                      // =================================================
                       // PACKAGES
                       // =================================================
                       if (service.packages.isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        _buildDivider(),
+                        const SizedBox(height: 24),
+
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -480,67 +501,6 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                             ),
                           );
                         }),
-                      ],
-
-                      // =================================================
-                      // PRODUCTS & ADD-ONS
-                      // =================================================
-
-                      // =================================================
-                      // PRODUCTS & ADD-ONS
-                      // =================================================
-                      if (provider.isProductsLoading) ...[
-                        const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(16),
-                            child: CircularProgressIndicator(),
-                          ),
-                        ),
-                      ] else if (provider.hasProductsError) ...[
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: Text(
-                            provider.productsErrorMessage ??
-                                'Could not load products.',
-                            style: AppTypography.bodyMedium.copyWith(
-                              color: AppColors.error,
-                            ),
-                          ),
-                        ),
-                      ] else if (provider.products.isNotEmpty) ...[
-                        const SizedBox(height: 16),
-
-                        Text(
-                          'Select Product Brand',
-                          style: AppTypography.titleLarge.copyWith(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-
-                        const SizedBox(height: 14),
-
-                        ...provider.products.map((prod) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: _buildProductCard(
-                              product: prod,
-                              isSelected:
-                                  provider.selectedProduct?.id == prod.id,
-                              onTap: () {
-                                provider.selectProduct(prod);
-                              },
-                            ),
-                          );
-                        }),
-                      ] else ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          'No additional products are available for this service.',
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
                       ],
 
                       const SizedBox(height: 14),
@@ -944,6 +904,94 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
             ],
           ),
         ),
+      ],
+    );
+  }
+
+  Widget _buildProductsSection(ServiceDetailsProvider provider) {
+    final branchId = context.watch<BranchProvider>().selectedBranch?.id;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Select Product Brand',
+              style: AppTypography.titleLarge.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            if (provider.products.isNotEmpty)
+              Text(
+                '${provider.products.length} options',
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.textTertiary,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        if (branchId == null || branchId.isEmpty)
+          Text(
+            'Select a salon branch above to view available products.',
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          )
+        else if (provider.isProductsLoading)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: CircularProgressIndicator(),
+            ),
+          )
+        else if (provider.hasProductsError)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  provider.productsErrorMessage ?? 'Could not load products.',
+                  style: AppTypography.bodyMedium.copyWith(
+                    color: AppColors.error,
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () {
+                  provider.fetchProductsForService(
+                    branchId,
+                    forceRefresh: true,
+                  );
+                },
+                child: const Text('Retry'),
+              ),
+            ],
+          )
+        else if (provider.products.isNotEmpty)
+          ...provider.products.map((prod) {
+            final isSelected = provider.selectedProduct?.id == prod.id;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: _buildProductCard(
+                product: prod,
+                isSelected: isSelected,
+                onTap: () {
+                  provider.selectProduct(isSelected ? null : prod);
+                },
+              ),
+            );
+          })
+        else
+          Text(
+            'No additional products are available for this branch.',
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
       ],
     );
   }

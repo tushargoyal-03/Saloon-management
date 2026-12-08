@@ -18,10 +18,12 @@ class ServiceDetailsProvider extends ChangeNotifier {
 
   ServicePackageModel? _selectedPackage;
   ConsumableProduct? _selectedProduct;
+  String? _loadedBranchId;
 
   void setService(ServiceModel service) {
     _serviceState = ViewState.success(service);
     _selectedPackage = null;
+    _selectedProduct = null;
     if (service.packages.isNotEmpty) {
       _selectedPackage = service.packages.first;
     }
@@ -85,28 +87,41 @@ class ServiceDetailsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // New: fetch products associated with this service.
-
+  // Fetch products associated with the selected branch.
   Future<void> fetchProductsForService(
-    String serviceId, {
+    String branchId, {
     bool forceRefresh = false,
   }) async {
+    final normalizedBranchId = branchId.trim();
+    if (normalizedBranchId.isEmpty) {
+      _productsState = ViewState.initial();
+      _selectedProduct = null;
+      _loadedBranchId = null;
+      notifyListeners();
+      return;
+    }
+
     if (isProductsLoading) return;
     if (!forceRefresh &&
         _productsState.isSuccess &&
         _productsState.data != null &&
-        service?.id == serviceId) {
+        _loadedBranchId == normalizedBranchId) {
       return;
     }
 
     debugPrint('[SERVICE PRODUCTS] Fetch started');
-    debugPrint('[SERVICE PRODUCTS] Service ID: $serviceId');
+    debugPrint('[SERVICE PRODUCTS] Branch ID: $normalizedBranchId');
 
     _productsState = ViewState.loading();
+    if (_loadedBranchId != normalizedBranchId) {
+      _selectedProduct = null;
+    }
     notifyListeners();
 
     try {
-      final response = await repository.getProductsForService(serviceId);
+      final response = await repository.getProductsForService(
+        normalizedBranchId,
+      );
 
       debugPrint('[SERVICE PRODUCTS] API success: ${response.success}');
       debugPrint(
@@ -121,6 +136,7 @@ class ServiceDetailsProvider extends ChangeNotifier {
         );
       }
 
+      _loadedBranchId = normalizedBranchId;
       _productsState = ViewState.success(response);
     } catch (e, stackTrace) {
       debugPrint('[SERVICE PRODUCTS] ERROR: $e');
