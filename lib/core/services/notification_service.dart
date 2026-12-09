@@ -24,7 +24,7 @@ const AndroidNotificationChannel notificationChannel =
       importance: Importance.high,
     );
 
-const String notificationIcon = '@mipmap/ic_launcher';
+const String notificationIcon = '@mipmap/launcher_icon';
 
 final FlutterLocalNotificationsPlugin backgroundNotifications =
     FlutterLocalNotificationsPlugin();
