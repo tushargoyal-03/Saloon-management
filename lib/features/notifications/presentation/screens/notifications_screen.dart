@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utilities/extensions.dart';
 import '../../../../core/widgets/app_error_view.dart';
@@ -29,7 +28,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(
         title: 'Notifications',
         showBackButton: true,
@@ -47,7 +46,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 child: Text(
                   'Mark all read',
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -76,7 +75,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           if (provider.notifications.isEmpty) {
             return RefreshIndicator(
               onRefresh: () => provider.loadNotifications(forceRefresh: true),
-              color: AppColors.primary,
+              color: context.appColors.primary,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 children: [
@@ -89,7 +88,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
           return RefreshIndicator(
             onRefresh: () => provider.loadNotifications(forceRefresh: true),
-            color: AppColors.primary,
+            color: context.appColors.primary,
             child: ListView.separated(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -118,12 +117,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: notif.isRead ? AppColors.surface : AppColors.primaryLight,
+        color: notif.isRead ? context.appColors.surface : context.appColors.primaryLight,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: notif.isRead
-              ? AppColors.border
-              : AppColors.primary.withValues(alpha: 0.3),
+              ? context.appColors.border
+              : context.appColors.primary.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -154,7 +153,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           fontWeight: notif.isRead
                               ? FontWeight.w600
                               : FontWeight.w700,
-                          color: AppColors.textPrimary,
+                          color: context.appColors.textPrimary,
                         ),
                       ),
                     ),
@@ -162,7 +161,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     Text(
                       notif.timestamp,
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textTertiary,
+                        color: context.appColors.textTertiary,
                         fontSize: 11,
                       ),
                     ),
@@ -172,7 +171,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 Text(
                   notif.message,
                   style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     fontSize: 13,
                     height: 1.4,
                   ),
@@ -197,13 +196,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceMuted,
+                      color: context.appColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
                       'ID: ${notif.appointmentId}',
                       style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
                       ),
@@ -219,8 +218,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               width: 8,
               height: 8,
               margin: const EdgeInsets.only(top: 6),
-              decoration: const BoxDecoration(
-                color: AppColors.primary,
+              decoration: BoxDecoration(
+                color: context.appColors.primary,
                 shape: BoxShape.circle,
               ),
             ),
@@ -237,28 +236,27 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceMuted,
+            decoration: BoxDecoration(
+              color: context.appColors.surfaceMuted,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.notifications_none_rounded,
               size: 48,
-              color: AppColors.textTertiary,
+              color: context.appColors.textTertiary,
             ),
           ),
           const SizedBox(height: 18),
           Text(
             'No Notifications',
-            style: AppTypography.titleLarge.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             'You have no salon updates or messages right now.',
             style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           ),
         ],

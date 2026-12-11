@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
 import 'package:prop_crm/features/categories/data/models/category_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class CategoryStrip extends StatelessWidget {
   final List<CategoryModel> categories;
@@ -49,8 +49,7 @@ class CategoryStrip extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Categories',
-                  style: AppTypography.titleLarge.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                     fontSize: 18,
                   ),
                 ),
@@ -63,7 +62,7 @@ class CategoryStrip extends StatelessWidget {
                 child: Text(
                   'See all',
                   style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -103,10 +102,10 @@ class CategoryStrip extends StatelessWidget {
                         width: 56,
                         height: 56,
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
+                          color: context.appColors.surfaceMuted,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.border,
+                            color: context.appColors.border,
                             width: 1.0,
                           ),
                         ),
@@ -114,7 +113,7 @@ class CategoryStrip extends StatelessWidget {
                           child: Icon(
                             iconData,
                             size: 24,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                           ),
                         ),
                       ),
@@ -124,7 +123,7 @@ class CategoryStrip extends StatelessWidget {
                       Text(
                         cat.name,
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.textPrimary,
+                          color: context.appColors.textPrimary,
                           fontWeight: FontWeight.w600,
                           fontSize: 11,
                         ),

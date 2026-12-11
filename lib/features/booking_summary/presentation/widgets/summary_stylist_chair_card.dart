@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class SummaryStylistChairCard extends StatelessWidget {
   final String? stylistName;
@@ -38,13 +38,13 @@ class SummaryStylistChairCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.content_cut_rounded,
                       size: 16,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -52,7 +52,7 @@ class SummaryStylistChairCard extends StatelessWidget {
                     'Stylist & Chair',
                     style: AppTypography.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                   ),
                 ],
@@ -69,7 +69,7 @@ class SummaryStylistChairCard extends StatelessWidget {
                     child: Text(
                       'Change',
                       style: AppTypography.labelLarge.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -78,7 +78,7 @@ class SummaryStylistChairCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          const Divider(color: AppColors.borderSubtle, height: 1),
+          Divider(color: context.appColors.borderSubtle, height: 1),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -90,13 +90,13 @@ class SummaryStylistChairCard extends StatelessWidget {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: AppColors.primaryLight,
+                        color: context.appColors.primaryLight,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.person_rounded,
                         size: 20,
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -107,7 +107,7 @@ class SummaryStylistChairCard extends StatelessWidget {
                           Text(
                             'Hairstylist',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                               fontSize: 10,
                             ),
                           ),
@@ -115,7 +115,7 @@ class SummaryStylistChairCard extends StatelessWidget {
                             effectiveStylist,
                             style: AppTypography.bodySmall.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -130,7 +130,7 @@ class SummaryStylistChairCard extends StatelessWidget {
               Container(
                 width: 1,
                 height: 32,
-                color: AppColors.borderSubtle,
+                color: context.appColors.borderSubtle,
                 margin: const EdgeInsets.symmetric(horizontal: 12),
               ),
 
@@ -141,14 +141,14 @@ class SummaryStylistChairCard extends StatelessWidget {
                     Container(
                       width: 36,
                       height: 36,
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondaryLight,
+                      decoration: BoxDecoration(
+                        color: context.appColors.secondaryLight,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.chair_alt_rounded,
                         size: 20,
-                        color: AppColors.secondary,
+                        color: context.appColors.secondary,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -159,7 +159,7 @@ class SummaryStylistChairCard extends StatelessWidget {
                           Text(
                             'Salon Station',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                               fontSize: 10,
                             ),
                           ),
@@ -167,7 +167,7 @@ class SummaryStylistChairCard extends StatelessWidget {
                             effectiveChair,
                             style: AppTypography.bodySmall.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

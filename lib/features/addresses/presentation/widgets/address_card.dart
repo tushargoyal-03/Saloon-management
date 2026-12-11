@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import '../../data/models/address_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class AddressCard extends StatelessWidget {
   final AddressModel address;
@@ -45,17 +46,17 @@ class AddressCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: (isSelectionMode && isSelected)
               ? const Color(0xFFEEF2FF)
-              : AppColors.surface,
+              : context.appColors.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: (isSelectionMode && isSelected)
-                ? AppColors.primary
-                : AppColors.border,
+                ? context.appColors.primary
+                : context.appColors.border,
             width: (isSelectionMode && isSelected) ? 2.0 : 1.0,
           ),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: AppColors.shadow,
+              color: context.appColors.shadow,
               blurRadius: 4,
               offset: Offset(0, 1),
             ),
@@ -72,14 +73,14 @@ class AddressCard extends StatelessWidget {
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
                     color: (isSelectionMode && isSelected)
-                        ? AppColors.primaryLight
-                        : AppColors.surfaceMuted,
+                        ? context.appColors.primaryLight
+                        : context.appColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
                     _getLabelIcon(address.label),
                     size: 16,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -91,8 +92,8 @@ class AddressCard extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: (isSelectionMode && isSelected)
-                        ? AppColors.primary
-                        : AppColors.textPrimary,
+                        ? context.appColors.primary
+                        : context.appColors.textPrimary,
                   ),
                 ),
 
@@ -129,8 +130,8 @@ class AddressCard extends StatelessWidget {
                         : Icons.radio_button_unchecked_rounded,
                     size: 20,
                     color: isSelected
-                        ? AppColors.primary
-                        : AppColors.textTertiary,
+                        ? context.appColors.primary
+                        : context.appColors.textTertiary,
                   ),
               ],
             ),
@@ -141,7 +142,7 @@ class AddressCard extends StatelessWidget {
               address.shortAddress,
               style: AppTypography.bodyMedium.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.appColors.textPrimary,
                 fontSize: 13,
               ),
               maxLines: 2,
@@ -155,7 +156,7 @@ class AddressCard extends StatelessWidget {
               Text(
                 'Near ${address.landmark!.trim()}',
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                   fontSize: 12,
                 ),
               ),
@@ -167,13 +168,13 @@ class AddressCard extends StatelessWidget {
             Text(
               address.localitySummary,
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
                 fontSize: 12,
               ),
             ),
 
             const SizedBox(height: 10),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: context.appColors.border),
             const SizedBox(height: 6),
 
             // Actions Row: Edit, Set as Default, Delete
@@ -194,7 +195,7 @@ class AddressCard extends StatelessWidget {
                     child: Text(
                       'Make Default',
                       style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -213,15 +214,15 @@ class AddressCard extends StatelessWidget {
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.edit_outlined,
                       size: 14,
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                     ),
                     label: Text(
                       'Edit',
                       style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

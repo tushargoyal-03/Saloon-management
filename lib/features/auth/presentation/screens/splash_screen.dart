@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_strings.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/features/auth/presentation/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -80,8 +80,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: colors.surface,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -98,15 +99,15 @@ class _SplashScreenState extends State<SplashScreen>
                         width: 96,
                         height: 96,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
-                            colors: [Color(0xFF8B5A42), Color(0xFF1C1917)],
+                            colors: [colors.primary, colors.primaryDark],
                           ),
                           borderRadius: BorderRadius.circular(28),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.35),
+                              color: colors.primary.withValues(alpha: 0.35),
                               blurRadius: 24,
                               offset: const Offset(0, 10),
                             ),
@@ -115,10 +116,10 @@ class _SplashScreenState extends State<SplashScreen>
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.content_cut_rounded,
                               size: 44,
-                              color: AppColors.textInverse,
+                              color: colors.onPrimary,
                             ),
                             Positioned(
                               top: 20,
@@ -126,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen>
                               child: Icon(
                                 Icons.auto_awesome_rounded,
                                 size: 16,
-                                color: AppColors.secondary.withValues(
+                                color: colors.secondary.withValues(
                                   alpha: 0.9,
                                 ),
                               ),
@@ -138,7 +139,7 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         AppStrings.appName,
                         style: AppTypography.displayLarge.copyWith(
-                          color: AppColors.textPrimary,
+                          color: colors.textPrimary,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -0.5,
                         ),
@@ -147,7 +148,7 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         AppStrings.appTagline,
                         style: AppTypography.bodyMedium.copyWith(
-                          color: AppColors.textSecondary,
+                          color: colors.textSecondary,
                           letterSpacing: 0.2,
                         ),
                       ),
@@ -156,12 +157,12 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
               const Spacer(),
-              const SizedBox(
+              SizedBox(
                 width: 24,
                 height: 24,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
+                  valueColor: AlwaysStoppedAnimation<Color>(colors.primary),
                 ),
               ),
               const SizedBox(height: 32),

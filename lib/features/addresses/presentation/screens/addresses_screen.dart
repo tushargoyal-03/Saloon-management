@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/widgets/app_button.dart';
@@ -75,7 +74,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
     final selectedAddress = addressProvider.selectedAddress;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(
         title: widget.isSelectionMode ? 'Select Address' : 'Saved Addresses',
         actions: [
@@ -113,7 +112,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
 
           return RefreshIndicator(
             onRefresh: () => addressProvider.fetchAddresses(forceRefresh: true),
-            color: AppColors.primary,
+            color: context.appColors.primary,
             child: ListView(
               padding: const EdgeInsets.all(16.0),
               children: [
@@ -127,10 +126,10 @@ class _AddressesScreenState extends State<AddressesScreen> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: context.appColors.surface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.4),
+                        color: context.appColors.primary.withValues(alpha: 0.4),
                         width: 1.0,
                       ),
                     ),
@@ -138,13 +137,13 @@ class _AddressesScreenState extends State<AddressesScreen> {
                       children: [
                         Container(
                           padding: const EdgeInsets.all(6),
-                          decoration: const BoxDecoration(
-                            color: AppColors.primaryLight,
+                          decoration: BoxDecoration(
+                            color: context.appColors.primaryLight,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.add_rounded,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             size: 18,
                           ),
                         ),
@@ -152,7 +151,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
                         Text(
                           'Add New Address',
                           style: AppTypography.titleSmall.copyWith(
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -188,14 +187,14 @@ class _AddressesScreenState extends State<AddressesScreen> {
       bottomNavigationBar: widget.isSelectionMode
           ? Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
+              decoration: BoxDecoration(
+                color: context.appColors.surface,
                 border: Border(
-                  top: BorderSide(color: AppColors.border, width: 1.0),
+                  top: BorderSide(color: context.appColors.border, width: 1.0),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.shadowMedium,
+                    color: context.appColors.shadowMedium,
                     offset: Offset(0, -4),
                     blurRadius: 10,
                   ),
@@ -229,9 +228,9 @@ class _AddressesScreenState extends State<AddressesScreen> {
         return Container(
           padding: const EdgeInsets.all(16.0),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.appColors.border),
           ),
           child: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,

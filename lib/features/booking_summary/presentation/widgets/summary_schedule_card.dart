@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/features/date_time/data/models/service_date_model.dart';
 import 'package:prop_crm/features/date_time/data/models/time_slot_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class SummaryScheduleCard extends StatelessWidget {
   final ServiceDateModel scheduledDate;
@@ -42,13 +42,13 @@ class SummaryScheduleCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.event_available_rounded,
                       size: 16,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -56,7 +56,7 @@ class SummaryScheduleCard extends StatelessWidget {
                     'Scheduled Appointment',
                     style: AppTypography.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                   ),
                 ],
@@ -73,7 +73,7 @@ class SummaryScheduleCard extends StatelessWidget {
                     child: Text(
                       'Edit',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -87,10 +87,10 @@ class SummaryScheduleCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.calendar_today_rounded,
                 size: 16,
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -98,7 +98,7 @@ class SummaryScheduleCard extends StatelessWidget {
                   formattedDate,
                   style: AppTypography.bodyMedium.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
               ),
@@ -110,10 +110,10 @@ class SummaryScheduleCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.schedule_rounded,
                 size: 16,
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -121,7 +121,7 @@ class SummaryScheduleCard extends StatelessWidget {
                   timeSlot.formattedLabel,
                   style: AppTypography.bodyMedium.copyWith(
                     fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
               ),

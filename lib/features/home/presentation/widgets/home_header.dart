@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
 import 'package:prop_crm/core/widgets/app_avatar.dart';
 import 'package:prop_crm/features/auth/presentation/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
 import '../providers/home_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
@@ -39,7 +39,7 @@ class HomeHeader extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -65,14 +65,14 @@ class HomeHeader extends StatelessWidget {
                             style: AppTypography.titleSmall.copyWith(
                               fontWeight: FontWeight.w800,
                               fontSize: 15,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                           ),
                           const SizedBox(width: 2),
-                          const Icon(
+                          Icon(
                             Icons.keyboard_arrow_down_rounded,
                             size: 18,
-                            color: AppColors.textPrimary,
+                            color: context.appColors.textPrimary,
                           ),
                         ],
                       ),
@@ -80,7 +80,7 @@ class HomeHeader extends StatelessWidget {
                       Text(
                         homeProvider.currentAddress,
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -102,16 +102,16 @@ class HomeHeader extends StatelessWidget {
           width: 38,
           height: 38,
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.appColors.border),
           ),
           child: IconButton(
             key: const Key('dashboard_notification_button'),
             padding: EdgeInsets.zero,
-            icon: const Icon(
+            icon: Icon(
               Icons.notifications_none_rounded,
-              color: AppColors.textPrimary,
+              color: context.appColors.textPrimary,
               size: 20,
             ),
             tooltip: 'Notifications',
@@ -133,9 +133,9 @@ class HomeHeader extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: context.appColors.surface,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: context.appColors.border),
             ),
             alignment: Alignment.center,
             child: (user?.profileImage != null && user!.profileImage!.isNotEmpty)
@@ -144,9 +144,9 @@ class HomeHeader extends StatelessWidget {
                     name: user.name,
                     radius: 16,
                   )
-                : const Icon(
+                : Icon(
                     Icons.person_outline_rounded,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                     size: 20,
                   ),
           ),

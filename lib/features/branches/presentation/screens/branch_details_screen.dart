@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/utilities/extensions.dart';
@@ -17,19 +16,20 @@ class BranchDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: colors.background,
       appBar: CustomAppBar(title: branch.name, showBackButton: true),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border)),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          border: Border(top: BorderSide(color: colors.border)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.shadowMedium,
+              color: colors.shadowMedium,
               blurRadius: 10,
-              offset: Offset(0, -3),
+              offset: const Offset(0, -3),
             ),
           ],
         ),
@@ -70,23 +70,23 @@ class BranchDetailsScreen extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface.withValues(alpha: 0.9),
+                      color: colors.surface.withValues(alpha: 0.9),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.star_rounded,
                           size: 16,
-                          color: AppColors.warning,
+                          color: colors.warning,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           '${branch.rating} (${branch.reviewCount})',
                           style: AppTypography.labelSmall.copyWith(
                             fontWeight: FontWeight.w700,
-                            color: AppColors.textPrimary,
+                            color: colors.textPrimary,
                           ),
                         ),
                       ],
@@ -109,6 +109,7 @@ class BranchDetailsScreen extends StatelessWidget {
                         child: Text(
                           branch.name,
                           style: AppTypography.titleLarge.copyWith(
+                            color: colors.textPrimary,
                             fontWeight: FontWeight.w800,
                             fontSize: 22,
                           ),
@@ -121,16 +122,16 @@ class BranchDetailsScreen extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: branch.isActive
-                              ? AppColors.successLight
-                              : AppColors.errorLight,
+                              ? colors.successLight
+                              : colors.errorLight,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           branch.isActive ? 'Active' : 'Closed',
                           style: AppTypography.labelSmall.copyWith(
                             color: branch.isActive
-                                ? AppColors.success
-                                : AppColors.error,
+                                ? colors.success
+                                : colors.error,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -143,17 +144,17 @@ class BranchDetailsScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: colors.surface,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: colors.border),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.location_on_outlined,
                           size: 20,
-                          color: AppColors.primary,
+                          color: colors.primary,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -163,7 +164,7 @@ class BranchDetailsScreen extends StatelessWidget {
                               Text(
                                 'Address',
                                 style: AppTypography.labelSmall.copyWith(
-                                  color: AppColors.textTertiary,
+                                  color: colors.textTertiary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -171,7 +172,7 @@ class BranchDetailsScreen extends StatelessWidget {
                               Text(
                                 branch.address,
                                 style: AppTypography.bodyMedium.copyWith(
-                                  color: AppColors.textPrimary,
+                                  color: colors.textPrimary,
                                 ),
                               ),
                             ],
@@ -186,16 +187,16 @@ class BranchDetailsScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: colors.surface,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: colors.border),
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.phone_outlined,
                           size: 20,
-                          color: AppColors.primary,
+                          color: colors.primary,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -205,7 +206,7 @@ class BranchDetailsScreen extends StatelessWidget {
                               Text(
                                 'Contact Desk',
                                 style: AppTypography.labelSmall.copyWith(
-                                  color: AppColors.textTertiary,
+                                  color: colors.textTertiary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -213,7 +214,7 @@ class BranchDetailsScreen extends StatelessWidget {
                               Text(
                                 branch.phone,
                                 style: AppTypography.bodyMedium.copyWith(
-                                  color: AppColors.textPrimary,
+                                  color: colors.textPrimary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -229,6 +230,7 @@ class BranchDetailsScreen extends StatelessWidget {
                   Text(
                     'Salon Hours',
                     style: AppTypography.titleMedium.copyWith(
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -236,37 +238,39 @@ class BranchDetailsScreen extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: colors.surface,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: colors.border),
                     ),
                     child: Column(
                       children: [
                         Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.schedule_rounded,
                               size: 18,
-                              color: AppColors.primary,
+                              color: colors.primary,
                             ),
                             const SizedBox(width: 8),
                             Text(
                               'Open Today: ${branch.openingTime} - ${branch.closingTime}',
                               style: AppTypography.bodyMedium.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.textPrimary,
+                                color: colors.textPrimary,
                               ),
                             ),
                           ],
                         ),
                         const Divider(height: 20),
                         _buildWorkingDayRow(
+                          context,
                           'Monday - Friday',
                           '${branch.openingTime} - ${branch.closingTime}',
                           true,
                         ),
                         const SizedBox(height: 6),
                         _buildWorkingDayRow(
+                          context,
                           'Saturday - Sunday',
                           '${branch.openingTime} - ${branch.closingTime}',
                           true,
@@ -280,6 +284,7 @@ class BranchDetailsScreen extends StatelessWidget {
                   Text(
                     'Salon Amenities',
                     style: AppTypography.titleMedium.copyWith(
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -294,23 +299,23 @@ class BranchDetailsScreen extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: colors.surface,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: colors.border),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.check_circle_outline_rounded,
                               size: 14,
-                              color: AppColors.primary,
+                              color: colors.primary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               amenity,
                               style: AppTypography.bodySmall.copyWith(
-                                color: AppColors.textPrimary,
+                                color: colors.textPrimary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -328,6 +333,7 @@ class BranchDetailsScreen extends StatelessWidget {
                       Text(
                         'Services at this Branch',
                         style: AppTypography.titleMedium.copyWith(
+                          color: colors.textPrimary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -338,7 +344,7 @@ class BranchDetailsScreen extends StatelessWidget {
                         child: Text(
                           'View All',
                           style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.primary,
+                            color: colors.primary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -387,20 +393,26 @@ class BranchDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildWorkingDayRow(String days, String hours, bool isOpen) {
+  Widget _buildWorkingDayRow(
+    BuildContext context,
+    String days,
+    String hours,
+    bool isOpen,
+  ) {
+    final colors = context.appColors;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           days,
           style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textSecondary,
+            color: colors.textSecondary,
           ),
         ),
         Text(
           hours,
           style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textPrimary,
+            color: colors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -415,12 +427,13 @@ class BranchDetailsScreen extends StatelessWidget {
     String serviceId,
     BuildContext context,
   ) {
+    final colors = context.appColors;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: colors.border),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -432,6 +445,7 @@ class BranchDetailsScreen extends StatelessWidget {
                 Text(
                   name,
                   style: AppTypography.titleSmall.copyWith(
+                    color: colors.textPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -439,7 +453,7 @@ class BranchDetailsScreen extends StatelessWidget {
                 Text(
                   duration,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textTertiary,
+                    color: colors.textTertiary,
                     fontSize: 11,
                   ),
                 ),
@@ -451,6 +465,7 @@ class BranchDetailsScreen extends StatelessWidget {
               Text(
                 price,
                 style: AppTypography.priceMedium.copyWith(
+                  color: colors.primary,
                   fontWeight: FontWeight.w800,
                   fontSize: 15,
                 ),
@@ -464,10 +479,10 @@ class BranchDetailsScreen extends StatelessWidget {
                     arguments: {'serviceId': serviceId},
                   );
                 },
-                child: const Icon(
+                child: Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 14,
-                  color: AppColors.primary,
+                  color: colors.primary,
                 ),
               ),
             ],

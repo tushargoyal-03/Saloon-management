@@ -4,6 +4,7 @@ import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../offers/data/models/coupon_model.dart';
 import '../../../offers/presentation/screens/offers_screen.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class SummaryCouponCard extends StatefulWidget {
   final CouponModel? appliedCoupon;
@@ -63,16 +64,15 @@ class _SummaryCouponCardState extends State<SummaryCouponCard> {
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.confirmation_num_outlined,
                     size: 18,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Salon Offers & Coupons',
-                    style: AppTypography.titleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
+                    style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -99,7 +99,7 @@ class _SummaryCouponCardState extends State<SummaryCouponCard> {
                 child: Text(
                   'View Coupons',
                   style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -138,7 +138,7 @@ class _SummaryCouponCardState extends State<SummaryCouponCard> {
                         Text(
                           widget.appliedCoupon!.description,
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                             fontSize: 11,
                           ),
                         ),
@@ -147,7 +147,7 @@ class _SummaryCouponCardState extends State<SummaryCouponCard> {
                   ),
                   IconButton(
                     icon: const Icon(Icons.close_rounded, size: 18),
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     onPressed: widget.onRemoveCoupon,
                   ),
                 ],
@@ -165,14 +165,14 @@ class _SummaryCouponCardState extends State<SummaryCouponCard> {
                       decoration: InputDecoration(
                         hintText: 'Enter coupon code (e.g. GLOW20)',
                         hintStyle: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textTertiary,
+                          color: context.appColors.textTertiary,
                         ),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 14,
                           vertical: 10,
                         ),
                         filled: true,
-                        fillColor: AppColors.surfaceMuted,
+                        fillColor: context.appColors.surfaceMuted,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide.none,
@@ -194,7 +194,7 @@ class _SummaryCouponCardState extends State<SummaryCouponCard> {
                             }
                           },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
+                      backgroundColor: context.appColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(

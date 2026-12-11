@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
 import '../constants/app_typography.dart';
+import '../utilities/extensions.dart';
 
 class AppLoadingIndicator extends StatelessWidget {
   final String? message;
@@ -18,6 +18,7 @@ class AppLoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -28,7 +29,7 @@ class AppLoadingIndicator extends StatelessWidget {
             child: CircularProgressIndicator(
               strokeWidth: 3.0,
               valueColor: AlwaysStoppedAnimation<Color>(
-                color ?? AppColors.primary,
+                color ?? colors.primary,
               ),
             ),
           ),
@@ -37,7 +38,7 @@ class AppLoadingIndicator extends StatelessWidget {
             Text(
               message!,
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: colors.textSecondary,
               ),
             ),
           ],
@@ -94,6 +95,7 @@ class _AppSkeletonState extends State<AppSkeleton>
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
@@ -101,7 +103,7 @@ class _AppSkeletonState extends State<AppSkeleton>
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            color: AppColors.surfaceMuted.withValues(alpha: _animation.value),
+            color: colors.surfaceMuted.withValues(alpha: _animation.value),
             borderRadius: BorderRadius.circular(widget.borderRadius),
           ),
         );

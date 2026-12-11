@@ -6,7 +6,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -80,16 +79,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       firstDate: DateTime(1920),
       lastDate: now,
       builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColors.primary,
-              onPrimary: Colors.white,
-              onSurface: AppColors.textPrimary,
-            ),
-          ),
-          child: child!,
-        );
+        return Theme(data: Theme.of(context), child: child!);
       },
     );
 
@@ -210,16 +200,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         : (_formatDisplayDob(user?.dateOfBirth) ?? 'Select Date of Birth');
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Edit Salon Profile',
         showBackButton: true,
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border)),
+        decoration: BoxDecoration(
+          color: context.appColors.surface,
+          border: Border(top: BorderSide(color: context.appColors.border)),
         ),
         child: SafeArea(
           child: AppButton(text: 'Save Changes', onPressed: _handleSave),
@@ -242,15 +232,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
                       return CircleAvatar(
                         radius: 46,
-                        backgroundColor: AppColors.primaryLight,
+                        backgroundColor: context.appColors.primaryLight,
                         backgroundImage: imageProvider,
                         child: _isUploadingPhoto
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 24,
                                 height: 24,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: AppColors.primary,
+                                  color: context.appColors.primary,
                                 ),
                               )
                             : (imageProvider == null
@@ -261,7 +251,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                               .toUpperCase()
                                         : 'A',
                                     style: AppTypography.displayMedium.copyWith(
-                                      color: AppColors.primary,
+                                      color: context.appColors.primary,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   )
@@ -276,8 +266,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       onTap: _pickAndUploadPhoto,
                       child: Container(
                         padding: const EdgeInsets.all(8),
-                        decoration: const BoxDecoration(
-                          color: AppColors.primary,
+                        decoration: BoxDecoration(
+                          color: context.appColors.primary,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -334,7 +324,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               'Gender *',
               style: AppTypography.labelLarge.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.appColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -350,16 +340,16 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       _selectedGender = gender;
                     });
                   },
-                  selectedColor: AppColors.primary,
-                  backgroundColor: AppColors.surface,
+                  selectedColor: context.appColors.primary,
+                  backgroundColor: context.appColors.surface,
                   labelStyle: AppTypography.labelSmall.copyWith(
-                    color: isSelected ? Colors.white : AppColors.textSecondary,
+                    color: isSelected ? Colors.white : context.appColors.textSecondary,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                     side: BorderSide(
-                      color: isSelected ? AppColors.primary : AppColors.border,
+                      color: isSelected ? context.appColors.primary : context.appColors.border,
                     ),
                   ),
                 );
@@ -372,7 +362,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               'Date of Birth (DD/MM/YYYY) *',
               style: AppTypography.labelLarge.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: context.appColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -385,9 +375,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   vertical: 14,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: context.appColors.surface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.appColors.border),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -395,14 +385,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     Text(
                       dobDisplay,
                       style: AppTypography.bodyMedium.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.calendar_today_rounded,
                       size: 18,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                   ],
                 ),
@@ -413,15 +403,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             // Aesthetic Preferences Card (Section 2.5)
             Text(
               'Stylist Consultation & Preferences',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               'Help your stylist personalize treatments to your skin and hair tone.',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
             ),
             const SizedBox(height: 14),

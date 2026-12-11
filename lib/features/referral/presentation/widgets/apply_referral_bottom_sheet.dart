@@ -7,6 +7,7 @@ import '../../../../core/widgets/app_text_field.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../loyalty/presentation/providers/loyalty_provider.dart';
 import '../providers/referral_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class ApplyReferralBottomSheet extends StatefulWidget {
   const ApplyReferralBottomSheet({super.key});
@@ -86,8 +87,8 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
 
     return Container(
       padding: EdgeInsets.fromLTRB(24, 20, 24, 24 + bottomInset),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: context.appColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SingleChildScrollView(
@@ -101,7 +102,7 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 20),
                 decoration: BoxDecoration(
-                  color: AppColors.border,
+                  color: context.appColors.border,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -112,12 +113,12 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.redeem_rounded,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       size: 24,
                     ),
                   ),
@@ -128,14 +129,13 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                       children: [
                         Text(
                           'Have a Referral Code?',
-                          style: AppTypography.titleLarge.copyWith(
-                            fontWeight: FontWeight.w700,
+                          style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                           ),
                         ),
                         Text(
                           'Enter code to unlock welcome bonus discounts',
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                         ),
                       ],
@@ -148,9 +148,9 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                 label: 'Referral Code',
                 hint: 'e.g. LX-ROSE-4321',
                 controller: _codeController,
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.discount_outlined,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   size: 20,
                 ),
               ),
@@ -191,9 +191,9 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceMuted,
+                  color: context.appColors.surfaceMuted,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.appColors.border),
                 ),
                 child: Row(
                   children: [
@@ -207,7 +207,7 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                       child: Text(
                         'Get flat ₹100 discount on your first appointment + 100 welcome bonus points!',
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.textPrimary,
+                          color: context.appColors.textPrimary,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -252,7 +252,7 @@ class _ApplyReferralBottomSheetState extends State<ApplyReferralBottomSheet> {
                 _successMsg,
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
+                  color: context.appColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 24),

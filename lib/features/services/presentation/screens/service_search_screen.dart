@@ -10,6 +10,7 @@ import 'package:prop_crm/core/widgets/app_network_image.dart';
 import '../../data/models/service_model.dart';
 import '../providers/service_provider.dart';
 import '../../../categories/presentation/providers/category_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class ServiceSearchScreen extends StatefulWidget {
   const ServiceSearchScreen({super.key});
@@ -65,14 +66,14 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.appColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_rounded,
-            color: AppColors.textPrimary,
+            color: context.appColors.textPrimary,
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -87,20 +88,20 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
             decoration: InputDecoration(
               hintText: 'Search haircut, facial, spa, manicure...',
               hintStyle: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
                 fontSize: 13,
               ),
-              prefixIcon: const Icon(
+              prefixIcon: Icon(
                 Icons.search_rounded,
-                color: AppColors.primary,
+                color: context.appColors.primary,
                 size: 20,
               ),
               suffixIcon: _query.isNotEmpty
                   ? IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.close_rounded,
                         size: 18,
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                       onPressed: () {
                         _searchController.clear();
@@ -109,7 +110,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                     )
                   : null,
               filled: true,
-              fillColor: AppColors.surfaceMuted,
+              fillColor: context.appColors.surfaceMuted,
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
                 vertical: 0,
@@ -127,7 +128,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
           // Filter Chips
           if (categoryNames.length > 1)
             Container(
-              color: AppColors.surface,
+              color: context.appColors.surface,
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: SizedBox(
                 height: 36,
@@ -148,12 +149,12 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                           _selectedCategory = cat;
                         });
                       },
-                      selectedColor: AppColors.primary,
-                      backgroundColor: AppColors.surfaceMuted,
+                      selectedColor: context.appColors.primary,
+                      backgroundColor: context.appColors.surfaceMuted,
                       labelStyle: AppTypography.labelSmall.copyWith(
                         color: isSelected
                             ? Colors.white
-                            : AppColors.textSecondary,
+                            : context.appColors.textSecondary,
                         fontWeight: isSelected
                             ? FontWeight.w700
                             : FontWeight.w500,
@@ -162,8 +163,8 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                         borderRadius: BorderRadius.circular(20),
                         side: BorderSide(
                           color: isSelected
-                              ? AppColors.primary
-                              : AppColors.border,
+                              ? context.appColors.primary
+                              : context.appColors.border,
                         ),
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -177,11 +178,11 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: AppColors.background,
+            color: context.appColors.background,
             child: Text(
               'Showing ${results.length} salon services',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -212,12 +213,12 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
   Widget _buildServiceCard(BuildContext context, ServiceModel service) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
+        border: Border.all(color: context.appColors.border),
+        boxShadow: [
           BoxShadow(
-            color: AppColors.shadow,
+            color: context.appColors.shadow,
             offset: Offset(0, 2),
             blurRadius: 10,
           ),
@@ -263,13 +264,13 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryLight,
+                          color: context.appColors.primaryLight,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           service.duration,
                           style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                           ),
@@ -278,8 +279,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                       const SizedBox(height: 4),
                       Text(
                         service.name,
-                        style: AppTypography.titleSmall.copyWith(
-                          fontWeight: FontWeight.w700,
+                        style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -288,7 +288,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                       Text(
                         service.description,
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                           fontSize: 11,
                         ),
                         maxLines: 2,
@@ -303,8 +303,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                             children: [
                               Text(
                                 AppFormatters.formatCurrency(service.startingPrice),
-                                style: AppTypography.priceMedium.copyWith(
-                                  fontWeight: FontWeight.w800,
+                                style: AppTypography.priceMedium.copyWith(color: context.appColors.primary, fontWeight: FontWeight.w800,
                                   fontSize: 15,
                                 ),
                               ),
@@ -319,7 +318,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                                   Text(
                                     service.rating.toString(),
                                     style: AppTypography.labelSmall.copyWith(
-                                      color: AppColors.textTertiary,
+                                      color: context.appColors.textTertiary,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -361,21 +360,20 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceMuted,
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.search_off_rounded,
                 size: 48,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
             ),
             const SizedBox(height: 18),
             Text(
               'No Services Found',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 8),
@@ -384,7 +382,7 @@ class _ServiceSearchScreenState extends State<ServiceSearchScreen> {
                   ? 'No services currently available.'
                   : 'We could not find any salon services matching "$_query". Try browsing categories or checking spelling.',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

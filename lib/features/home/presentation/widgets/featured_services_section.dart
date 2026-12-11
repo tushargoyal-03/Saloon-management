@@ -5,6 +5,7 @@ import 'package:prop_crm/core/constants/route_names.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/core/widgets/app_network_image.dart';
 import 'package:prop_crm/features/services/data/models/service_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class FeaturedServicesSection extends StatelessWidget {
   final List<ServiceModel> services;
@@ -27,8 +28,7 @@ class FeaturedServicesSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Popular Services',
-                  style: AppTypography.titleLarge.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                     fontSize: 18,
                   ),
                 ),
@@ -41,7 +41,7 @@ class FeaturedServicesSection extends StatelessWidget {
                 child: Text(
                   'See all',
                   style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -73,12 +73,12 @@ class FeaturedServicesSection extends StatelessWidget {
                 child: Container(
                   width: 205,
                   decoration: BoxDecoration(
-                    color: AppColors.surface,
+                    color: context.appColors.surface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border, width: 1.0),
-                    boxShadow: const [
+                    border: Border.all(color: context.appColors.border, width: 1.0),
+                    boxShadow: [
                       BoxShadow(
-                        color: AppColors.shadow,
+                        color: context.appColors.shadow,
                         blurRadius: 6,
                         offset: Offset(0, 2),
                       ),
@@ -114,7 +114,7 @@ class FeaturedServicesSection extends StatelessWidget {
                                 style: AppTypography.titleSmall.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 13,
-                                  color: AppColors.textPrimary,
+                                  color: context.appColors.textPrimary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -134,7 +134,7 @@ class FeaturedServicesSection extends StatelessWidget {
                                     child: Text(
                                       '${service.rating.toStringAsFixed(1)} · ${service.reviewCount} reviews',
                                       style: AppTypography.bodySmall.copyWith(
-                                        color: AppColors.textSecondary,
+                                        color: context.appColors.textSecondary,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -152,7 +152,7 @@ class FeaturedServicesSection extends StatelessWidget {
                                 style: AppTypography.titleSmall.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 13,
-                                  color: AppColors.textPrimary,
+                                  color: context.appColors.textPrimary,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -163,7 +163,7 @@ class FeaturedServicesSection extends StatelessWidget {
                               Text(
                                 service.duration,
                                 style: AppTypography.bodySmall.copyWith(
-                                  color: AppColors.textSecondary,
+                                  color: context.appColors.textSecondary,
                                   fontSize: 11,
                                 ),
                                 maxLines: 1,

@@ -8,6 +8,7 @@ import 'package:prop_crm/core/widgets/app_error_view.dart';
 import 'package:prop_crm/core/widgets/app_loading_indicator.dart';
 import 'package:prop_crm/core/widgets/custom_app_bar.dart';
 import '../providers/loyalty_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class LoyaltyWalletScreen extends StatefulWidget {
   const LoyaltyWalletScreen({super.key});
@@ -28,7 +29,7 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Loyalty Rewards',
         showBackButton: true,
@@ -52,7 +53,7 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
 
           return RefreshIndicator(
             onRefresh: () => provider.refresh(),
-            color: AppColors.primary,
+            color: context.appColors.primary,
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -94,10 +95,10 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.2),
+                              color: context.appColors.primary.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: AppColors.primary,
+                                color: context.appColors.primary,
                                 width: 1,
                               ),
                             ),
@@ -169,8 +170,7 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                 // Transaction Ledger Header
                 Text(
                   'Transaction History',
-                  style: AppTypography.titleLarge.copyWith(
-                    fontWeight: FontWeight.bold,
+                  style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -197,7 +197,7 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                       'No transactions yet. Complete appointments to earn cashback points!',
                       textAlign: TextAlign.center,
                       style: AppTypography.bodyMedium.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                   )
@@ -215,7 +215,7 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: AppColors.border.withValues(alpha: 0.5),
+                          color: context.appColors.border.withValues(alpha: 0.5),
                         ),
                       ),
                       child: ListTile(
@@ -239,14 +239,13 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                               : (tx.isEarn
                                     ? 'Points Earned'
                                     : 'Points Redeemed'),
-                          style: AppTypography.bodyMedium.copyWith(
-                            fontWeight: FontWeight.w600,
+                          style: AppTypography.bodyMedium.copyWith(color: context.appColors.textSecondary, fontWeight: FontWeight.w600,
                           ),
                         ),
                         subtitle: Text(
                           formattedDate,
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                         ),
                         trailing: Column(
@@ -265,7 +264,7 @@ class _LoyaltyWalletScreenState extends State<LoyaltyWalletScreen> {
                             Text(
                               'Bal: ${tx.balanceAfter}',
                               style: AppTypography.bodySmall.copyWith(
-                                color: AppColors.textSecondary,
+                                color: context.appColors.textSecondary,
                               ),
                             ),
                           ],

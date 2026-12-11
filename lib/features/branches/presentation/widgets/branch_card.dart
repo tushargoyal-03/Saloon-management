@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/utilities/extensions.dart';
 import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -20,12 +20,13 @@ class BranchCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return AppCard(
       onTap: onTap,
       border: BorderSide(
         color: isSelected
-            ? AppColors.primary
-            : (branch.isActive ? AppColors.border : AppColors.errorLight),
+            ? colors.primary
+            : (branch.isActive ? colors.border : colors.errorLight),
         width: isSelected ? 2.0 : 1.0,
       ),
       hasShadow: isSelected,
@@ -48,15 +49,15 @@ class BranchCard extends StatelessWidget {
                   top: 10,
                   left: 10,
                   child: branch.isActive
-                      ? const AppBadge(
+                      ? AppBadge(
                           label: 'OPEN',
-                          textColor: AppColors.success,
-                          backgroundColor: AppColors.successLight,
+                          textColor: colors.success,
+                          backgroundColor: colors.successLight,
                         )
-                      : const AppBadge(
+                      : AppBadge(
                           label: 'DEACTIVATED',
-                          textColor: AppColors.error,
-                          backgroundColor: AppColors.errorLight,
+                          textColor: colors.error,
+                          backgroundColor: colors.errorLight,
                         ),
                 ),
                 if (isSelected)
@@ -69,22 +70,22 @@ class BranchCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.primary,
+                        color: colors.primary,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.check_circle_rounded,
-                            color: Colors.white,
+                            color: colors.onPrimary,
                             size: 14,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             'SELECTED',
                             style: AppTypography.labelSmall.copyWith(
-                              color: Colors.white,
+                              color: colors.onPrimary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -107,8 +108,8 @@ class BranchCard extends StatelessWidget {
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     color: branch.isActive
-                        ? AppColors.textPrimary
-                        : AppColors.textMuted,
+                        ? colors.textPrimary
+                        : colors.textMuted,
                   ),
                 ),
               ),
@@ -116,23 +117,23 @@ class BranchCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.warningLight,
+                  color: colors.warningLight,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.star_rounded,
                       size: 14,
-                      color: AppColors.warning,
+                      color: colors.warning,
                     ),
                     const SizedBox(width: 2),
                     Text(
                       branch.rating.toStringAsFixed(1),
                       style: AppTypography.labelSmall.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                        color: colors.textPrimary,
                       ),
                     ),
                   ],
@@ -146,17 +147,17 @@ class BranchCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 size: 16,
-                color: AppColors.textSecondary,
+                color: colors.textSecondary,
               ),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   branch.address,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: colors.textSecondary,
                   ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -169,30 +170,30 @@ class BranchCard extends StatelessWidget {
           // Hours and Phone
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.access_time_rounded,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: colors.textTertiary,
               ),
               const SizedBox(width: 4),
               Text(
                 branch.formattedHours,
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textTertiary,
+                  color: colors.textTertiary,
                   fontWeight: FontWeight.w500,
                 ),
               ),
               const Spacer(),
-              const Icon(
+              Icon(
                 Icons.phone_outlined,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: colors.textTertiary,
               ),
               const SizedBox(width: 4),
               Text(
                 branch.phone,
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textTertiary,
+                  color: colors.textTertiary,
                 ),
               ),
             ],
@@ -207,13 +208,13 @@ class BranchCard extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceMuted,
+                  color: colors.surfaceMuted,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   amenity,
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: colors.textSecondary,
                     fontSize: 10,
                   ),
                 ),

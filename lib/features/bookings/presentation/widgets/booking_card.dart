@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/core/widgets/app_network_image.dart';
 import '../../data/models/booking_model.dart';
 import 'booking_status_badge.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class BookingCard extends StatelessWidget {
   final BookingModel booking;
@@ -22,7 +22,7 @@ class BookingCard extends StatelessWidget {
 
     return AppCard(
       onTap: onTap,
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,7 +50,7 @@ class BookingCard extends StatelessWidget {
                       booking.service.name,
                       style: AppTypography.titleMedium.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -59,7 +59,7 @@ class BookingCard extends StatelessWidget {
                     Text(
                       '${booking.package.name} • ${booking.package.duration}',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -73,23 +73,23 @@ class BookingCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
 
-          const Divider(height: 1, color: AppColors.borderSubtle),
+          Divider(height: 1, color: context.appColors.borderSubtle),
           const SizedBox(height: 12),
 
           // 3. Date & Time Row
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.calendar_today_rounded,
                 size: 15,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   booking.formattedSchedule,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                   maxLines: 1,
@@ -103,17 +103,17 @@ class BookingCard extends StatelessWidget {
           // 4. Locality & City Row
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 size: 15,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   locationText.isNotEmpty ? locationText : 'Address details',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -123,7 +123,7 @@ class BookingCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
 
-          const Divider(height: 1, color: AppColors.borderSubtle),
+          Divider(height: 1, color: context.appColors.borderSubtle),
           const SizedBox(height: 12),
 
           // 5. Footer: Price & View Details Action
@@ -136,7 +136,7 @@ class BookingCard extends StatelessWidget {
                   Text(
                     'Total Amount',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       fontSize: 10,
                     ),
                   ),
@@ -145,7 +145,7 @@ class BookingCard extends StatelessWidget {
                     AppFormatters.formatCurrency(booking.pricing.totalAmount),
                     style: AppTypography.titleMedium.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                   ),
                 ],
@@ -157,15 +157,15 @@ class BookingCard extends StatelessWidget {
                   Text(
                     'View Details',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(width: 2),
-                  const Icon(
+                  Icon(
                     Icons.arrow_forward_ios_rounded,
                     size: 12,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                 ],
               ),

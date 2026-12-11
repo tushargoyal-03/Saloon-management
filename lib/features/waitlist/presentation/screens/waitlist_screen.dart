@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/widgets/app_error_view.dart';
 import 'package:prop_crm/core/widgets/app_loading_indicator.dart';
 import 'package:prop_crm/core/widgets/custom_app_bar.dart';
 import '../providers/waitlist_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class WaitlistScreen extends StatefulWidget {
   const WaitlistScreen({super.key});
@@ -26,7 +26,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(title: 'My Waitlist', showBackButton: true),
       body: Consumer<WaitlistProvider>(
         builder: (context, provider, _) {
@@ -46,7 +46,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
           if (provider.entries.isEmpty) {
             return RefreshIndicator(
               onRefresh: () => provider.loadMyWaitlist(),
-              color: AppColors.primary,
+              color: context.appColors.primary,
               child: ListView(
                 children: [
                   SizedBox(height: MediaQuery.of(context).size.height * 0.25),
@@ -59,15 +59,14 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                           Icon(
                             Icons.hourglass_empty_rounded,
                             size: 64,
-                            color: AppColors.textSecondary.withValues(
+                            color: context.appColors.textSecondary.withValues(
                               alpha: 0.5,
                             ),
                           ),
                           const SizedBox(height: 16),
                           Text(
                             'No Active Waitlists',
-                            style: AppTypography.titleLarge.copyWith(
-                              fontWeight: FontWeight.bold,
+                            style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.bold,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -75,7 +74,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                             'When a branch is fully booked, join the waitlist to receive priority access if a chair opens up.',
                             textAlign: TextAlign.center,
                             style: AppTypography.bodyMedium.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                           ),
                         ],
@@ -89,7 +88,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
 
           return RefreshIndicator(
             onRefresh: () => provider.loadMyWaitlist(),
-            color: AppColors.primary,
+            color: context.appColors.primary,
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: provider.entries.length,
@@ -101,7 +100,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                     side: BorderSide(
-                      color: AppColors.border.withValues(alpha: 0.6),
+                      color: context.appColors.border.withValues(alpha: 0.6),
                     ),
                   ),
                   child: Padding(
@@ -112,7 +111,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                           width: 56,
                           height: 56,
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.12),
+                            color: context.appColors.primary.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           alignment: Alignment.center,
@@ -122,7 +121,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                               Text(
                                 '#${entry.queuePosition}',
                                 style: AppTypography.titleLarge.copyWith(
-                                  color: AppColors.primary,
+                                  color: context.appColors.primary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -131,7 +130,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                                 style: AppTypography.labelSmall.copyWith(
                                   fontSize: 9,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.primary,
+                                  color: context.appColors.primary,
                                 ),
                               ),
                             ],
@@ -144,8 +143,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                             children: [
                               Text(
                                 entry.branchName,
-                                style: AppTypography.bodyMedium.copyWith(
-                                  fontWeight: FontWeight.bold,
+                                style: AppTypography.bodyMedium.copyWith(color: context.appColors.textSecondary, fontWeight: FontWeight.bold,
                                 ),
                               ),
                               if (entry.serviceName != null) ...[
@@ -153,7 +151,7 @@ class _WaitlistScreenState extends State<WaitlistScreen> {
                                 Text(
                                   entry.serviceName!,
                                   style: AppTypography.bodySmall.copyWith(
-                                    color: AppColors.textSecondary,
+                                    color: context.appColors.textSecondary,
                                   ),
                                 ),
                               ],

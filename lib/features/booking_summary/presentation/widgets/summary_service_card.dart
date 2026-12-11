@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/core/widgets/app_network_image.dart';
 import 'package:prop_crm/features/services/data/models/service_model.dart';
 import 'package:prop_crm/features/services/data/models/service_package_model.dart';
 import 'package:prop_crm/features/services/data/models/service_products_response.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class SummaryServiceCard extends StatelessWidget {
   final ServiceModel service;
@@ -59,7 +59,7 @@ class SummaryServiceCard extends StatelessWidget {
                   service.name,
                   style: AppTypography.titleSmall.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                     fontSize: 15,
                   ),
                   maxLines: 1,
@@ -71,7 +71,7 @@ class SummaryServiceCard extends StatelessWidget {
                 Text(
                   packageName,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),
@@ -83,7 +83,7 @@ class SummaryServiceCard extends StatelessWidget {
                   Text(
                     'Product: ${selectedProduct!.name}${selectedProduct!.brand.isNotEmpty ? ' (${selectedProduct!.brand})' : ''}',
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                       fontSize: 12,
                     ),
                     maxLines: 1,
@@ -102,23 +102,23 @@ class SummaryServiceCard extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceMuted,
+                        color: context.appColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.timer_outlined,
                             size: 13,
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             duration,
                             style: AppTypography.bodySmall.copyWith(
                               fontSize: 11,
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                               fontWeight: FontWeight.w500,
                             ),
                           ),

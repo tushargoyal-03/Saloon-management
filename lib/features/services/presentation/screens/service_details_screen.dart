@@ -14,6 +14,7 @@ import 'package:prop_crm/features/branches/presentation/providers/branch_provide
 import 'package:prop_crm/features/branches/presentation/screens/branch_selection_screen.dart';
 import '../../data/models/service_model.dart';
 import '../providers/service_details_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class ServiceDetailsScreen extends StatefulWidget {
   final String serviceId;
@@ -59,7 +60,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
     final provider = context.watch<ServiceDetailsProvider>();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
 
       // ============================================================
       // STICKY BOTTOM ACTION
@@ -101,7 +102,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
               SliverAppBar(
                 expandedHeight: 280,
                 pinned: true,
-                backgroundColor: AppColors.surface,
+                backgroundColor: context.appColors.surface,
                 surfaceTintColor: Colors.transparent,
                 elevation: 0,
                 automaticallyImplyLeading: false,
@@ -118,7 +119,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                         : Icons.favorite_border_rounded,
                     iconColor: _isFavorite
                         ? AppColors.error
-                        : AppColors.textPrimary,
+                        : context.appColors.textPrimary,
                     onTap: () {
                       setState(() {
                         _isFavorite = !_isFavorite;
@@ -174,10 +175,10 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.auto_awesome_rounded,
                                 size: 15,
-                                color: AppColors.secondary,
+                                color: context.appColors.secondary,
                               ),
                               const SizedBox(width: 6),
                               Text(
@@ -213,7 +214,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                         style: AppTypography.displayMedium.copyWith(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
+                          color: context.appColors.textPrimary,
                         ),
                       ),
 
@@ -259,23 +260,23 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           Text(
                             '${service.reviewCount} reviews',
                             style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                               fontSize: 12,
                             ),
                           ),
 
-                          const Padding(
+                          Padding(
                             padding: EdgeInsets.symmetric(horizontal: 9),
                             child: Text(
                               '•',
-                              style: TextStyle(color: AppColors.textTertiary),
+                              style: TextStyle(color: context.appColors.textTertiary),
                             ),
                           ),
 
-                          const Icon(
+                          Icon(
                             Icons.schedule_outlined,
                             size: 16,
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
 
                           const SizedBox(width: 4),
@@ -283,7 +284,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           Text(
                             service.duration,
                             style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                               fontSize: 12,
                             ),
                           ),
@@ -303,10 +304,10 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.primaryLight,
+                              color: context.appColors.primaryLight,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: AppColors.primary.withValues(alpha: 0.2),
+                                color: context.appColors.primary.withValues(alpha: 0.2),
                               ),
                             ),
                             child: InkWell(
@@ -333,10 +334,10 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                               },
                               child: Row(
                                 children: [
-                                  const Icon(
+                                  Icon(
                                     Icons.storefront_rounded,
                                     size: 18,
-                                    color: AppColors.primary,
+                                    color: context.appColors.primary,
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
@@ -346,9 +347,9 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                       children: [
                                         Text(
                                           'Available at Salon Branch',
-                                          style: AppTypography.labelSmall
+                                          style: AppTypography.labelSmall.copyWith(color: context.appColors.textTertiary)
                                               .copyWith(
-                                                color: AppColors.textTertiary,
+                                                color: context.appColors.textTertiary,
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w600,
                                               ),
@@ -356,19 +357,19 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                                         const SizedBox(height: 2),
                                         Text(
                                           '$currentBranch (Change)',
-                                          style: AppTypography.bodySmall
+                                          style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary)
                                               .copyWith(
-                                                color: AppColors.primary,
+                                                color: context.appColors.primary,
                                                 fontWeight: FontWeight.w700,
                                               ),
                                         ),
                                       ],
                                     ),
                                   ),
-                                  const Icon(
+                                  Icon(
                                     Icons.arrow_forward_ios_rounded,
                                     size: 12,
-                                    color: AppColors.primary,
+                                    color: context.appColors.primary,
                                   ),
                                 ],
                               ),
@@ -388,13 +389,13 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           Text(
                             'Starting at ',
                             style: AppTypography.bodyMedium.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                           ),
                           Text(
                             AppFormatters.formatCurrency(service.startingPrice),
                             style: AppTypography.priceLarge.copyWith(
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                               fontSize: 22,
                               fontWeight: FontWeight.w800,
                             ),
@@ -413,8 +414,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       // =================================================
                       Text(
                         "What you'll get",
-                        style: AppTypography.titleLarge.copyWith(
-                          fontSize: 18,
+                        style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -429,8 +429,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       // =================================================
                       Text(
                         'About this service',
-                        style: AppTypography.titleLarge.copyWith(
-                          fontSize: 18,
+                        style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -440,7 +439,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       Text(
                         service.description,
                         style: AppTypography.bodyMedium.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                           height: 1.55,
                         ),
                       ),
@@ -470,15 +469,14 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           children: [
                             Text(
                               'Choose a package',
-                              style: AppTypography.titleLarge.copyWith(
-                                fontSize: 18,
+                              style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontSize: 18,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
                             Text(
                               '${service.packages.length} options',
                               style: AppTypography.bodySmall.copyWith(
-                                color: AppColors.textTertiary,
+                                color: context.appColors.textTertiary,
                               ),
                             ),
                           ],
@@ -545,7 +543,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
             child: Icon(
               icon,
               size: 20,
-              color: iconColor ?? AppColors.textPrimary,
+              color: iconColor ?? context.appColors.textPrimary,
             ),
           ),
         ),
@@ -558,7 +556,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
   // ================================================================
 
   Widget _buildDivider() {
-    return const Divider(height: 1, thickness: 1, color: AppColors.border);
+    return Divider(height: 1, thickness: 1, color: context.appColors.border);
   }
 
   // ================================================================
@@ -592,9 +590,9 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.appColors.border),
           ),
           child: Row(
             children: [
@@ -602,13 +600,13 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(9),
                 ),
                 child: Icon(
                   item['icon'] as IconData,
                   size: 17,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
               ),
 
@@ -620,7 +618,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                     fontWeight: FontWeight.w600,
                     height: 1.25,
                   ),
@@ -651,15 +649,15 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primaryLight : AppColors.surface,
+            color: isSelected ? context.appColors.primaryLight : context.appColors.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isSelected ? AppColors.primary : AppColors.border,
+              color: isSelected ? context.appColors.primary : context.appColors.border,
               width: isSelected ? 1.5 : 1,
             ),
             boxShadow: [
               BoxShadow(
-                color: isSelected ? AppColors.shadowMedium : AppColors.shadow,
+                color: isSelected ? context.appColors.shadowMedium : context.appColors.shadow,
                 blurRadius: isSelected ? 10 : 5,
                 offset: const Offset(0, 2),
               ),
@@ -679,8 +677,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                         ? Icons.radio_button_checked_rounded
                         : Icons.radio_button_unchecked_rounded,
                     color: isSelected
-                        ? AppColors.primary
-                        : AppColors.textTertiary,
+                        ? context.appColors.primary
+                        : context.appColors.textTertiary,
                     size: 22,
                   ),
 
@@ -696,8 +694,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                             fontWeight: FontWeight.w800,
                             fontSize: 15,
                             color: isSelected
-                                ? AppColors.primary
-                                : AppColors.textPrimary,
+                                ? context.appColors.primary
+                                : context.appColors.textPrimary,
                           ),
                         ),
 
@@ -705,16 +703,16 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
 
                         Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.schedule_outlined,
                               size: 14,
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                             const SizedBox(width: 4),
                             Text(
                               package.duration,
                               style: AppTypography.bodySmall.copyWith(
-                                color: AppColors.textSecondary,
+                                color: context.appColors.textSecondary,
                               ),
                             ),
                           ],
@@ -731,8 +729,8 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       fontSize: 17,
                       fontWeight: FontWeight.w800,
                       color: isSelected
-                          ? AppColors.primary
-                          : AppColors.textPrimary,
+                          ? context.appColors.primary
+                          : context.appColors.textPrimary,
                     ),
                   ),
                 ],
@@ -748,7 +746,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 child: Text(
                   package.description,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     fontSize: 12,
                     height: 1.4,
                   ),
@@ -761,7 +759,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
               if (package.features.isNotEmpty) ...[
                 const SizedBox(height: 12),
 
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: context.appColors.border),
 
                 const SizedBox(height: 10),
 
@@ -781,7 +779,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                           child: Text(
                             feature,
                             style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                               fontSize: 12,
                             ),
                           ),
@@ -806,9 +804,9 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: context.appColors.surfaceMuted,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -819,12 +817,12 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.verified_rounded,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   size: 22,
                 ),
               ),
@@ -834,8 +832,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
               Expanded(
                 child: Text(
                   'Why choose ServeCraft?',
-                  style: AppTypography.titleMedium.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                   ),
                 ),
               ),
@@ -878,7 +875,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 20, color: AppColors.primary),
+        Icon(icon, size: 20, color: context.appColors.primary),
 
         const SizedBox(width: 10),
 
@@ -888,8 +885,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
             children: [
               Text(
                 title,
-                style: AppTypography.titleSmall.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                 ),
               ),
 
@@ -898,7 +894,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
               Text(
                 subtitle,
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
             ],
@@ -920,8 +916,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
           children: [
             Text(
               'Select Product Brand',
-              style: AppTypography.titleLarge.copyWith(
-                fontSize: 18,
+              style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontSize: 18,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -929,7 +924,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
               Text(
                 '${provider.products.length} options',
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                 ),
               ),
           ],
@@ -939,7 +934,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
           Text(
             'Select a salon branch above to view available products.',
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           )
         else if (provider.isProductsLoading)
@@ -989,7 +984,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
           Text(
             'No additional products are available for this branch.',
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           ),
       ],
@@ -1006,10 +1001,10 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryLight : AppColors.surface,
+          color: isSelected ? context.appColors.primaryLight : context.appColors.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? context.appColors.primary : context.appColors.border,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -1023,7 +1018,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                     product.name,
                     style: AppTypography.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                   ),
                   if (product.brand.isNotEmpty) ...[
@@ -1031,7 +1026,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                     Text(
                       'Brand: ${product.brand}',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontSize: 12,
                       ),
                     ),
@@ -1041,7 +1036,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                     Text(
                       '+${product.addedDuration} mins duration',
                       style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.textTertiary,
+                        color: context.appColors.textTertiary,
                         fontSize: 11,
                       ),
                     ),
@@ -1054,7 +1049,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                 '+ ${AppFormatters.formatCurrency(product.addedPrice)}',
                 style: AppTypography.priceMedium.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                 ),
               ),
             const SizedBox(width: 8),
@@ -1062,7 +1057,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
               isSelected
                   ? Icons.check_circle_rounded
                   : Icons.radio_button_unchecked_rounded,
-              color: isSelected ? AppColors.primary : AppColors.textTertiary,
+              color: isSelected ? context.appColors.primary : context.appColors.textTertiary,
               size: 20,
             ),
           ],
@@ -1084,12 +1079,12 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 10),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border)),
+      decoration: BoxDecoration(
+        color: context.appColors.surface,
+        border: Border(top: BorderSide(color: context.appColors.border)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.shadowMedium,
+            color: context.appColors.shadowMedium,
             blurRadius: 12,
             offset: Offset(0, -3),
           ),
@@ -1111,7 +1106,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                       ? 'Starting from'
                       : 'No Selected package',
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                   ),
                 ),
 
@@ -1122,7 +1117,7 @@ class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
                   style: AppTypography.priceLarge.copyWith(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
               ],

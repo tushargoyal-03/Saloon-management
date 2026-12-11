@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
@@ -120,15 +119,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: AppColors.textPrimary,
+            color: context.appColors.textPrimary,
             size: 20,
           ),
           tooltip: 'Back',
@@ -148,25 +147,25 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [AppColors.primary, AppColors.primaryDark],
+                      colors: [context.appColors.primary, context.appColors.primaryDark],
                     ),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.25),
+                        color: context.appColors.primary.withValues(alpha: 0.25),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
                     ],
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.key_rounded,
                       size: 26,
-                      color: AppColors.textInverse,
+                      color: context.appColors.textInverse,
                     ),
                   ),
                 ),
@@ -175,8 +174,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 // Heading & Subtitle
                 Text(
                   AppStrings.resetPasswordTitle,
-                  style: AppTypography.displayMedium.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.displayMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -184,7 +182,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Text(
                   AppStrings.resetPasswordSubtitle,
                   style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -195,9 +193,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 //   controller: _tokenController,
                 //   label: 'Reset Token / OTP Code',
                 //   hint: 'Paste the reset token from your email',
-                //   prefixIcon: const Icon(
+                //   prefixIcon: Icon(
                 //     Icons.security_rounded,
-                //     color: AppColors.textTertiary,
+                //     color: context.appColors.textTertiary,
                 //     size: 20,
                 //   ),
                 //   textInputAction: TextInputAction.next,
@@ -216,9 +214,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   label: AppStrings.newPasswordLabel,
                   hint: 'Enter new password (min 6 characters)',
                   obscureText: _obscureNewPassword,
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.lock_outline_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   suffixIcon: IconButton(
@@ -226,7 +224,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       _obscureNewPassword
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       size: 20,
                     ),
                     onPressed: _toggleNewPasswordVisibility,
@@ -243,9 +241,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   label: AppStrings.confirmPasswordLabel,
                   hint: 'Confirm your new password',
                   obscureText: _obscureConfirmPassword,
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.lock_outline_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   suffixIcon: IconButton(
@@ -253,7 +251,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       _obscureConfirmPassword
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       size: 20,
                     ),
                     onPressed: _toggleConfirmPasswordVisibility,
@@ -271,9 +269,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 // Container(
                 //   padding: const EdgeInsets.all(12),
                 //   decoration: BoxDecoration(
-                //     color: AppColors.surfaceMuted,
+                //     color: context.appColors.surfaceMuted,
                 //     borderRadius: BorderRadius.circular(10),
-                //     border: Border.all(color: AppColors.border),
+                //     border: Border.all(color: context.appColors.border),
                 //   ),
                 //   child: Column(
                 //     crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,7 +279,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 //       Text(
                 //         'Password must contain:',
                 //         style: AppTypography.labelSmall.copyWith(
-                //           color: AppColors.textPrimary,
+                //           color: context.appColors.textPrimary,
                 //           fontWeight: FontWeight.w600,
                 //         ),
                 //       ),
@@ -295,15 +293,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 //             size: 14,
                 //             color: _newPasswordController.text.length >= 6
                 //                 ? AppColors.success
-                //                 : AppColors.textTertiary,
+                //                 : context.appColors.textTertiary,
                 //           ),
                 //           const SizedBox(width: 6),
                 //           Text(
                 //             'At least 6 characters',
                 //             style: AppTypography.bodySmall.copyWith(
                 //               color: _newPasswordController.text.length >= 6
-                //                   ? AppColors.textPrimary
-                //                   : AppColors.textTertiary,
+                //                   ? context.appColors.textPrimary
+                //                   : context.appColors.textTertiary,
                 //             ),
                 //           ),
                 //         ],

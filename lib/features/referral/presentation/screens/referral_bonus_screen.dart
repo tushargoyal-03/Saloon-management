@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utilities/extensions.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -54,7 +53,7 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
         (user?.referredBy != null && user!.referredBy!.isNotEmpty);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Refer & Earn Bonus',
         showBackButton: true,
@@ -65,7 +64,7 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
             fallbackCode: user?.effectiveReferralCode,
           );
         },
-        color: AppColors.primary,
+        color: context.appColors.primary,
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
@@ -137,7 +136,7 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                   Text(
                     'YOUR EXCLUSIVE REFERRAL CODE',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       letterSpacing: 1.1,
                       fontWeight: FontWeight.w700,
                     ),
@@ -149,17 +148,17 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceMuted,
+                      color: context.appColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3),
+                        color: context.appColors.primary.withValues(alpha: 0.3),
                         width: 1.5,
                       ),
                     ),
                     child: Text(
                       referralCode,
                       style: AppTypography.displayMedium.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 2.0,
                       ),
@@ -172,10 +171,10 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                         child: AppButton(
                           text: 'Copy Code',
                           variant: AppButtonVariant.secondary,
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.copy_rounded,
                             size: 16,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                           ),
                           onPressed: () => _copyReferralCode(context, referralCode),
                         ),
@@ -203,22 +202,21 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.people_outline_rounded,
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           size: 24,
                         ),
                         const SizedBox(height: 8),
                         Text(
                           '${info?.totalReferrals ?? user?.totalReferrals ?? 0}',
-                          style: AppTypography.titleLarge.copyWith(
-                            fontWeight: FontWeight.w800,
+                          style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                           ),
                         ),
                         Text(
                           'Friends Invited',
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                             fontSize: 11,
                           ),
                         ),
@@ -248,7 +246,7 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                         Text(
                           'Bonus Points Earned',
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                             fontSize: 11,
                           ),
                         ),
@@ -269,12 +267,12 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: AppColors.secondaryLight,
+                        color: context.appColors.secondaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.card_giftcard_rounded,
-                        color: AppColors.secondary,
+                        color: context.appColors.secondary,
                         size: 20,
                       ),
                     ),
@@ -285,14 +283,13 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                         children: [
                           Text(
                             'Were you referred by a friend?',
-                            style: AppTypography.titleSmall.copyWith(
-                              fontWeight: FontWeight.w700,
+                            style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                             ),
                           ),
                           Text(
                             'Claim your ₹100 welcome bonus discount',
                             style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                           ),
                         ],
@@ -313,8 +310,7 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
             // How it works
             Text(
               'How It Works',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w800,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
               ),
             ),
             const SizedBox(height: 12),
@@ -346,7 +342,7 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
               'Terms & Conditions',
               style: AppTypography.labelLarge.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
             ),
             const SizedBox(height: 8),
@@ -356,12 +352,12 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('•  ', style: TextStyle(color: AppColors.textTertiary)),
+                    Text('•  ', style: TextStyle(color: context.appColors.textTertiary)),
                     Expanded(
                       child: Text(
                         term,
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textTertiary,
+                          color: context.appColors.textTertiary,
                           height: 1.3,
                         ),
                       ),
@@ -385,24 +381,24 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Row(
         children: [
           Container(
             width: 36,
             height: 36,
-            decoration: const BoxDecoration(
-              color: AppColors.primaryLight,
+            decoration: BoxDecoration(
+              color: context.appColors.primaryLight,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
             child: Text(
               number,
               style: AppTypography.titleSmall.copyWith(
-                color: AppColors.primary,
+                color: context.appColors.primary,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -414,14 +410,13 @@ class _ReferralBonusScreenState extends State<ReferralBonusScreen> {
               children: [
                 Text(
                   title,
-                  style: AppTypography.titleSmall.copyWith(
-                    fontWeight: FontWeight.w700,
+                  style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
                   description,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
               ],

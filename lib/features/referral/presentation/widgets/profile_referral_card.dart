@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utilities/extensions.dart';
 import '../../../../core/widgets/app_card.dart';
@@ -66,14 +65,13 @@ class ProfileReferralCard extends StatelessWidget {
                   children: [
                     Text(
                       'Refer & Earn Bonus',
-                      style: AppTypography.titleMedium.copyWith(
-                        fontWeight: FontWeight.w800,
+                      style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                       ),
                     ),
                     Text(
                       'Invite friends & earn bonus rewards',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontSize: 12,
                       ),
                     ),
@@ -86,22 +84,22 @@ class ProfileReferralCard extends StatelessWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.stars_rounded,
                       size: 14,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       '₹500 Bonus',
                       style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -114,7 +112,7 @@ class ProfileReferralCard extends StatelessWidget {
           Text(
             'Share your referral code. Friends get flat ₹200 OFF, and you get 500 Loyalty Bonus Points after their appointment!',
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
               height: 1.4,
             ),
           ),
@@ -124,10 +122,10 @@ class ProfileReferralCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: AppColors.surfaceMuted,
+              color: context.appColors.surfaceMuted,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.3),
+                color: context.appColors.primary.withValues(alpha: 0.3),
                 style: BorderStyle.solid,
                 width: 1.2,
               ),
@@ -141,7 +139,7 @@ class ProfileReferralCard extends StatelessWidget {
                       Text(
                         'YOUR REFERRAL CODE',
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.textTertiary,
+                          color: context.appColors.textTertiary,
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.8,
@@ -151,7 +149,7 @@ class ProfileReferralCard extends StatelessWidget {
                       Text(
                         referralCode,
                         style: AppTypography.titleMedium.copyWith(
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.2,
                         ),
@@ -161,19 +159,19 @@ class ProfileReferralCard extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: 'Copy Code',
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.copy_rounded,
                     size: 20,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                   onPressed: () => _copyReferralCode(context, referralCode),
                 ),
                 // IconButton(
                 //   tooltip: 'Share Code',
-                //   icon: const Icon(
+                //   icon: Icon(
                 //     Icons.share_outlined,
                 //     size: 20,
-                //     color: AppColors.primary,
+                //     color: context.appColors.primary,
                 //   ),
                 //   onPressed: () => _shareReferralCode(context, referralCode),
                 // ),
@@ -193,33 +191,33 @@ class ProfileReferralCard extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.secondaryLight.withValues(alpha: 0.4),
+                  color: context.appColors.secondaryLight.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: AppColors.secondary.withValues(alpha: 0.3),
+                    color: context.appColors.secondary.withValues(alpha: 0.3),
                   ),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.redeem_rounded,
                       size: 16,
-                      color: AppColors.secondary,
+                      color: context.appColors.secondary,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         'Have a referral code? Add code & claim ₹200',
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.secondary,
+                          color: context.appColors.secondary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 12,
-                      color: AppColors.secondary,
+                      color: context.appColors.secondary,
                     ),
                   ],
                 ),

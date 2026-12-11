@@ -41,7 +41,7 @@ class BookingConfirmationCard extends StatelessWidget {
                     Text(
                       'Booking ID',
                       style: AppTypography.labelSmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -82,7 +82,7 @@ class BookingConfirmationCard extends StatelessWidget {
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                     fontSize: 18,
                   ),
                 ),
@@ -90,10 +90,10 @@ class BookingConfirmationCard extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.copy_rounded,
               size: 20,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
             tooltip: 'Copy Booking ID',
             onPressed: () => _copyToClipboard(context),

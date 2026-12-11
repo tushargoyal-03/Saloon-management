@@ -1,4 +1,5 @@
 import 'package:prop_crm/core/constants/api_constants.dart';
+import 'branch_theme_model.dart';
 
 class BranchModel {
   final String id;
@@ -19,6 +20,7 @@ class BranchModel {
   final double? longitude;
   final bool isActive;
   final List<String> amenities;
+  final BranchThemeModel? theme;
 
   const BranchModel({
     required this.id,
@@ -39,6 +41,7 @@ class BranchModel {
     this.longitude,
     this.isActive = true,
     this.amenities = const ['AC', 'Free Wi-Fi', 'Beverages', 'Valet Parking'],
+    this.theme,
   });
 
   bool isOpenOn(int weekday) => workingDays.contains(weekday);
@@ -63,6 +66,7 @@ class BranchModel {
     double? longitude,
     bool? isActive,
     List<String>? amenities,
+    BranchThemeModel? theme,
   }) {
     return BranchModel(
       id: id ?? this.id,
@@ -83,6 +87,7 @@ class BranchModel {
       longitude: longitude ?? this.longitude,
       isActive: isActive ?? this.isActive,
       amenities: amenities ?? this.amenities,
+      theme: theme ?? this.theme,
     );
   }
 
@@ -137,6 +142,13 @@ class BranchModel {
             : null);
     final parsedImageUrl = ApiConstants.resolveImageUrl(rawImage);
 
+    final rawTheme = json['theme'];
+    final BranchThemeModel? parsedTheme = rawTheme is Map<String, dynamic>
+        ? BranchThemeModel.fromJson(rawTheme)
+        : (rawTheme is Map
+              ? BranchThemeModel.fromJson(Map<String, dynamic>.from(rawTheme))
+              : null);
+
     return BranchModel(
       id: (json['_id'] ?? json['id'] ?? '').toString(),
       name: json['name'] as String? ?? '',
@@ -164,6 +176,7 @@ class BranchModel {
               ?.map((item) => item.toString())
               .toList() ??
           const ['AC', 'Free Wi-Fi', 'Beverages'],
+      theme: parsedTheme,
     );
   }
 
@@ -191,6 +204,7 @@ class BranchModel {
         },
       'isActive': isActive,
       'amenities': amenities,
+      if (theme != null) 'theme': theme!.toJson(),
     };
   }
 

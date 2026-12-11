@@ -20,6 +20,7 @@ import '../../data/models/events_model.dart';
 import '../providers/home_provider.dart';
 import '../../../services/presentation/screens/service_listing_screen.dart';
 import '../../../services/presentation/screens/service_search_screen.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -220,7 +221,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const <Events>[];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       body: SafeArea(
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -243,14 +244,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                 style: AppTypography.titleLarge.copyWith(
                                   fontWeight: FontWeight.w800,
                                   fontSize: 20,
-                                  color: AppColors.textPrimary,
+                                  color: context.appColors.textPrimary,
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              const Icon(
+                              Icon(
                                 Icons.auto_awesome_rounded,
                                 size: 16,
-                                color: AppColors.secondary,
+                                color: context.appColors.secondary,
                               ),
                             ],
                           ),
@@ -269,10 +270,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.location_on_rounded,
                                   size: 14,
-                                  color: AppColors.primary,
+                                  color: context.appColors.primary,
                                 ),
                                 const SizedBox(width: 4),
                                 Flexible(
@@ -280,17 +281,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                     selectedBranch?.name ??
                                         'Downtown Luxury Lounge',
                                     style: AppTypography.bodySmall.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: context.appColors.textSecondary,
                                       fontWeight: FontWeight.w600,
                                     ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                const Icon(
+                                Icon(
                                   Icons.keyboard_arrow_down_rounded,
                                   size: 16,
-                                  color: AppColors.textTertiary,
+                                  color: context.appColors.textTertiary,
                                 ),
                               ],
                             ),
@@ -303,10 +304,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     // Stack(
                     //   children: [
                     //     IconButton(
-                    //       icon: const Icon(
+                    //       icon: Icon(
                     //         Icons.notifications_none_rounded,
                     //         size: 24,
-                    //         color: AppColors.textPrimary,
+                    //         color: context.appColors.textPrimary,
                     //       ),
                     //       onPressed: () {
                     //         Navigator.pushNamed(
@@ -321,8 +322,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     //       child: Container(
                     //         width: 8,
                     //         height: 8,
-                    //         decoration: const BoxDecoration(
-                    //           color: AppColors.primary,
+                    //         decoration: BoxDecoration(
+                    //           color: context.appColors.primary,
                     //           shape: BoxShape.circle,
                     //         ),
                     //       ),
@@ -330,10 +331,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     //   ],
                     // ),
                     IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.notifications_none_rounded,
                         size: 24,
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                       ),
                       onPressed: () {
                         Navigator.pushNamed(context, AppRoutes.notifications);
@@ -348,11 +349,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       borderRadius: BorderRadius.circular(20),
                       child: CircleAvatar(
                         radius: 19,
-                        backgroundColor: AppColors.primaryLight,
+                        backgroundColor: context.appColors.primaryLight,
                         child: Text(
                           userName.substring(0, 1).toUpperCase(),
                           style: AppTypography.titleSmall.copyWith(
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -386,12 +387,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surface,
+                      color: context.appColors.surface,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.border),
-                      boxShadow: const [
+                      border: Border.all(color: context.appColors.border),
+                      boxShadow: [
                         BoxShadow(
-                          color: AppColors.shadow,
+                          color: context.appColors.shadow,
                           offset: Offset(0, 2),
                           blurRadius: 8,
                         ),
@@ -399,16 +400,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.search_rounded,
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           size: 20,
                         ),
                         const SizedBox(width: 12),
                         Text(
                           'Search services, treatments, styling...',
                           style: AppTypography.bodyMedium.copyWith(
-                            color: AppColors.textTertiary,
+                            color: context.appColors.textTertiary,
                             fontSize: 13,
                           ),
                         ),
@@ -437,8 +438,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       'Categories',
-                      style: AppTypography.titleLarge.copyWith(
-                        fontWeight: FontWeight.w800,
+                      style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                         fontSize: 18,
                       ),
                     ),
@@ -449,7 +449,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Text(
                         'View All',
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -498,16 +498,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.local_offer_rounded,
                           size: 18,
-                          color: AppColors.secondary,
+                          color: context.appColors.secondary,
                         ),
                         const SizedBox(width: 6),
                         Text(
                           'Exclusive Salon Offers',
-                          style: AppTypography.titleLarge.copyWith(
-                            fontWeight: FontWeight.w800,
+                          style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                             fontSize: 18,
                           ),
                         ),
@@ -520,7 +519,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Text(
                         'All Offers',
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -552,8 +551,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 28, 20, 14),
                   child: Text(
                     'Upcoming Events',
-                    style: AppTypography.titleLarge.copyWith(
-                      fontWeight: FontWeight.w800,
+                    style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                       fontSize: 18,
                     ),
                   ),
@@ -574,15 +572,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         'Upcoming Events',
-                        style: AppTypography.titleLarge.copyWith(
-                          fontWeight: FontWeight.w800,
+                        style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                           fontSize: 18,
                         ),
                       ),
                       Text(
                         '${events.length} ${events.length == 1 ? 'Event' : 'Events'}',
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -618,8 +615,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       'Our Salon Lounges',
-                      style: AppTypography.titleLarge.copyWith(
-                        fontWeight: FontWeight.w800,
+                      style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                         fontSize: 18,
                       ),
                     ),
@@ -634,7 +630,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Text(
                         'All Branches',
                         style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -675,15 +671,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.3),
+          color: context.appColors.primary.withValues(alpha: 0.3),
           width: 1.2,
         ),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: AppColors.shadow,
+            color: context.appColors.shadow,
             offset: Offset(0, 4),
             blurRadius: 14,
           ),
@@ -709,7 +705,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     'UPCOMING APPOINTMENT',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.5,
                       fontSize: 10,
@@ -720,13 +716,13 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   booking.bookingReference,
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.primaryDark,
+                    color: context.appColors.primaryDark,
                     fontWeight: FontWeight.w700,
                     fontSize: 10,
                   ),
@@ -737,25 +733,24 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 10),
           Text(
             booking.service.name,
-            style: AppTypography.titleMedium.copyWith(
-              fontWeight: FontWeight.w800,
+            style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
               fontSize: 16,
             ),
           ),
           const SizedBox(height: 4),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.storefront_rounded,
                 size: 14,
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   booking.branch?.name ?? 'Downtown Luxury Lounge',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     fontWeight: FontWeight.w600,
                   ),
                   maxLines: 1,
@@ -767,16 +762,16 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 4),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.schedule_rounded,
                 size: 14,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: 4),
               Text(
                 '${booking.scheduledDate.dayName}, ${booking.scheduledDate.dayNumber} ${booking.scheduledDate.monthName} • ${booking.timeSlot.startTime}',
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -818,10 +813,10 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 58,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-                boxShadow: const [
+                border: Border.all(color: context.appColors.border),
+                boxShadow: [
                   BoxShadow(
-                    color: AppColors.shadow,
+                    color: context.appColors.shadow,
                     offset: Offset(0, 2),
                     blurRadius: 6,
                   ),
@@ -848,7 +843,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: AppTypography.bodySmall.copyWith(
                 fontWeight: FontWeight.w700,
                 fontSize: 11,
-                color: AppColors.textPrimary,
+                color: context.appColors.textPrimary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -883,10 +878,10 @@ class _HomeScreenState extends State<HomeScreen> {
               height: 58,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-                boxShadow: const [
+                border: Border.all(color: context.appColors.border),
+                boxShadow: [
                   BoxShadow(
-                    color: AppColors.shadow,
+                    color: context.appColors.shadow,
                     offset: Offset(0, 2),
                     blurRadius: 6,
                   ),
@@ -916,7 +911,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: AppTypography.bodySmall.copyWith(
                 fontWeight: FontWeight.w700,
                 fontSize: 11,
-                color: AppColors.textPrimary,
+                color: context.appColors.textPrimary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -984,7 +979,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   offer['code']!,
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontWeight: FontWeight.w800,
                     fontSize: 11,
                   ),
@@ -1037,12 +1032,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       width: 250,
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
+        border: Border.all(color: context.appColors.border),
+        boxShadow: [
           BoxShadow(
-            color: AppColors.shadow,
+            color: context.appColors.shadow,
             offset: Offset(0, 2),
             blurRadius: 8,
           ),
@@ -1080,7 +1075,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.92),
+                            color: context.appColors.primary.withValues(alpha: 0.92),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -1103,7 +1098,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: AppColors.surface.withValues(alpha: 0.92),
+                            color: context.appColors.surface.withValues(alpha: 0.92),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
@@ -1111,7 +1106,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: AppTypography.labelSmall.copyWith(
                               fontWeight: FontWeight.w700,
                               fontSize: 10,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                           ),
                         ),
@@ -1127,8 +1122,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         event.title ?? 'Salon Event',
-                        style: AppTypography.titleSmall.copyWith(
-                          fontWeight: FontWeight.w700,
+                        style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                           fontSize: 14,
                         ),
                         maxLines: 1,
@@ -1137,17 +1131,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.calendar_today_rounded,
                             size: 12,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                           ),
                           const SizedBox(width: 5),
                           Expanded(
                             child: Text(
                               _formatEventDate(event.startDateTime),
                               style: AppTypography.bodySmall.copyWith(
-                                color: AppColors.textSecondary,
+                                color: context.appColors.textSecondary,
                                 fontSize: 11,
                               ),
                               maxLines: 1,
@@ -1159,17 +1153,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.location_on_outlined,
                             size: 13,
-                            color: AppColors.textTertiary,
+                            color: context.appColors.textTertiary,
                           ),
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
                               locationText,
                               style: AppTypography.bodySmall.copyWith(
-                                color: AppColors.textTertiary,
+                                color: context.appColors.textTertiary,
                                 fontSize: 11,
                               ),
                               maxLines: 1,
@@ -1188,7 +1182,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: AppTypography.labelSmall.copyWith(
                               color: isOpen
                                   ? AppColors.success
-                                  : AppColors.textSecondary,
+                                  : context.appColors.textSecondary,
                               fontWeight: FontWeight.w700,
                               fontSize: 10,
                             ),
@@ -1201,7 +1195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             decoration: BoxDecoration(
                               color: isRegistered
                                   ? AppColors.success.withValues(alpha: 0.14)
-                                  : AppColors.primary,
+                                  : context.appColors.primary,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -1232,7 +1226,7 @@ class _HomeScreenState extends State<HomeScreen> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -1249,7 +1243,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.border,
+                      color: context.appColors.border,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -1281,7 +1275,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         if (event.offerBadge?.isNotEmpty == true)
                           Chip(
                             label: Text(event.offerBadge!),
-                            backgroundColor: AppColors.primary.withValues(
+                            backgroundColor: context.appColors.primary.withValues(
                               alpha: 0.12,
                             ),
                             visualDensity: VisualDensity.compact,
@@ -1291,31 +1285,30 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 Text(
                   event.title ?? 'Salon Event',
-                  style: AppTypography.titleLarge.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 8),
 
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.calendar_today_rounded,
                     size: 14,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                   title: Text(
                     _formatEventDate(event.startDateTime),
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                     ),
                   ),
                 ),
                 const SizedBox(height: 6),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.location_on_outlined,
                     size: 15,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                   ),
                   title: Text(
                     event.branch?.address ??
@@ -1323,7 +1316,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         event.location ??
                         'Luxe Salon Lounge',
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                     ),
                   ),
                 ),
@@ -1332,7 +1325,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Text(
                     event.description!,
                     style: AppTypography.bodyMedium.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                     ),
                   ),
                 ],
@@ -1344,7 +1337,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     '${event.totalSeats != null ? ' of ${event.totalSeats}' : ''}',
                     style: AppTypography.labelSmall.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       fontSize: 12,
                     ),
                   ),
@@ -1368,9 +1361,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildBranchHomeCard(BranchModel branch) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Material(
         color: Colors.transparent,
@@ -1405,8 +1398,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Text(
                         branch.name,
-                        style: AppTypography.titleSmall.copyWith(
-                          fontWeight: FontWeight.w700,
+                        style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -1415,7 +1407,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         branch.address,
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                           fontSize: 11,
                         ),
                         maxLines: 1,
@@ -1432,22 +1424,21 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(width: 2),
                           Text(
                             branch.rating.toStringAsFixed(1),
-                            style: AppTypography.labelSmall.copyWith(
-                              fontWeight: FontWeight.w700,
+                            style: AppTypography.labelSmall.copyWith(color: context.appColors.textTertiary, fontWeight: FontWeight.w700,
                               fontSize: 11,
                             ),
                           ),
                           const SizedBox(width: 10),
-                          const Icon(
+                          Icon(
                             Icons.schedule_rounded,
                             size: 12,
-                            color: AppColors.textTertiary,
+                            color: context.appColors.textTertiary,
                           ),
                           const SizedBox(width: 3),
                           Text(
                             '${branch.openingTime} - ${branch.closingTime}',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                               fontSize: 11,
                             ),
                           ),
@@ -1456,10 +1447,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 14,
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                 ),
               ],
             ),

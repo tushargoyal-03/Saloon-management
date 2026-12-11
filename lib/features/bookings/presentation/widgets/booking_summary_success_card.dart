@@ -5,6 +5,7 @@ import '../../../../core/utilities/formatters.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../booking_summary/data/models/booking_summary_model.dart';
 import '../../data/models/create_booking_response_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class BookingSummarySuccessCard extends StatelessWidget {
   final CreateBookingResponseModel booking;
@@ -69,12 +70,12 @@ class BookingSummarySuccessCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.10),
+                  color: context.appColors.primary.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.content_cut_rounded,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   size: 22,
                 ),
               ),
@@ -87,7 +88,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
                       summary.service.name,
                       style: AppTypography.titleSmall.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                         fontSize: 15,
                       ),
                     ),
@@ -95,7 +96,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
                     Text(
                       packageName,
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -105,13 +106,14 @@ class BookingSummarySuccessCard extends StatelessWidget {
             ],
           ),
 
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 14),
-            child: Divider(color: AppColors.border, height: 1),
+            child: Divider(color: context.appColors.border, height: 1),
           ),
 
           // Appointment schedule
           _buildDetailRow(
+            context,
             icon: Icons.calendar_today_outlined,
             label: 'Appointment Date',
             value: appointment.date,
@@ -119,6 +121,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           _buildDetailRow(
+            context,
             icon: Icons.access_time_rounded,
             label: 'Time Slot',
             value: appointment.timeSlot,
@@ -126,18 +129,20 @@ class BookingSummarySuccessCard extends StatelessWidget {
           const SizedBox(height: 12),
 
           _buildDetailRow(
+            context,
             icon: Icons.timelapse_rounded,
             label: 'Duration',
             value: '${appointment.totalDuration} minutes',
           ),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 14),
-            child: Divider(color: AppColors.border, height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Divider(color: context.appColors.border, height: 1),
           ),
 
           // Branch
           _buildDetailRow(
+            context,
             icon: Icons.storefront_rounded,
             label: 'Salon Branch',
             value: appointment.branchName,
@@ -147,6 +152,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
               appointment.stylistName!.isNotEmpty) ...[
             const SizedBox(height: 12),
             _buildDetailRow(
+              context,
               icon: Icons.person_outline_rounded,
               label: 'Stylist',
               value: appointment.stylistName!,
@@ -157,15 +163,16 @@ class BookingSummarySuccessCard extends StatelessWidget {
               appointment.chairNumber!.isNotEmpty) ...[
             const SizedBox(height: 12),
             _buildDetailRow(
+              context,
               icon: Icons.event_seat_outlined,
               label: 'Chair',
               value: appointment.chairNumber!,
             ),
           ],
 
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 14),
-            child: Divider(color: AppColors.border, height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Divider(color: context.appColors.border, height: 1),
           ),
 
           // Payment method and total
@@ -177,7 +184,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
                     Icon(
                       _getPaymentIcon(appointment.paymentMethod),
                       size: 18,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -187,14 +194,14 @@ class BookingSummarySuccessCard extends StatelessWidget {
                           Text(
                             'Payment Mode',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                             ),
                           ),
                           Text(
                             _formatPaymentMethodName(appointment.paymentMethod),
                             style: AppTypography.bodySmall.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -223,14 +230,14 @@ class BookingSummarySuccessCard extends StatelessWidget {
                   Text(
                     'Total Amount',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                   ),
                   Text(
                     AppFormatters.formatCurrency(appointment.totalAmount),
                     style: AppTypography.titleMedium.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       fontSize: 17,
                     ),
                   ),
@@ -243,7 +250,8 @@ class BookingSummarySuccessCard extends StatelessWidget {
     );
   }
 
-  Widget _buildDetailRow({
+  Widget _buildDetailRow(
+    BuildContext context, {
     required IconData icon,
     required String label,
     required String value,
@@ -251,7 +259,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: AppColors.textTertiary),
+        Icon(icon, size: 18, color: context.appColors.textTertiary),
         const SizedBox(width: 10),
         Expanded(
           child: Column(
@@ -260,7 +268,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
               Text(
                 label,
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                 ),
               ),
               const SizedBox(height: 2),
@@ -268,7 +276,7 @@ class BookingSummarySuccessCard extends StatelessWidget {
                 value,
                 style: AppTypography.bodySmall.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: context.appColors.textPrimary,
                 ),
               ),
             ],

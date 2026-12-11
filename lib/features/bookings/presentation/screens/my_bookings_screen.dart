@@ -9,6 +9,7 @@ import '../../data/models/booking_model.dart';
 import '../providers/booking_provider.dart';
 import '../widgets/booking_card.dart';
 import '../widgets/booking_card_skeleton.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class MyBookingsScreen extends StatefulWidget {
   final bool isTab;
@@ -56,7 +57,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     final provider = context.watch<BookingProvider>();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(title: 'My Bookings', showBackButton: !widget.isTab),
       body: Center(
         child: ConstrainedBox(
@@ -78,7 +79,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
   Widget _buildFilterTabs(BookingProvider provider) {
     return Container(
       width: double.infinity,
-      color: AppColors.surface,
+      color: context.appColors.surface,
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -99,11 +100,11 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppColors.primary
-                        : AppColors.surfaceMuted,
+                        ? context.appColors.primary
+                        : context.appColors.surfaceMuted,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: isSelected ? AppColors.primary : AppColors.border,
+                      color: isSelected ? context.appColors.primary : context.appColors.border,
                       width: 1,
                     ),
                   ),
@@ -111,8 +112,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                     filter.label,
                     style: AppTypography.labelLarge.copyWith(
                       color: isSelected
-                          ? AppColors.textInverse
-                          : AppColors.textSecondary,
+                          ? context.appColors.textInverse
+                          : context.appColors.textSecondary,
                       fontWeight: isSelected
                           ? FontWeight.w700
                           : FontWeight.w500,
@@ -147,7 +148,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     }
 
     return RefreshIndicator(
-      color: AppColors.primary,
+      color: context.appColors.primary,
       onRefresh: () => provider.loadBookings(forceRefresh: true),
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
@@ -195,8 +196,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
             const SizedBox(height: 18),
             Text(
               "Couldn't load your bookings",
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.center,
             ),
@@ -205,7 +205,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               provider.bookingsErrorMessage ??
                   'Please check your connection and try again.',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -230,21 +230,20 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceMuted,
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.calendar_month_outlined,
                 size: 48,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
             ),
             const SizedBox(height: 20),
             Text(
               'No bookings yet',
-              style: AppTypography.titleLarge.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.center,
             ),
@@ -252,7 +251,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
             Text(
               'Your booked services will appear here.',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -277,21 +276,20 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(18),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceMuted,
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.filter_list_off_rounded,
                 size: 42,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
             ),
             const SizedBox(height: 18),
             Text(
               'No ${filter.label.toLowerCase()} bookings yet',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.center,
             ),
@@ -299,7 +297,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
             Text(
               'Your ${filter.label.toLowerCase()} services will appear here.',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

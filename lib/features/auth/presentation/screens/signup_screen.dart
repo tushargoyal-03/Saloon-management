@@ -48,16 +48,7 @@ class _SignupScreenState extends State<SignupScreen> {
       firstDate: DateTime(1920),
       lastDate: now,
       builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColors.primary,
-              onPrimary: Colors.white,
-              onSurface: AppColors.textPrimary,
-            ),
-          ),
-          child: child!,
-        );
+        return Theme(data: Theme.of(context), child: child!);
       },
     );
 
@@ -173,15 +164,15 @@ class _SignupScreenState extends State<SignupScreen> {
     final isSubmitting = _isLoading || authProvider.isLoading;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: AppColors.textPrimary,
+            color: context.appColors.textPrimary,
             size: 20,
           ),
           tooltip: 'Back to Login',
@@ -201,15 +192,15 @@ class _SignupScreenState extends State<SignupScreen> {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [AppColors.primary, AppColors.primaryDark],
+                      colors: [context.appColors.primary, context.appColors.primaryDark],
                     ),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.25),
+                        color: context.appColors.primary.withValues(alpha: 0.25),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -218,10 +209,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.content_cut_rounded,
                         size: 24,
-                        color: AppColors.textInverse,
+                        color: context.appColors.textInverse,
                       ),
                       Positioned(
                         top: 10,
@@ -229,7 +220,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         child: Icon(
                           Icons.auto_awesome_rounded,
                           size: 10,
-                          color: AppColors.secondary.withValues(alpha: 0.95),
+                          color: context.appColors.secondary.withValues(alpha: 0.95),
                         ),
                       ),
                     ],
@@ -240,8 +231,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
                 Text(
                   AppStrings.signUpTitle,
-                  style: AppTypography.displayMedium.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.displayMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -251,7 +241,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 Text(
                   AppStrings.signUpSubtitle,
                   style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -263,9 +253,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   controller: _nameController,
                   label: 'Full Name',
                   hint: 'Enter your full name',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.person_outline_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   keyboardType: TextInputType.name,
@@ -284,9 +274,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   controller: _emailController,
                   label: AppStrings.emailLabel,
                   hint: AppStrings.emailHint,
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.email_outlined,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   keyboardType: TextInputType.emailAddress,
@@ -306,9 +296,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   controller: _phoneController,
                   label: 'Phone Number',
                   hint: 'Enter your 10-digit phone number',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.phone_outlined,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   keyboardType: TextInputType.phone,
@@ -366,7 +356,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         Text(
                           'Date of Birth',
                           style: AppTypography.titleSmall.copyWith(
-                            color: AppColors.textPrimary,
+                            color: context.appColors.textPrimary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -385,20 +375,20 @@ class _SignupScreenState extends State<SignupScreen> {
                               vertical: 14,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.surface,
+                              color: context.appColors.surface,
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: state.hasError
                                     ? AppColors.error
-                                    : AppColors.border,
+                                    : context.appColors.border,
                                 width: state.hasError ? 1.5 : 1.0,
                               ),
                             ),
                             child: Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.cake_outlined,
-                                  color: AppColors.textTertiary,
+                                  color: context.appColors.textTertiary,
                                   size: 20,
                                 ),
                                 const SizedBox(width: 12),
@@ -411,15 +401,15 @@ class _SignupScreenState extends State<SignupScreen> {
                                         : 'Select date of birth',
                                     style: AppTypography.bodyLarge.copyWith(
                                       color: _selectedDateOfBirth != null
-                                          ? AppColors.textPrimary
-                                          : AppColors.textTertiary,
+                                          ? context.appColors.textPrimary
+                                          : context.appColors.textTertiary,
                                     ),
                                   ),
                                 ),
-                                const Icon(
+                                Icon(
                                   Icons.calendar_today_rounded,
                                   size: 18,
-                                  color: AppColors.primary,
+                                  color: context.appColors.primary,
                                 ),
                               ],
                             ),
@@ -450,9 +440,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   label: AppStrings.passwordLabel,
                   hint: 'Create a password',
                   obscureText: _obscurePassword,
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.lock_outline_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   suffixIcon: IconButton(
@@ -460,7 +450,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       _obscurePassword
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       size: 20,
                     ),
                     onPressed: () {
@@ -481,9 +471,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   label: AppStrings.confirmPasswordLabel,
                   hint: 'Confirm your password',
                   obscureText: _obscureConfirmPassword,
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.lock_outline_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   suffixIcon: IconButton(
@@ -491,7 +481,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       _obscureConfirmPassword
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       size: 20,
                     ),
                     onPressed: () {
@@ -529,7 +519,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       Text(
                         AppStrings.alreadyHaveAccount,
                         style: AppTypography.bodyMedium.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                         ),
                       ),
                       const SizedBox(width: 6),
@@ -540,7 +530,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         child: Text(
                           AppStrings.signIn,
                           style: AppTypography.titleSmall.copyWith(
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -555,7 +545,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: Text(
                     'By signing up, you agree to our Terms of Service & Privacy Policy',
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     textAlign: TextAlign.center,
                   ),

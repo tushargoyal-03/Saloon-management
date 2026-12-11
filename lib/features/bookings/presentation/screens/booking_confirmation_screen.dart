@@ -13,6 +13,7 @@ import '../providers/booking_provider.dart';
 import '../widgets/booking_confirmation_card.dart';
 import '../widgets/booking_next_steps.dart';
 import '../widgets/booking_summary_success_card.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class BookingConfirmationScreen extends StatelessWidget {
   final CreateBookingResponseModel? booking;
@@ -46,7 +47,7 @@ class BookingConfirmationScreen extends StatelessWidget {
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.appColors.background,
         appBar: CustomAppBar(
           title: 'Booking Confirmation',
           showBackButton: true,
@@ -83,7 +84,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                           'Booking Confirmed',
                           style: AppTypography.titleLarge.copyWith(
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textPrimary,
+                            color: context.appColors.textPrimary,
                             fontSize: 22,
                           ),
                           textAlign: TextAlign.center,
@@ -92,7 +93,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                         Text(
                           'Your service has been successfully scheduled.',
                           style: AppTypography.bodyMedium.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -144,28 +145,27 @@ class BookingConfirmationScreen extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(18),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceMuted,
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.receipt_long_outlined,
                 size: 48,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
             ),
             const SizedBox(height: 20),
             Text(
               'No Booking Found',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               'No completed booking was found to display.',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

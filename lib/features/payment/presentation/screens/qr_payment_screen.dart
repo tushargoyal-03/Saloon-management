@@ -17,6 +17,7 @@ import 'package:prop_crm/features/payment/presentation/providers/payment_provide
 import 'package:prop_crm/features/payment/presentation/widgets/qr_code_view.dart';
 import 'package:prop_crm/features/services/data/models/service_products_response.dart';
 import 'package:provider/provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class QrPaymentScreen extends StatefulWidget {
   final Data paymentData;
@@ -229,7 +230,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
       SnackBar(
         content: Text('$label copied to clipboard'),
         duration: const Duration(seconds: 2),
-        backgroundColor: AppColors.primaryDark,
+        backgroundColor: context.appColors.primaryDark,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -266,7 +267,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
         }
       },
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: context.appColors.background,
         appBar: CustomAppBar(
           title: 'Scan & Pay',
           showBackButton: true,
@@ -335,12 +336,12 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
+        border: Border.all(color: context.appColors.border),
+        boxShadow: [
           BoxShadow(
-            color: AppColors.shadow,
+            color: context.appColors.shadow,
             offset: Offset(0, 2),
             blurRadius: 8,
           ),
@@ -355,14 +356,14 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
               Text(
                 'Total Payable Amount',
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 widget.summary.service.name,
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                 ),
               ),
             ],
@@ -370,7 +371,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
           Text(
             AppFormatters.formatCurrency(amount, showDecimals: true),
             style: AppTypography.priceLarge.copyWith(
-              color: AppColors.primary,
+              color: context.appColors.primary,
               fontWeight: FontWeight.w800,
               fontSize: 22,
             ),
@@ -408,14 +409,14 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
         badgeLabel = 'Payment Failed';
         break;
       case PaymentStatus.expired:
-        badgeColor = AppColors.surfaceMuted;
-        textColor = AppColors.textTertiary;
+        badgeColor = context.appColors.surfaceMuted;
+        textColor = context.appColors.textTertiary;
         badgeIcon = Icons.timer_off_outlined;
         badgeLabel = 'QR Code Expired';
         break;
       case PaymentStatus.unknown:
-        badgeColor = AppColors.surfaceMuted;
-        textColor = AppColors.textSecondary;
+        badgeColor = context.appColors.surfaceMuted;
+        textColor = context.appColors.textSecondary;
         badgeIcon = Icons.help_outline_rounded;
         badgeLabel = 'Unverified Status';
         break;
@@ -459,7 +460,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
     dynamic verificationState,
   ) {
     String message;
-    Color textColor = AppColors.textSecondary;
+    Color textColor = context.appColors.textSecondary;
 
     switch (status) {
       case PaymentStatus.pending:
@@ -480,7 +481,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
       case PaymentStatus.expired:
         message =
             'QR code session has expired. No funds were debited. Please return to checkout.';
-        textColor = AppColors.textTertiary;
+        textColor = context.appColors.textTertiary;
         break;
       case PaymentStatus.unknown:
         message = 'Transaction status could not be verified by the backend.';
@@ -503,12 +504,12 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
+        border: Border.all(color: context.appColors.border),
+        boxShadow: [
           BoxShadow(
-            color: AppColors.shadowMedium,
+            color: context.appColors.shadowMedium,
             offset: Offset(0, 4),
             blurRadius: 12,
           ),
@@ -535,16 +536,16 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.lock_outline_rounded,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 6),
               Text(
                 'End-to-End Encrypted UPI Payment',
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                   fontSize: 12,
                 ),
               ),
@@ -559,16 +560,16 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: context.appColors.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Row(
         children: [
-          const Icon(
+          Icon(
             Icons.receipt_outlined,
             size: 20,
-            color: AppColors.textSecondary,
+            color: context.appColors.textSecondary,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -578,7 +579,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
                 Text(
                   'Transaction Reference ID',
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     fontSize: 11,
                   ),
                 ),
@@ -586,7 +587,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
                   txnId,
                   style: AppTypography.bodySmall.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -594,10 +595,10 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
             ),
           ),
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.copy_rounded,
               size: 18,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
             tooltip: 'Copy Reference ID',
             onPressed: () => _copyToClipboard(txnId, 'Transaction ID'),
@@ -612,9 +613,9 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -623,7 +624,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
             'Payment Instructions',
             style: AppTypography.labelLarge.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: context.appColors.textPrimary,
             ),
           ),
           const SizedBox(height: 10),
@@ -661,15 +662,15 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
           height: 20,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.12),
+            color: context.appColors.primary.withValues(alpha: 0.12),
             shape: BoxShape.circle,
           ),
           child: Text(
             step,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
           ),
         ),
@@ -678,7 +679,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
           child: Text(
             text,
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
               height: 1.35,
             ),
           ),
@@ -712,7 +713,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
                   'Payment Verified — Finalizing Booking',
                   style: AppTypography.labelLarge.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
               ),
@@ -723,7 +724,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
             _bookingErrorMessage ??
                 'Your payment is confirmed. Please tap below to complete appointment scheduling without paying again.',
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           ),
           const SizedBox(height: 12),
@@ -793,7 +794,7 @@ class _QrPaymentScreenState extends State<QrPaymentScreen>
           child: Text(
             'Cancel & Return to Payment Options',
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textTertiary,
+              color: context.appColors.textTertiary,
               fontWeight: FontWeight.w600,
             ),
           ),

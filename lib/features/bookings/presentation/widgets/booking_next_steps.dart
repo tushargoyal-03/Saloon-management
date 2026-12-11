@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class BookingNextSteps extends StatelessWidget {
   const BookingNextSteps({super.key});
 
-  Widget _buildStepItem({
+  Widget _buildStepItem(
+    BuildContext context, {
     required IconData icon,
     required String title,
     required String description,
@@ -18,10 +19,10 @@ class BookingNextSteps extends StatelessWidget {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: AppColors.primaryLight,
+            color: context.appColors.primaryLight,
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, size: 18, color: AppColors.primary),
+          child: Icon(icon, size: 18, color: context.appColors.primary),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -32,7 +33,7 @@ class BookingNextSteps extends StatelessWidget {
                 title,
                 style: AppTypography.labelLarge.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.appColors.textPrimary,
                   fontSize: 13,
                 ),
               ),
@@ -40,7 +41,7 @@ class BookingNextSteps extends StatelessWidget {
               Text(
                 description,
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                   fontSize: 12,
                   height: 1.35,
                 ),
@@ -62,13 +63,13 @@ class BookingNextSteps extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.spa_rounded, size: 18, color: AppColors.primary),
+              Icon(Icons.spa_rounded, size: 18, color: context.appColors.primary),
               const SizedBox(width: 8),
               Text(
                 "Salon Visit Guidelines",
                 style: AppTypography.titleSmall.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.appColors.textPrimary,
                   fontSize: 15,
                 ),
               ),
@@ -76,6 +77,7 @@ class BookingNextSteps extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           _buildStepItem(
+            context,
             icon: Icons.access_time_rounded,
             title: 'Arrive 10 Mins Early',
             description:
@@ -83,6 +85,7 @@ class BookingNextSteps extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _buildStepItem(
+            context,
             icon: Icons.person_pin_rounded,
             title: 'Stylist Consultation',
             description:
@@ -90,6 +93,7 @@ class BookingNextSteps extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _buildStepItem(
+            context,
             icon: Icons.payment_rounded,
             title: 'Check-out & Reception',
             description:

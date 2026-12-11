@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
@@ -151,7 +150,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
     final canContinue = dateTimeProvider.isSelectionComplete;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(title: 'Select Date & Time'),
       body: Builder(
         builder: (context) {
@@ -182,23 +181,22 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.event_busy_rounded,
                       size: 48,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     const SizedBox(height: 16),
                     Text(
                       'No Available Dates',
-                      style: AppTypography.titleMedium.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'There are no available dates for this salon branch right now.',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -231,12 +229,12 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: AppColors.primaryLight,
+                            color: context.appColors.primaryLight,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.home_repair_service_rounded,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             size: 22,
                           ),
                         ),
@@ -252,7 +250,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                                 style: AppTypography.titleSmall.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14,
-                                  color: AppColors.textPrimary,
+                                  color: context.appColors.textPrimary,
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -261,7 +259,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.bodySmall.copyWith(
-                                  color: AppColors.textSecondary,
+                                  color: context.appColors.textSecondary,
                                   fontSize: 12,
                                 ),
                               ),
@@ -280,7 +278,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                     style: AppTypography.titleMedium.copyWith(
                       fontWeight: FontWeight.w800,
                       fontSize: 16,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                   ),
                 ),
@@ -302,7 +300,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                           style: AppTypography.titleMedium.copyWith(
                             fontWeight: FontWeight.w800,
                             fontSize: 16,
-                            color: AppColors.textPrimary,
+                            color: context.appColors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -315,7 +313,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                           '${selectedDate.dayNumber} '
                           '${selectedDate.monthName}',
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
                           ),
@@ -343,12 +341,12 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
       ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border, width: 1)),
+        decoration: BoxDecoration(
+          color: context.appColors.surface,
+          border: Border(top: BorderSide(color: context.appColors.border, width: 1)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.shadowMedium,
+              color: context.appColors.shadowMedium,
               offset: Offset(0, -4),
               blurRadius: 10,
             ),
@@ -465,7 +463,7 @@ class _DateTimeSelectionScreenState extends State<DateTimeSelectionScreen> {
                       ? 'Please select a date to continue'
                       : 'Please select an available time slot',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     fontSize: 11,
                   ),
                   textAlign: TextAlign.center,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
 import 'package:prop_crm/core/widgets/app_network_image.dart';
 import 'package:prop_crm/features/home/data/models/banner_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class BannerCarousel extends StatelessWidget {
   final List<BannerModel> banners;
@@ -34,10 +34,10 @@ class BannerCarousel extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFF0F172A),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.border, width: 1.0),
-                boxShadow: const [
+                border: Border.all(color: context.appColors.border, width: 1.0),
+                boxShadow: [
                   BoxShadow(
-                    color: AppColors.shadow,
+                    color: context.appColors.shadow,
                     blurRadius: 8,
                     offset: Offset(0, 2),
                   ),
@@ -95,12 +95,12 @@ class BannerCarousel extends StatelessWidget {
                                     vertical: 3,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.secondary.withValues(
+                                    color: context.appColors.secondary.withValues(
                                       alpha: 0.2,
                                     ),
                                     borderRadius: BorderRadius.circular(6),
                                     border: Border.all(
-                                      color: AppColors.secondary.withValues(
+                                      color: context.appColors.secondary.withValues(
                                         alpha: 0.5,
                                       ),
                                       width: 1.0,

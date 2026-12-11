@@ -131,16 +131,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       firstDate: DateTime(1920),
       lastDate: DateTime.now(),
       builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: AppColors.primary,
-              onPrimary: Colors.white,
-              onSurface: AppColors.textPrimary,
-            ),
-          ),
-          child: child!,
-        );
+        return Theme(data: Theme.of(context), child: child!);
       },
     );
 
@@ -203,7 +194,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   void _showPhotoOptionsSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -224,7 +215,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: AppColors.border,
+                      color: context.appColors.border,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -232,15 +223,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 const SizedBox(height: 16),
                 Text(
                   'Profile Photo',
-                  style: AppTypography.titleLarge.copyWith(
-                    fontWeight: FontWeight.w700,
+                  style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Choose how you want to add your profile picture (Optional)',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -248,19 +238,19 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   leading: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.photo_camera_rounded,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       size: 20,
                     ),
                   ),
-                  title: Text('Take Photo', style: AppTypography.titleSmall),
+                  title: Text('Take Photo', style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary)),
                   subtitle: Text(
                     'Capture with device camera',
-                    style: AppTypography.bodySmall,
+                    style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                   ),
                   contentPadding: EdgeInsets.zero,
                   onTap: () => _pickImage(ImageSource.camera),
@@ -269,22 +259,22 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   leading: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.photo_library_rounded,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       size: 20,
                     ),
                   ),
                   title: Text(
                     'Choose from Gallery',
-                    style: AppTypography.titleSmall,
+                    style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary),
                   ),
                   subtitle: Text(
                     'Select from photo library',
-                    style: AppTypography.bodySmall,
+                    style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                   ),
                   contentPadding: EdgeInsets.zero,
                   onTap: () => _pickImage(ImageSource.gallery),
@@ -293,7 +283,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 Text(
                   'Or Choose an Avatar',
                   style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -316,8 +306,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: isSelected
-                                  ? AppColors.primary
-                                  : AppColors.border,
+                                  ? context.appColors.primary
+                                  : context.appColors.border,
                               width: isSelected ? 3 : 1.5,
                             ),
                           ),
@@ -398,7 +388,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         child: Text(
           nameText.isNotEmpty ? nameText.initials : 'LX',
           style: AppTypography.displayMedium.copyWith(
-            color: AppColors.primary,
+            color: context.appColors.primary,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -420,14 +410,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 height: 104,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.3),
+                    color: context.appColors.primary.withValues(alpha: 0.3),
                     width: 2.5,
                   ),
-                  boxShadow: const [
+                  boxShadow: [
                     BoxShadow(
-                      color: AppColors.shadow,
+                      color: context.appColors.shadow,
                       blurRadius: 10,
                       offset: Offset(0, 4),
                     ),
@@ -443,12 +433,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.surface, width: 2),
+                      border: Border.all(color: context.appColors.surface, width: 2),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.3),
+                          color: context.appColors.primary.withValues(alpha: 0.3),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -470,7 +460,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
             child: Text(
               hasPhoto ? 'Change Photo (Optional)' : 'Add Photo (Optional)',
               style: AppTypography.labelLarge.copyWith(
-                color: AppColors.primary,
+                color: context.appColors.primary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -577,16 +567,16 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(
         title: 'Profile Setup',
         showBackButton: false,
         showBottomBorder: false,
         actions: [
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.logout_rounded,
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
             tooltip: 'Sign Out',
             onPressed: _handleLogout,
@@ -603,8 +593,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               children: [
                 Text(
                   AppStrings.completeProfileTitle,
-                  style: AppTypography.displayMedium.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.displayMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -612,7 +601,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 Text(
                   AppStrings.completeProfileSubtitle,
                   style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 28),
@@ -626,9 +615,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   controller: _nameController,
                   label: 'Full Name *',
                   hint: 'Enter your full name',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.person_outline_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   validator: AppValidators.validateName,
@@ -643,9 +632,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   label: 'Phone Number',
                   hint: AppStrings.phoneHint,
                   prefixText: '+91',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.phone_iphone_rounded,
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                     size: 20,
                   ),
                   keyboardType: TextInputType.phone,
@@ -668,7 +657,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     Text(
                       'Gender (Optional)',
                       style: AppTypography.titleSmall.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -679,19 +668,19 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       decoration: InputDecoration(
                         hintText: 'Select gender',
                         hintStyle: AppTypography.bodyMedium.copyWith(
-                          color: AppColors.textTertiary,
+                          color: context.appColors.textTertiary,
                         ),
-                        prefixIcon: const Icon(
+                        prefixIcon: Icon(
                           Icons.wc_rounded,
-                          color: AppColors.textTertiary,
+                          color: context.appColors.textTertiary,
                           size: 20,
                         ),
                         suffixIcon: _selectedGender != null
                             ? IconButton(
-                                icon: const Icon(
+                                icon: Icon(
                                   Icons.clear_rounded,
                                   size: 18,
-                                  color: AppColors.textTertiary,
+                                  color: context.appColors.textTertiary,
                                 ),
                                 onPressed: () {
                                   setState(() {
@@ -701,35 +690,35 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               )
                             : null,
                         filled: true,
-                        fillColor: AppColors.surface,
+                        fillColor: context.appColors.surface,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 14,
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: AppColors.border),
+                          borderSide: BorderSide(color: context.appColors.border),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: AppColors.border),
+                          borderSide: BorderSide(color: context.appColors.border),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(
-                            color: AppColors.primary,
+                          borderSide: BorderSide(
+                            color: context.appColors.primary,
                             width: 1.8,
                           ),
                         ),
                       ),
-                      dropdownColor: AppColors.surface,
+                      dropdownColor: context.appColors.surface,
                       items: _genderOptions.map((gender) {
                         return DropdownMenuItem<String>(
                           value: gender,
                           child: Text(
                             gender,
                             style: AppTypography.bodyLarge.copyWith(
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                           ),
                         );
@@ -751,7 +740,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     Text(
                       'Date of Birth *',
                       style: AppTypography.titleSmall.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -765,15 +754,15 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           vertical: 14,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surface,
+                          color: context.appColors.surface,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColors.border),
+                          border: Border.all(color: context.appColors.border),
                         ),
                         child: Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.cake_outlined,
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                               size: 20,
                             ),
                             const SizedBox(width: 12),
@@ -786,8 +775,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                     : 'Select date of birth',
                                 style: AppTypography.bodyLarge.copyWith(
                                   color: _selectedDateOfBirth != null
-                                      ? AppColors.textPrimary
-                                      : AppColors.textTertiary,
+                                      ? context.appColors.textPrimary
+                                      : context.appColors.textTertiary,
                                 ),
                               ),
                             ),
@@ -799,17 +788,17 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                     _dobController.clear();
                                   });
                                 },
-                                child: const Icon(
+                                child: Icon(
                                   Icons.clear_rounded,
                                   size: 18,
-                                  color: AppColors.textTertiary,
+                                  color: context.appColors.textTertiary,
                                 ),
                               )
                             else
-                              const Icon(
+                              Icon(
                                 Icons.calendar_today_rounded,
                                 size: 18,
-                                color: AppColors.primary,
+                                color: context.appColors.primary,
                               ),
                           ],
                         ),
@@ -826,7 +815,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     Text(
                       'Preferred Salon Services (Optional)',
                       style: AppTypography.titleSmall.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -834,7 +823,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     Text(
                       'Select services you are interested in for customized recommendations',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -855,13 +844,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               }
                             });
                           },
-                          selectedColor: AppColors.primaryLight,
-                          backgroundColor: AppColors.surface,
-                          checkmarkColor: AppColors.primary,
+                          selectedColor: context.appColors.primaryLight,
+                          backgroundColor: context.appColors.surface,
+                          checkmarkColor: context.appColors.primary,
                           labelStyle: AppTypography.bodySmall.copyWith(
                             color: isSelected
-                                ? AppColors.primary
-                                : AppColors.textSecondary,
+                                ? context.appColors.primary
+                                : context.appColors.textSecondary,
                             fontWeight: isSelected
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -870,8 +859,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                             borderRadius: BorderRadius.circular(20),
                             side: BorderSide(
                               color: isSelected
-                                  ? AppColors.primary
-                                  : AppColors.border,
+                                  ? context.appColors.primary
+                                  : context.appColors.border,
                             ),
                           ),
                         );

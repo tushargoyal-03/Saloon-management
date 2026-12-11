@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/utilities/validators.dart';
@@ -96,7 +95,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Forgot Password',
         showBottomBorder: false,
@@ -114,24 +113,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
+                    gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [AppColors.primary, AppColors.primaryDark],
+                      colors: [context.appColors.primary, context.appColors.primaryDark],
                     ),
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.lock_reset_rounded,
                     size: 26,
-                    color: AppColors.textInverse,
+                    color: context.appColors.textInverse,
                   ),
                 ),
                 const SizedBox(height: 24),
                 Text(
                   'Forgot Password?',
-                  style: AppTypography.displayMedium.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.displayMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                   ),
                 ),
@@ -140,7 +138,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   'Enter your registered email address to '
                   'request password reset instructions.',
                   style: AppTypography.bodyMedium.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -167,7 +165,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     child: Text(
                       'Back to Login',
                       style: AppTypography.buttonMedium.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                       ),
                     ),
                   ),

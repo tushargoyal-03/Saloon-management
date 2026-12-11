@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/formatters.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class PaymentAmountCard extends StatelessWidget {
   final double amount;
@@ -35,7 +35,7 @@ class PaymentAmountCard extends StatelessWidget {
                   Text(
                     'Amount to Pay',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
@@ -44,7 +44,7 @@ class PaymentAmountCard extends StatelessWidget {
                   Text(
                     AppFormatters.formatCurrency(amount),
                     style: AppTypography.priceLarge.copyWith(
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       fontSize: 26,
                       fontWeight: FontWeight.w800,
                     ),
@@ -54,12 +54,12 @@ class PaymentAmountCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.receipt_rounded,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   size: 22,
                 ),
               ),
@@ -67,14 +67,14 @@ class PaymentAmountCard extends StatelessWidget {
           ),
           if (serviceName != null && serviceName!.isNotEmpty) ...[
             const SizedBox(height: 12),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: context.appColors.border),
             const SizedBox(height: 10),
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.cleaning_services_rounded,
                   size: 14,
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                 ),
                 const SizedBox(width: 6),
                 Expanded(
@@ -83,7 +83,7 @@ class PaymentAmountCard extends StatelessWidget {
                         ? '$serviceName • $packageName'
                         : serviceName!,
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),

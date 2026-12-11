@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:prop_crm/core/widgets/app_text_field.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/utilities/extensions.dart';
@@ -261,7 +260,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
     final summaryProvider = context.watch<BookingSummaryProvider>();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(title: 'Review Booking'),
       body: Builder(
         builder: (context) {
@@ -398,14 +397,14 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
       bottomNavigationBar: summaryProvider.isValid
           ? Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
+              decoration: BoxDecoration(
+                color: context.appColors.surface,
                 border: Border(
-                  top: BorderSide(color: AppColors.border, width: 1.0),
+                  top: BorderSide(color: context.appColors.border, width: 1.0),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.shadowMedium,
+                    color: context.appColors.shadowMedium,
                     offset: Offset(0, -4),
                     blurRadius: 10,
                   ),
@@ -425,7 +424,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                           Text(
                             'Total Amount',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                             ),
                           ),
                           Text(
@@ -433,7 +432,7 @@ class _BookingSummaryScreenState extends State<BookingSummaryScreen> {
                               summaryProvider.summary!.pricing.totalAmount,
                             ),
                             style: AppTypography.priceLarge.copyWith(
-                              color: AppColors.primary,
+                              color: context.appColors.primary,
                               fontWeight: FontWeight.w800,
                               fontSize: 18,
                             ),

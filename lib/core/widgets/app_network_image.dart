@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:prop_crm/core/constants/api_constants.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 import 'app_loading_indicator.dart';
 
 class AppNetworkImage extends StatelessWidget {
@@ -61,20 +61,21 @@ class AppNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final resolvedUrl = ApiConstants.resolveImageUrl(imageUrl);
 
     Widget defaultFallback = Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.primaryLight,
+        color: backgroundColor ?? colors.primaryLight,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
       child: Center(
         child: Icon(
           fallbackIcon,
           size: (height != null && height! < 50) ? 20 : 28,
-          color: AppColors.primary.withValues(alpha: 0.6),
+          color: colors.primary.withValues(alpha: 0.6),
         ),
       ),
     );

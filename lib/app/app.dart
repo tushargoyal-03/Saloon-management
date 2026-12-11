@@ -40,7 +40,7 @@ import '../features/stylists/presentation/providers/stylist_provider.dart';
 import '../features/referral/domain/repositories/referral_repository.dart';
 import '../features/referral/presentation/providers/referral_provider.dart';
 import 'app_router.dart';
-import 'app_theme.dart';
+import 'theme_provider.dart';
 
 class ServeCraftApp extends StatelessWidget {
   final StorageService storageService;
@@ -118,6 +118,18 @@ class ServeCraftApp extends StatelessWidget {
             repository: branchRepository,
             storageService: storageService,
           ),
+        ),
+
+        // Dynamic Theme Provider synced with the selected branch
+        ChangeNotifierProxyProvider<BranchProvider, ThemeProvider>(
+          create: (context) => ThemeProvider(
+            initialTheme: context.read<BranchProvider>().selectedBranch?.theme,
+          ),
+          update: (_, branchProvider, themeProvider) {
+            final provider = themeProvider ?? ThemeProvider();
+            provider.updateFromBranch(branchProvider.selectedBranch);
+            return provider;
+          },
         ),
 
         // Offer & Coupon Provider
@@ -216,13 +228,17 @@ class ServeCraftApp extends StatelessWidget {
           create: (_) => StylistProvider(repository: stylistRepository),
         ),
       ],
-      child: MaterialApp(
-        navigatorKey: AppRouter.navigatorKey,
-        title: appConfig.appName,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        initialRoute: AppRoutes.splash,
-        onGenerateRoute: AppRouter.onGenerateRoute,
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, _) {
+          return MaterialApp(
+            navigatorKey: AppRouter.navigatorKey,
+            title: appConfig.appName,
+            debugShowCheckedModeBanner: false,
+            theme: themeProvider.themeData,
+            initialRoute: AppRoutes.splash,
+            onGenerateRoute: AppRouter.onGenerateRoute,
+          );
+        },
       ),
     );
   }

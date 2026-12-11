@@ -20,6 +20,7 @@ import '../providers/payment_provider.dart';
 import '../widgets/payment_amount_card.dart';
 import '../widgets/payment_method_tile.dart';
 import '../widgets/payment_security_note.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class PaymentScreen extends StatefulWidget {
   final BookingSummaryModel? bookingSummary;
@@ -142,8 +143,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   (bp.hasError ? bp.errorMessage : null);
 
               return Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.surface,
+                decoration: BoxDecoration(
+                  color: context.appColors.surface,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                 ),
                 padding: EdgeInsets.only(
@@ -164,7 +165,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           width: 40,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: AppColors.border,
+                            color: context.appColors.border,
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -174,8 +175,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       // Title
                       Text(
                         'Review & Confirm Booking',
-                        style: AppTypography.titleMedium.copyWith(
-                          fontWeight: FontWeight.w700,
+                        style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                           fontSize: 18,
                         ),
                       ),
@@ -185,7 +185,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
+                          color: context.appColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -196,8 +196,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 Expanded(
                                   child: Text(
                                     summary.service.name,
-                                    style: AppTypography.labelLarge.copyWith(
-                                      fontWeight: FontWeight.w700,
+                                    style: AppTypography.labelLarge.copyWith(color: context.appColors.textSecondary, fontWeight: FontWeight.w700,
                                     ),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
@@ -207,7 +206,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 Text(
                                   summary.package?.name ?? 'Standard Service',
                                   style: AppTypography.bodySmall.copyWith(
-                                    color: AppColors.textSecondary,
+                                    color: context.appColors.textSecondary,
                                   ),
                                 ),
                               ],
@@ -218,32 +217,32 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               children: [
                                 Row(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.calendar_today_outlined,
                                       size: 14,
-                                      color: AppColors.textTertiary,
+                                      color: context.appColors.textTertiary,
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
                                       summary.timeSlot.formattedLabel,
                                       style: AppTypography.bodySmall.copyWith(
-                                        color: AppColors.textSecondary,
+                                        color: context.appColors.textSecondary,
                                       ),
                                     ),
                                   ],
                                 ),
                                 Row(
                                   children: [
-                                    const Icon(
+                                    Icon(
                                       Icons.payment_outlined,
                                       size: 14,
-                                      color: AppColors.textTertiary,
+                                      color: context.appColors.textTertiary,
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
                                       selectedMethod.title,
                                       style: AppTypography.bodySmall.copyWith(
-                                        color: AppColors.primary,
+                                        color: context.appColors.primary,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -251,14 +250,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                 ),
                               ],
                             ),
-                            const Divider(height: 16, color: AppColors.border),
+                            Divider(height: 16, color: context.appColors.border),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
                                   'Payable Amount',
                                   style: AppTypography.labelSmall.copyWith(
-                                    color: AppColors.textSecondary,
+                                    color: context.appColors.textSecondary,
                                   ),
                                 ),
                                 Text(
@@ -267,7 +266,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                                   ),
                                   style: AppTypography.titleSmall.copyWith(
                                     fontWeight: FontWeight.w800,
-                                    color: AppColors.primary,
+                                    color: context.appColors.primary,
                                   ),
                                 ),
                               ],
@@ -403,7 +402,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final payableAmount = paymentProvider.payableAmount;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(title: 'Payment'),
       body: Builder(
         builder: (context) {
@@ -457,7 +456,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -469,14 +468,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     padding: const EdgeInsets.all(16),
                     margin: const EdgeInsets.only(bottom: 12),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceMuted,
+                      color: context.appColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: context.appColors.border),
                     ),
                     child: Text(
                       'No payment methods available right now. Please try again later.',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -506,14 +505,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
       bottomNavigationBar: paymentProvider.payableAmount > 0
           ? Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              decoration: const BoxDecoration(
-                color: AppColors.surface,
+              decoration: BoxDecoration(
+                color: context.appColors.surface,
                 border: Border(
-                  top: BorderSide(color: AppColors.border, width: 1.0),
+                  top: BorderSide(color: context.appColors.border, width: 1.0),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.shadowMedium,
+                    color: context.appColors.shadowMedium,
                     offset: Offset(0, -4),
                     blurRadius: 10,
                   ),
@@ -533,13 +532,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           Text(
                             'Total to Pay',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textTertiary,
+                              color: context.appColors.textTertiary,
                             ),
                           ),
                           Text(
                             AppFormatters.formatCurrency(payableAmount),
                             style: AppTypography.priceLarge.copyWith(
-                              color: AppColors.primary,
+                              color: context.appColors.primary,
                               fontWeight: FontWeight.w800,
                               fontSize: 18,
                             ),
@@ -576,21 +575,20 @@ class _PaymentScreenState extends State<PaymentScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(18),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceMuted,
+              decoration: BoxDecoration(
+                color: context.appColors.surfaceMuted,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.receipt_long_outlined,
                 size: 48,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
             ),
             const SizedBox(height: 20),
             Text(
               'No Payable Amount',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.center,
             ),
@@ -598,7 +596,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             Text(
               'Please complete the booking summary review before selecting a payment method.',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

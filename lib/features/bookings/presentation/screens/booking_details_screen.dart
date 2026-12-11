@@ -74,7 +74,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
     final booking = provider.selectedBooking ?? widget.initialBooking;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Booking Details',
         showBackButton: true,
@@ -97,7 +97,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   vertical: 12.0,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: context.appColors.surface,
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.05),
@@ -111,17 +111,17 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline_rounded,
                           size: 14,
-                          color: AppColors.textTertiary,
+                          color: context.appColors.textTertiary,
                         ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             'Policy: Free cancellation & rescheduling up to 2 hours prior.',
                             style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                           ),
                         ),
@@ -341,7 +341,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 Text(
                   statusDescription,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     height: 1.35,
                   ),
                 ),
@@ -352,7 +352,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   Text(
                     'Note: "${booking.cancellationNote}"',
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -378,7 +378,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 Text(
                   'Booking Reference ID',
                   style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textTertiary,
+                    color: context.appColors.textTertiary,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -387,17 +387,17 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
               ],
             ),
           ),
           IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.copy_rounded,
               size: 20,
-              color: AppColors.primary,
+              color: context.appColors.primary,
             ),
             tooltip: 'Copy Reference ID',
             onPressed: () =>
@@ -416,8 +416,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         children: [
           Text(
             'Service Details',
-            style: AppTypography.titleSmall.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
@@ -443,14 +442,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       booking.service.name,
                       style: AppTypography.titleSmall.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${booking.package.name} • ${booking.package.duration}',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -461,12 +460,12 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           ),
           if (booking.package.features.isNotEmpty) ...[
             const SizedBox(height: 12),
-            const Divider(color: AppColors.borderSubtle, height: 1),
+            Divider(color: context.appColors.borderSubtle, height: 1),
             const SizedBox(height: 10),
             Text(
               'Included in Package:',
               style: AppTypography.labelSmall.copyWith(
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
             ),
             const SizedBox(height: 6),
@@ -486,7 +485,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       child: Text(
                         feature,
                         style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                         ),
                       ),
                     ),
@@ -508,17 +507,16 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         children: [
           Text(
             'Scheduled Date & Time',
-            style: AppTypography.titleSmall.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.calendar_today_rounded,
                 size: 18,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -529,14 +527,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       '${booking.scheduledDate.dayName}, ${booking.scheduledDate.dayNumber} ${booking.scheduledDate.monthName} ${booking.scheduledDate.date.year}',
                       style: AppTypography.bodyMedium.copyWith(
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       booking.timeSlot.formattedLabel,
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                   ],
@@ -587,21 +585,20 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             children: [
               Text(
                 'Customer Details',
-                style: AppTypography.titleSmall.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
                   'CLIENT',
                   style: AppTypography.labelSmall.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontSize: 10,
                   ),
                 ),
@@ -625,14 +622,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                       customerName,
                       style: AppTypography.bodyMedium.copyWith(
                         fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
+                        color: context.appColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       contactDetails,
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                   ],
@@ -663,16 +660,15 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.storefront_rounded,
                     size: 20,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Salon Branch Location',
-                    style: AppTypography.titleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
+                    style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -680,14 +676,14 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight,
+                  color: context.appColors.primaryLight,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
                   'CONFIRMED',
                   style: AppTypography.labelSmall.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                     fontSize: 10,
                   ),
                 ),
@@ -699,24 +695,24 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             branchName,
             style: AppTypography.bodyMedium.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: context.appColors.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 size: 16,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   branchAddress,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
               ),
@@ -725,29 +721,29 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.access_time_rounded,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 6),
               Text(
                 branchHours,
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
               const Spacer(),
-              const Icon(
+              Icon(
                 Icons.phone_outlined,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 6),
               Text(
                 branchPhone,
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
             ],
@@ -833,8 +829,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         children: [
           Text(
             'Payment Details',
-            style: AppTypography.titleSmall.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
@@ -844,7 +839,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
               Expanded(
                 child: Row(
                   children: [
-                    Icon(methodIcon, size: 20, color: AppColors.primary),
+                    Icon(methodIcon, size: 20, color: context.appColors.primary),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
@@ -854,7 +849,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                             methodTitle,
                             style: AppTypography.bodyMedium.copyWith(
                               fontWeight: FontWeight.w600,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -863,7 +858,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                           Text(
                             methodSubtitle,
                             style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -907,8 +902,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
         children: [
           Text(
             'Price Breakdown',
-            style: AppTypography.titleSmall.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 12),
@@ -930,7 +924,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             AppFormatters.formatCurrency(pricing.taxAmount),
           ),
           const SizedBox(height: 12),
-          const Divider(color: AppColors.border, height: 1),
+          Divider(color: context.appColors.border, height: 1),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -940,7 +934,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                   'Total Amount',
                   style: AppTypography.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: context.appColors.textPrimary,
                   ),
                 ),
               ),
@@ -949,7 +943,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
                 AppFormatters.formatCurrency(pricing.totalAmount),
                 style: AppTypography.titleMedium.copyWith(
                   fontWeight: FontWeight.w800,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   fontSize: 18,
                 ),
               ),
@@ -968,7 +962,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           child: Text(
             label,
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           ),
         ),
@@ -977,7 +971,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
           value,
           style: AppTypography.bodySmall.copyWith(
             fontWeight: FontWeight.w600,
-            color: valueColor ?? AppColors.textPrimary,
+            color: valueColor ?? context.appColors.textPrimary,
           ),
         ),
       ],
@@ -1027,8 +1021,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             const SizedBox(height: 20),
             Text(
               'Booking not found',
-              style: AppTypography.titleLarge.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.center,
             ),
@@ -1036,7 +1029,7 @@ class _BookingDetailsScreenState extends State<BookingDetailsScreen> {
             Text(
               'This booking may no longer be available.',
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),

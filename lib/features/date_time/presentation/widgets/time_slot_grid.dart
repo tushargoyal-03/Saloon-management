@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../data/models/time_slot_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class TimeSlotGrid extends StatelessWidget {
   final List<TimeSlotModel> slots;
@@ -48,23 +49,22 @@ class TimeSlotGrid extends StatelessWidget {
         alignment: Alignment.center,
         child: Column(
           children: [
-            const Icon(
+            Icon(
               Icons.event_busy_rounded,
               size: 40,
-              color: AppColors.textTertiary,
+              color: context.appColors.textTertiary,
             ),
             const SizedBox(height: 10),
             Text(
               'No slots available',
-              style: AppTypography.titleSmall.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               'Please choose another date.',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
             ),
           ],
@@ -86,26 +86,29 @@ class TimeSlotGrid extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           margin: const EdgeInsets.only(bottom: 16),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.border),
+            border: Border.all(color: context.appColors.border),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _buildLegend(
-                color: AppColors.surface,
-                borderColor: AppColors.border,
+                context,
+                color: context.appColors.surface,
+                borderColor: context.appColors.border,
                 label: 'Available',
               ),
               _buildLegend(
-                color: AppColors.primaryLight,
-                borderColor: AppColors.primary,
+                context,
+                color: context.appColors.primaryLight,
+                borderColor: context.appColors.primary,
                 label: 'Selected',
               ),
               _buildLegend(
-                color: AppColors.surfaceMuted,
-                borderColor: AppColors.border,
+                context,
+                color: context.appColors.surfaceMuted,
+                borderColor: context.appColors.border,
                 label: 'Unavailable',
                 isFaded: true,
               ),
@@ -115,32 +118,33 @@ class TimeSlotGrid extends StatelessWidget {
 
         // 1. Morning Group
         if (morningSlots.isNotEmpty) ...[
-          _buildGroupHeader('Morning Slots', Icons.wb_sunny_outlined),
+          _buildGroupHeader(context, 'Morning Slots', Icons.wb_sunny_outlined),
           const SizedBox(height: 10),
-          _buildSlotsWrap(morningSlots),
+          _buildSlotsWrap(context, morningSlots),
           const SizedBox(height: 20),
         ],
 
         // 2. Afternoon Group
         if (afternoonSlots.isNotEmpty) ...[
-          _buildGroupHeader('Afternoon Slots', Icons.light_mode_outlined),
+          _buildGroupHeader(context, 'Afternoon Slots', Icons.light_mode_outlined),
           const SizedBox(height: 10),
-          _buildSlotsWrap(afternoonSlots),
+          _buildSlotsWrap(context, afternoonSlots),
           const SizedBox(height: 20),
         ],
 
         // 3. Evening Group
         if (eveningSlots.isNotEmpty) ...[
-          _buildGroupHeader('Evening Slots', Icons.nights_stay_outlined),
+          _buildGroupHeader(context, 'Evening Slots', Icons.nights_stay_outlined),
           const SizedBox(height: 10),
-          _buildSlotsWrap(eveningSlots),
+          _buildSlotsWrap(context, eveningSlots),
           const SizedBox(height: 10),
         ],
       ],
     );
   }
 
-  Widget _buildLegend({
+  Widget _buildLegend(
+    BuildContext context, {
     required Color color,
     required Color borderColor,
     required String label,
@@ -162,7 +166,7 @@ class TimeSlotGrid extends StatelessWidget {
         Text(
           label,
           style: AppTypography.labelSmall.copyWith(
-            color: isFaded ? AppColors.textTertiary : AppColors.textSecondary,
+            color: isFaded ? context.appColors.textTertiary : context.appColors.textSecondary,
             fontWeight: FontWeight.w600,
             fontSize: 11,
           ),
@@ -171,16 +175,16 @@ class TimeSlotGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildGroupHeader(String title, IconData icon) {
+  Widget _buildGroupHeader(BuildContext context, String title, IconData icon) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: AppColors.primary),
+        Icon(icon, size: 16, color: context.appColors.primary),
         const SizedBox(width: 6),
         Text(
           title,
           style: AppTypography.titleSmall.copyWith(
             fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+            color: context.appColors.textPrimary,
             fontSize: 13,
           ),
         ),
@@ -188,7 +192,10 @@ class TimeSlotGrid extends StatelessWidget {
     );
   }
 
-  Widget _buildSlotsWrap(List<TimeSlotModel> groupSlots) {
+  Widget _buildSlotsWrap(
+    BuildContext context,
+    List<TimeSlotModel> groupSlots,
+  ) {
     return Wrap(
       spacing: 10,
       runSpacing: 10,
@@ -204,26 +211,26 @@ class TimeSlotGrid extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             decoration: BoxDecoration(
               color: isSelected
-                  ? AppColors.primary
-                  : (isAvailable ? AppColors.surface : AppColors.surfaceMuted),
+                  ? context.appColors.primary
+                  : (isAvailable ? context.appColors.surface : context.appColors.surfaceMuted),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isSelected
-                    ? AppColors.primary
-                    : (isAvailable ? AppColors.border : AppColors.borderSubtle),
+                    ? context.appColors.primary
+                    : (isAvailable ? context.appColors.border : context.appColors.borderSubtle),
                 width: isSelected ? 1.5 : 1.0,
               ),
               boxShadow: isSelected
                   ? [
                       BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.25),
+                        color: context.appColors.primary.withValues(alpha: 0.25),
                         blurRadius: 8,
                         offset: const Offset(0, 3),
                       ),
                     ]
                   : [
-                      const BoxShadow(
-                        color: AppColors.shadow,
+                      BoxShadow(
+                        color: context.appColors.shadow,
                         blurRadius: 3,
                         offset: Offset(0, 1),
                       ),
@@ -242,10 +249,10 @@ class TimeSlotGrid extends StatelessWidget {
                         color: Colors.white,
                       )
                     else if (!isAvailable)
-                      const Icon(
+                      Icon(
                         Icons.block_rounded,
                         size: 12,
-                        color: AppColors.textTertiary,
+                        color: context.appColors.textTertiary,
                       ),
                     if (isSelected || !isAvailable) const SizedBox(width: 4),
                     Flexible(
@@ -257,8 +264,8 @@ class TimeSlotGrid extends StatelessWidget {
                           color: isSelected
                               ? Colors.white
                               : (isAvailable
-                                    ? AppColors.textPrimary
-                                    : AppColors.textTertiary),
+                                    ? context.appColors.textPrimary
+                                    : context.appColors.textTertiary),
                           fontWeight: isSelected
                               ? FontWeight.w800
                               : FontWeight.w600,
@@ -277,7 +284,7 @@ class TimeSlotGrid extends StatelessWidget {
                         ? Colors.white.withValues(alpha: 0.85)
                         : (isAvailable
                               ? AppColors.success
-                              : AppColors.textTertiary),
+                              : context.appColors.textTertiary),
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
                   ),

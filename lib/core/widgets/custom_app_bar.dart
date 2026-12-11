@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
 import '../constants/app_typography.dart';
+import '../utilities/extensions.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
@@ -33,13 +33,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final bool canPop = Navigator.of(context).canPop();
 
     Widget? leadingWidget = leading;
     if (leadingWidget == null && showBackButton && canPop) {
       leadingWidget = IconButton(
         icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
-        color: AppColors.textPrimary,
+        color: colors.textPrimary,
         splashRadius: 24,
         onPressed: onBackPressed ?? () => Navigator.of(context).pop(),
       );
@@ -55,13 +56,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             Text(
               title!,
               style: AppTypography.titleMedium.copyWith(
+                color: colors.textPrimary,
                 fontWeight: FontWeight.w700,
               ),
             ),
             Text(
               subtitle!,
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: colors.textSecondary,
               ),
             ),
           ],
@@ -70,6 +72,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         titleContent = Text(
           title!,
           style: AppTypography.titleMedium.copyWith(
+            color: colors.textPrimary,
             fontWeight: FontWeight.w700,
           ),
         );
@@ -77,7 +80,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     }
 
     return AppBar(
-      backgroundColor: backgroundColor ?? AppColors.surface,
+      backgroundColor: backgroundColor ?? colors.surface,
+      foregroundColor: colors.textPrimary,
       elevation: elevation,
       centerTitle: false,
       leading: leadingWidget,
@@ -86,7 +90,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       bottom: showBottomBorder
           ? PreferredSize(
               preferredSize: const Size.fromHeight(1.0),
-              child: Container(color: AppColors.border, height: 1.0),
+              child: Container(color: colors.border, height: 1.0),
             )
           : null,
     );

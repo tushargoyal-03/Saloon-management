@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
 import '../constants/app_strings.dart';
 import '../constants/app_typography.dart';
+import '../utilities/extensions.dart';
 import 'app_button.dart';
 
 class AppErrorView extends StatelessWidget {
@@ -20,6 +20,7 @@ class AppErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 24.0),
@@ -29,16 +30,17 @@ class AppErrorView extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(18),
-              decoration: const BoxDecoration(
-                color: AppColors.errorLight,
+              decoration: BoxDecoration(
+                color: colors.errorLight,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 48, color: AppColors.error),
+              child: Icon(icon, size: 48, color: colors.error),
             ),
             const SizedBox(height: 18),
             Text(
               title ?? 'Something Went Wrong',
               style: AppTypography.titleLarge.copyWith(
+                color: colors.textPrimary,
                 fontWeight: FontWeight.w700,
               ),
               textAlign: TextAlign.center,
@@ -47,7 +49,7 @@ class AppErrorView extends StatelessWidget {
             Text(
               message,
               style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+                color: colors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -55,10 +57,10 @@ class AppErrorView extends StatelessWidget {
               const SizedBox(height: 24),
               AppButton(
                 text: AppStrings.retry,
-                icon: const Icon(
+                icon: Icon(
                   Icons.refresh_rounded,
                   size: 18,
-                  color: Colors.white,
+                  color: colors.onPrimary,
                 ),
                 onPressed: onRetry,
                 isFullWidth: false,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/core/widgets/app_loading_indicator.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class BookingCardSkeleton extends StatelessWidget {
   const BookingCardSkeleton({super.key});
@@ -9,7 +9,7 @@ class BookingCardSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -24,7 +24,7 @@ class BookingCardSkeleton extends StatelessWidget {
           const SizedBox(height: 8),
           const AppSkeleton(height: 14, width: 120, borderRadius: 4),
           const SizedBox(height: 14),
-          const Divider(height: 1, color: AppColors.borderSubtle),
+          Divider(height: 1, color: context.appColors.borderSubtle),
           const SizedBox(height: 14),
           Row(
             children: const [
@@ -42,7 +42,7 @@ class BookingCardSkeleton extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          const Divider(height: 1, color: AppColors.borderSubtle),
+          Divider(height: 1, color: context.appColors.borderSubtle),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

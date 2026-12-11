@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 import 'app_network_image.dart';
 
 /// Reusable circular avatar widget that gracefully renders:
@@ -42,6 +42,7 @@ class AppAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final diameter = radius * 2;
     final initials = _getInitials();
 
@@ -49,7 +50,7 @@ class AppAvatar extends StatelessWidget {
       width: diameter,
       height: diameter,
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.primaryLight,
+        color: backgroundColor ?? colors.primaryLight,
         shape: BoxShape.circle,
         border: border,
       ),
@@ -58,7 +59,7 @@ class AppAvatar extends StatelessWidget {
         initials,
         style: textStyle ??
             AppTypography.titleMedium.copyWith(
-              color: textColor ?? AppColors.primary,
+              color: textColor ?? colors.primary,
               fontWeight: FontWeight.w700,
               fontSize: radius * 0.8,
             ),

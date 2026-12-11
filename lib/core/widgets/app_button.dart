@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
 import '../constants/app_typography.dart';
+import '../utilities/extensions.dart';
 
 enum AppButtonVariant {
   primary,
@@ -37,6 +37,7 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final bool isDisabled = onPressed == null || isLoading;
 
     Color backgroundColor;
@@ -45,44 +46,34 @@ class AppButton extends StatelessWidget {
 
     switch (variant) {
       case AppButtonVariant.primary:
-        backgroundColor = isDisabled
-            ? AppColors.primaryMuted
-            : AppColors.primary;
-        foregroundColor = AppColors.textInverse;
+        backgroundColor = isDisabled ? colors.primaryMuted : colors.primary;
+        foregroundColor = colors.onPrimary;
         break;
       case AppButtonVariant.secondary:
-        backgroundColor = isDisabled
-            ? AppColors.surfaceMuted
-            : AppColors.primaryLight;
-        foregroundColor = isDisabled
-            ? AppColors.textTertiary
-            : AppColors.primary;
+        backgroundColor = isDisabled ? colors.surfaceMuted : colors.primaryLight;
+        foregroundColor = isDisabled ? colors.textTertiary : colors.primary;
         break;
       case AppButtonVariant.outline:
         backgroundColor = Colors.transparent;
-        foregroundColor = isDisabled
-            ? AppColors.textTertiary
-            : AppColors.primary;
+        foregroundColor = isDisabled ? colors.textTertiary : colors.primary;
         borderSide = BorderSide(
-          color: isDisabled ? AppColors.border : AppColors.primary,
+          color: isDisabled ? colors.border : colors.primary,
           width: 1.5,
         );
         break;
       case AppButtonVariant.text:
         backgroundColor = Colors.transparent;
-        foregroundColor = isDisabled
-            ? AppColors.textTertiary
-            : AppColors.primary;
+        foregroundColor = isDisabled ? colors.textTertiary : colors.primary;
         break;
       case AppButtonVariant.danger:
-        backgroundColor = isDisabled ? AppColors.errorLight : AppColors.error;
-        foregroundColor = AppColors.textInverse;
+        backgroundColor = isDisabled ? colors.errorLight : colors.error;
+        foregroundColor = Colors.white;
         break;
       case AppButtonVariant.dangerOutline:
         backgroundColor = Colors.transparent;
-        foregroundColor = isDisabled ? AppColors.textTertiary : AppColors.error;
+        foregroundColor = isDisabled ? colors.textTertiary : colors.error;
         borderSide = BorderSide(
-          color: isDisabled ? AppColors.border : AppColors.error,
+          color: isDisabled ? colors.border : colors.error,
           width: 1.5,
         );
         break;
@@ -125,7 +116,7 @@ class AppButton extends StatelessWidget {
           backgroundColor: backgroundColor,
           foregroundColor: foregroundColor,
           elevation: variant == AppButtonVariant.primary && !isDisabled ? 1 : 0,
-          shadowColor: AppColors.primary.withValues(alpha: 0.3),
+          shadowColor: colors.primary.withValues(alpha: 0.3),
           padding: padding ?? const EdgeInsets.symmetric(horizontal: 20),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

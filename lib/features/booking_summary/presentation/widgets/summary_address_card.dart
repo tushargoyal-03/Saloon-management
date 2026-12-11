@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/widgets/app_card.dart';
 import 'package:prop_crm/features/addresses/data/models/address_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class SummaryAddressCard extends StatelessWidget {
   final AddressModel address;
@@ -38,13 +38,13 @@ class SummaryAddressCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
                       _getLabelIcon(address.label),
                       size: 16,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -52,7 +52,7 @@ class SummaryAddressCard extends StatelessWidget {
                     'Service Address',
                     style: AppTypography.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -62,7 +62,7 @@ class SummaryAddressCard extends StatelessWidget {
                       vertical: 2,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceMuted,
+                      color: context.appColors.surfaceMuted,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -70,7 +70,7 @@ class SummaryAddressCard extends StatelessWidget {
                       style: AppTypography.bodySmall.copyWith(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                   ),
@@ -88,7 +88,7 @@ class SummaryAddressCard extends StatelessWidget {
                     child: Text(
                       'Edit',
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -103,7 +103,7 @@ class SummaryAddressCard extends StatelessWidget {
             address.shortAddress,
             style: AppTypography.bodyMedium.copyWith(
               fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
+              color: context.appColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -114,7 +114,7 @@ class SummaryAddressCard extends StatelessWidget {
             Text(
               'Near ${address.landmark!.trim()}',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
             ),
             const SizedBox(height: 2),
@@ -124,7 +124,7 @@ class SummaryAddressCard extends StatelessWidget {
           Text(
             address.localitySummary,
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
           ),
         ],

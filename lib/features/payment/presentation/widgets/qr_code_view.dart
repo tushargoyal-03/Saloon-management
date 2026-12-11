@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/widgets/app_loading_indicator.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 /// Renders QR code securely across all possible backend formats:
 /// 1. Remote Image URL (HTTP/HTTPS)
@@ -45,7 +46,7 @@ class QrCodeView extends StatelessWidget {
     }
 
     // 4. Raw String / UPI URI: Render using native CustomPainter
-    return _buildCustomQrMatrix(trimmed);
+    return _buildCustomQrMatrix(context, trimmed);
   }
 
   Widget _buildNetworkImage(String url) {
@@ -58,7 +59,7 @@ class QrCodeView extends StatelessWidget {
         fit: BoxFit.contain,
         loadingBuilder: (context, child, progress) {
           if (progress == null) return child;
-          return _buildLoadingPlaceholder();
+          return _buildLoadingPlaceholder(context);
         },
         errorBuilder: (context, error, stackTrace) {
           return _buildErrorState('Failed to load QR code image.');
@@ -112,7 +113,7 @@ class QrCodeView extends StatelessWidget {
     }
   }
 
-  Widget _buildCustomQrMatrix(String payload) {
+  Widget _buildCustomQrMatrix(BuildContext context, String payload) {
     try {
       final matrix = _QrCodeEncoder.encode(payload);
       return Container(
@@ -130,20 +131,20 @@ class QrCodeView extends StatelessWidget {
       );
     } catch (_) {
       // Graceful fallback if payload cannot be encoded
-      return _buildPayloadFallback(payload);
+      return _buildPayloadFallback(context, payload);
     }
   }
 
-  Widget _buildLoadingPlaceholder() {
+  Widget _buildLoadingPlaceholder(BuildContext context) {
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: context.appColors.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Column(
+      child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           AppLoadingIndicator(size: 32),
@@ -152,7 +153,7 @@ class QrCodeView extends StatelessWidget {
             'Generating QR Code...',
             style: TextStyle(
               fontSize: 12,
-              color: AppColors.textTertiary,
+              color: context.appColors.textTertiary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -201,29 +202,28 @@ class QrCodeView extends StatelessWidget {
     );
   }
 
-  Widget _buildPayloadFallback(String payload) {
+  Widget _buildPayloadFallback(BuildContext context, String payload) {
     return Container(
       width: size,
       height: size,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceMuted,
+        color: context.appColors.surfaceMuted,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.appColors.border),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(
+          Icon(
             Icons.qr_code_2_rounded,
             size: 48,
-            color: AppColors.primary,
+            color: context.appColors.primary,
           ),
           const SizedBox(height: 8),
           Text(
             'UPI Payment Intent',
-            style: AppTypography.labelLarge.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppTypography.labelLarge.copyWith(color: context.appColors.textSecondary, fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 4),
@@ -231,9 +231,9 @@ class QrCodeView extends StatelessWidget {
             child: SingleChildScrollView(
               child: Text(
                 payload,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
                 textAlign: TextAlign.center,
               ),

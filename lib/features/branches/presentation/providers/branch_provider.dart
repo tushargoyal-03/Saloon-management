@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:error_handling/error_handling.dart' show FailureMessages;
 import 'package:flutter/foundation.dart';
 import '../../../../core/base/view_state.dart';
@@ -12,12 +13,15 @@ class BranchProvider extends ChangeNotifier {
   final StorageService? storageService;
 
   static const String _storageKeyBranchId = 'selected_salon_branch_id';
+  static const String _storageKeyBranchJson = 'selected_salon_branch_json';
 
   ViewState<List<BranchModel>> _branchesState = ViewState.initial();
   BranchModel? _selectedBranch;
   String? _errorMessage;
 
-  BranchProvider({required this.repository, this.storageService});
+  BranchProvider({required this.repository, this.storageService}) {
+    _restorePersistedBranch();
+  }
 
   ViewState<List<BranchModel>> get branchesState => _branchesState;
   List<BranchModel> get branches => _branchesState.data ?? [];
@@ -26,6 +30,37 @@ class BranchProvider extends ChangeNotifier {
   BranchModel? get selectedBranch => _selectedBranch;
   bool get isLoading => _branchesState.isLoading;
   String? get errorMessage => _errorMessage;
+
+  void _restorePersistedBranch() {
+    if (storageService == null) return;
+    try {
+      final rawJson = storageService!.getString(_storageKeyBranchJson);
+      if (rawJson != null && rawJson.isNotEmpty) {
+        final decoded = jsonDecode(rawJson);
+        if (decoded is Map<String, dynamic>) {
+          final restored = BranchModel.fromJson(decoded);
+          if (restored.id.isNotEmpty && restored.isActive) {
+            _selectedBranch = restored;
+            return;
+          }
+        }
+      }
+    } catch (_) {
+      // Ignore corrupted persisted branch JSON and fall back safely.
+    }
+  }
+
+  Future<void> _persistSelectedBranchJson(BranchModel branch) async {
+    if (storageService == null) return;
+    try {
+      await storageService!.setString(
+        _storageKeyBranchJson,
+        jsonEncode(branch.toJson()),
+      );
+    } catch (_) {
+      // Non-fatal: ID is still persisted.
+    }
+  }
 
   Future<void> loadBranches({
     double? lat,
@@ -73,8 +108,14 @@ class BranchProvider extends ChangeNotifier {
         _selectedBranch = matchingBranches.isNotEmpty
             ? matchingBranches.first
             : null;
+        if (_selectedBranch != null) {
+          await _persistSelectedBranchJson(_selectedBranch!);
+        } else {
+          await storageService?.remove(_storageKeyBranchJson);
+        }
       } else {
         _selectedBranch = null;
+        await storageService?.remove(_storageKeyBranchJson);
       }
 
       _errorMessage = null;
@@ -85,7 +126,6 @@ class BranchProvider extends ChangeNotifier {
         statusCode: failure.statusCode,
       );
       _errorMessage = failure.userMessage;
-      _selectedBranch = null;
     }
 
     notifyListeners();
@@ -120,6 +160,7 @@ class BranchProvider extends ChangeNotifier {
       }
 
       _selectedBranch = branch;
+      await _persistSelectedBranchJson(branch);
       _errorMessage = null;
       notifyListeners();
 

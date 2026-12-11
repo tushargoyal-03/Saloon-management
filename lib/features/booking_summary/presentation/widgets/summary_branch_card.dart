@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../../../branches/data/models/branch_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class SummaryBranchCard extends StatelessWidget {
   final BranchModel branch;
@@ -24,20 +24,19 @@ class SummaryBranchCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.storefront_rounded,
                       size: 18,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                   ),
                   const SizedBox(width: 8),
                   Text(
                     'Salon Branch Location',
-                    style: AppTypography.titleSmall.copyWith(
-                      fontWeight: FontWeight.w700,
+                    style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -52,7 +51,7 @@ class SummaryBranchCard extends StatelessWidget {
                   child: Text(
                     'Change',
                     style: AppTypography.labelLarge.copyWith(
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -64,24 +63,24 @@ class SummaryBranchCard extends StatelessWidget {
             branch.name,
             style: AppTypography.bodyMedium.copyWith(
               fontWeight: FontWeight.w700,
-              color: AppColors.textPrimary,
+              color: context.appColors.textPrimary,
             ),
           ),
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 size: 15,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   branch.address,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
               ),
@@ -90,29 +89,29 @@ class SummaryBranchCard extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.access_time_rounded,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 4),
               Text(
                 'Open ${branch.formattedHours}',
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
               const Spacer(),
-              const Icon(
+              Icon(
                 Icons.phone_outlined,
                 size: 14,
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
               ),
               const SizedBox(width: 4),
               Text(
                 branch.phone,
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
             ],

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utilities/extensions.dart';
 import '../../../../core/utilities/formatters.dart';
@@ -40,7 +39,7 @@ class _OffersScreenState extends State<OffersScreen> {
     final offers = offerProvider.offers;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Salon Offers & Coupons',
         showBackButton: true,
@@ -63,10 +62,10 @@ class _OffersScreenState extends State<OffersScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline,
                 size: 48,
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
               ),
               const SizedBox(height: 12),
               const Text(
@@ -77,7 +76,7 @@ class _OffersScreenState extends State<OffersScreen> {
               Text(
                 offerProvider.error!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textSecondary),
+                style: TextStyle(color: context.appColors.textSecondary),
               ),
               const SizedBox(height: 16),
               AppButton(
@@ -94,19 +93,19 @@ class _OffersScreenState extends State<OffersScreen> {
 
     // Empty state
     if (offers.isEmpty) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               Icons.local_offer_outlined,
               size: 48,
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
             ),
             SizedBox(height: 12),
             Text(
               'No offers available right now.',
-              style: TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: context.appColors.textSecondary),
             ),
           ],
         ),
@@ -131,12 +130,12 @@ class _OffersScreenState extends State<OffersScreen> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
+                      color: context.appColors.primaryLight,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.local_offer_rounded,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       size: 24,
                     ),
                   ),
@@ -147,15 +146,14 @@ class _OffersScreenState extends State<OffersScreen> {
                       children: [
                         Text(
                           coupon.title,
-                          style: AppTypography.titleMedium.copyWith(
-                            fontWeight: FontWeight.w700,
+                          style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           coupon.description,
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                         ),
                       ],
@@ -164,7 +162,7 @@ class _OffersScreenState extends State<OffersScreen> {
                 ],
               ),
               const SizedBox(height: 16),
-              const Divider(height: 1, color: AppColors.border),
+              Divider(height: 1, color: context.appColors.border),
               const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -182,10 +180,10 @@ class _OffersScreenState extends State<OffersScreen> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceMuted,
+                        color: context.appColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
-                          color: AppColors.primaryMuted,
+                          color: context.appColors.primaryMuted,
                           style: BorderStyle.solid,
                         ),
                       ),
@@ -195,16 +193,16 @@ class _OffersScreenState extends State<OffersScreen> {
                           Text(
                             coupon.code,
                             style: AppTypography.titleSmall.copyWith(
-                              color: AppColors.primary,
+                              color: context.appColors.primary,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.1,
                             ),
                           ),
                           const SizedBox(width: 6),
-                          const Icon(
+                          Icon(
                             Icons.copy_rounded,
                             size: 14,
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                           ),
                         ],
                       ),
@@ -215,7 +213,7 @@ class _OffersScreenState extends State<OffersScreen> {
                   Text(
                     'Min bill: ${AppFormatters.formatCurrency(coupon.minBookingAmount)}',
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

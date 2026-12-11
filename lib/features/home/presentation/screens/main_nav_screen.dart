@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/utilities/extensions.dart';
 import 'package:prop_crm/features/auth/presentation/screens/profile_screen.dart';
 import 'package:prop_crm/features/bookings/presentation/screens/my_bookings_screen.dart';
 import 'package:prop_crm/features/categories/presentation/screens/categories_screen.dart';
@@ -26,6 +26,7 @@ class _MainNavScreenState extends State<MainNavScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final tabs = [
       const HomeScreen(),
       const CategoriesScreen(isTab: true),
@@ -34,17 +35,17 @@ class _MainNavScreenState extends State<MainNavScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: colors.background,
       body: IndexedStack(index: _currentIndex, children: tabs),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.border, width: 1.0)),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          border: Border(top: BorderSide(color: colors.border, width: 1.0)),
           boxShadow: [
             BoxShadow(
-              color: AppColors.shadow,
+              color: colors.shadow,
               blurRadius: 8,
-              offset: Offset(0, -2),
+              offset: const Offset(0, -2),
             ),
           ],
         ),
@@ -52,17 +53,15 @@ class _MainNavScreenState extends State<MainNavScreen> {
           currentIndex: _currentIndex,
           onTap: (index) => setState(() => _currentIndex = index),
           type: BottomNavigationBarType.fixed,
-          backgroundColor: AppColors.surface,
-          selectedItemColor: AppColors.primary,
-          unselectedItemColor: AppColors.textTertiary,
+          backgroundColor: colors.surface,
+          selectedItemColor: colors.primary,
+          unselectedItemColor: colors.textTertiary,
           iconSize: 22,
           selectedFontSize: 11,
           unselectedFontSize: 11,
-          selectedLabelStyle: AppTypography.labelSmall.copyWith(
-            fontWeight: FontWeight.w700,
+          selectedLabelStyle: AppTypography.labelSmall.copyWith(color: context.appColors.textTertiary, fontWeight: FontWeight.w700,
           ),
-          unselectedLabelStyle: AppTypography.labelSmall.copyWith(
-            fontWeight: FontWeight.w500,
+          unselectedLabelStyle: AppTypography.labelSmall.copyWith(color: context.appColors.textTertiary, fontWeight: FontWeight.w500,
           ),
           elevation: 0,
           items: const [

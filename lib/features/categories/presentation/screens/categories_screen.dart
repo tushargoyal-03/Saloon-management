@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/widgets/app_empty_state.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/app_loading_indicator.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
 import '../providers/category_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class CategoriesScreen extends StatefulWidget {
   final bool isTab;
@@ -62,7 +62,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     final categoryProvider = context.watch<CategoryProvider>();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(
         title: 'Salon Categories',
         showBackButton: !widget.isTab,
@@ -105,19 +105,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   horizontal: 16,
                   vertical: 12,
                 ),
-                color: AppColors.surface,
+                color: context.appColors.surface,
                 child: TextField(
                   controller: _searchController,
                   onChanged: (val) => setState(() => _searchQuery = val.trim()),
                   decoration: InputDecoration(
                     hintText: 'Search salon categories (Hair, Skin, Spa)...',
                     hintStyle: AppTypography.bodyMedium.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       fontSize: 13,
                     ),
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.search_rounded,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                       size: 20,
                     ),
                     suffixIcon: _searchQuery.isNotEmpty
@@ -130,7 +130,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           )
                         : null,
                     filled: true,
-                    fillColor: AppColors.surfaceMuted,
+                    fillColor: context.appColors.surfaceMuted,
                     contentPadding: const EdgeInsets.symmetric(
                       vertical: 10,
                       horizontal: 16,
@@ -167,12 +167,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
                           return Container(
                             decoration: BoxDecoration(
-                              color: AppColors.surface,
+                              color: context.appColors.surface,
                               borderRadius: BorderRadius.circular(18),
-                              border: Border.all(color: AppColors.border),
-                              boxShadow: const [
+                              border: Border.all(color: context.appColors.border),
+                              boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.shadow,
+                                  color: context.appColors.shadow,
                                   offset: Offset(0, 3),
                                   blurRadius: 10,
                                 ),
@@ -219,14 +219,14 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                             child: Container(
                                               padding: const EdgeInsets.all(6),
                                               decoration: BoxDecoration(
-                                                color: AppColors.surface
+                                                color: context.appColors.surface
                                                     .withValues(alpha: 0.9),
                                                 shape: BoxShape.circle,
                                               ),
                                               child: Icon(
                                                 icon,
                                                 size: 16,
-                                                color: AppColors.primary,
+                                                color: context.appColors.primary,
                                               ),
                                             ),
                                           ),
@@ -235,7 +235,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                       const SizedBox(height: 10),
                                       Text(
                                         category.name,
-                                        style: AppTypography.titleSmall
+                                        style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary)
                                             .copyWith(
                                               fontWeight: FontWeight.w700,
                                               fontSize: 13,
@@ -247,7 +247,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                                       Text(
                                         category.description,
                                         style: AppTypography.bodySmall.copyWith(
-                                          color: AppColors.textSecondary,
+                                          color: context.appColors.textSecondary,
                                           fontSize: 10,
                                         ),
                                         maxLines: 2,

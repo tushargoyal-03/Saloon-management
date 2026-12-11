@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../constants/app_colors.dart';
+import '../utilities/extensions.dart';
 
 class AppCard extends StatelessWidget {
   final Widget child;
@@ -25,18 +25,19 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     Widget card = Container(
       margin: margin,
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.surface,
+        color: backgroundColor ?? colors.surface,
         borderRadius: BorderRadius.circular(borderRadius),
         border: Border.fromBorderSide(
-          border ?? const BorderSide(color: AppColors.border, width: 1.0),
+          border ?? BorderSide(color: colors.border, width: 1.0),
         ),
         boxShadow: hasShadow
             ? [
                 BoxShadow(
-                  color: AppColors.shadow,
+                  color: colors.shadow,
                   offset: const Offset(0, 2),
                   blurRadius: 8,
                   spreadRadius: 0,

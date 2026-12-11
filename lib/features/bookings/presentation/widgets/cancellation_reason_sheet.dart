@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../data/models/booking_model.dart';
 import '../../data/models/cancel_booking_request_model.dart';
 import '../providers/booking_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class CancellationReasonSheet extends StatefulWidget {
   final BookingModel booking;
@@ -83,8 +84,8 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
     final errorMessage = provider.cancellationError;
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
+      decoration: BoxDecoration(
+        color: context.appColors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: EdgeInsets.only(
@@ -104,7 +105,7 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: AppColors.border,
+                    color: context.appColors.border,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -117,13 +118,12 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                 children: [
                   Text(
                     'Cancel Booking?',
-                    style: AppTypography.titleLarge.copyWith(
-                      fontWeight: FontWeight.w700,
+                    style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                     ),
                   ),
                   IconButton(
                     icon: const Icon(Icons.close_rounded),
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     onPressed: isCancelling
                         ? null
                         : () => Navigator.of(context).pop(false),
@@ -161,14 +161,14 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                             widget.booking.service.name,
                             style: AppTypography.titleSmall.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             widget.booking.formattedSchedule,
                             style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
+                              color: context.appColors.textSecondary,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -200,14 +200,14 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                 'Why are you cancelling?',
                 style: AppTypography.titleSmall.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
+                  color: context.appColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 'Please select a reason for cancellation:',
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 12),
@@ -233,13 +233,13 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.primaryLight.withValues(alpha: 0.5)
-                            : AppColors.surface,
+                            ? context.appColors.primaryLight.withValues(alpha: 0.5)
+                            : context.appColors.surface,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
                           color: isSelected
-                              ? AppColors.primary
-                              : AppColors.border,
+                              ? context.appColors.primary
+                              : context.appColors.border,
                           width: isSelected ? 1.5 : 1,
                         ),
                       ),
@@ -250,8 +250,8 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                                 ? Icons.radio_button_checked
                                 : Icons.radio_button_off,
                             color: isSelected
-                                ? AppColors.primary
-                                : AppColors.textTertiary,
+                                ? context.appColors.primary
+                                : context.appColors.textTertiary,
                             size: 20,
                           ),
                           const SizedBox(width: 12),
@@ -260,8 +260,8 @@ class _CancellationReasonSheetState extends State<CancellationReasonSheet> {
                               reason,
                               style: AppTypography.bodyMedium.copyWith(
                                 color: isSelected
-                                    ? AppColors.textPrimary
-                                    : AppColors.textSecondary,
+                                    ? context.appColors.textPrimary
+                                    : context.appColors.textSecondary,
                                 fontWeight: isSelected
                                     ? FontWeight.w600
                                     : FontWeight.w400,

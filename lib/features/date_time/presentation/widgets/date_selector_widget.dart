@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import '../../data/models/service_date_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class DateSelectorWidget extends StatelessWidget {
   final List<ServiceDateModel> dates;
@@ -46,11 +47,11 @@ class DateSelectorWidget extends StatelessWidget {
                   color: isSelected
                       ? const Color(0xFFEEF2FF)
                       : (isAvailable
-                            ? AppColors.surface
-                            : AppColors.surfaceMuted),
+                            ? context.appColors.surface
+                            : context.appColors.surfaceMuted),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: isSelected ? AppColors.primary : AppColors.border,
+                    color: isSelected ? context.appColors.primary : context.appColors.border,
                     width: isSelected ? 2.0 : 1.0,
                   ),
                   boxShadow: isSelected
@@ -61,9 +62,9 @@ class DateSelectorWidget extends StatelessWidget {
                             offset: Offset(0, 2),
                           ),
                         ]
-                      : const [
+                      : [
                           BoxShadow(
-                            color: AppColors.shadow,
+                            color: context.appColors.shadow,
                             blurRadius: 4,
                             offset: Offset(0, 1),
                           ),
@@ -77,10 +78,10 @@ class DateSelectorWidget extends StatelessWidget {
                       item.dayName,
                       style: AppTypography.labelSmall.copyWith(
                         color: isSelected
-                            ? AppColors.primary
+                            ? context.appColors.primary
                             : (isAvailable
-                                  ? AppColors.textSecondary
-                                  : AppColors.textTertiary),
+                                  ? context.appColors.textSecondary
+                                  : context.appColors.textTertiary),
                         fontWeight: isSelected
                             ? FontWeight.w700
                             : FontWeight.w500,
@@ -96,10 +97,10 @@ class DateSelectorWidget extends StatelessWidget {
                       item.dayNumber,
                       style: AppTypography.titleLarge.copyWith(
                         color: isSelected
-                            ? AppColors.primary
+                            ? context.appColors.primary
                             : (isAvailable
-                                  ? AppColors.textPrimary
-                                  : AppColors.textTertiary),
+                                  ? context.appColors.textPrimary
+                                  : context.appColors.textTertiary),
                         fontWeight: FontWeight.w800,
                         fontSize: 18,
                       ),
@@ -111,9 +112,9 @@ class DateSelectorWidget extends StatelessWidget {
                       isAvailable ? item.monthName : 'Booked',
                       style: AppTypography.labelSmall.copyWith(
                         color: isSelected
-                            ? AppColors.primary
+                            ? context.appColors.primary
                             : (isAvailable
-                                  ? AppColors.textSecondary
+                                  ? context.appColors.textSecondary
                                   : AppColors.error),
                         fontWeight: isAvailable
                             ? FontWeight.w500

@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_network_image.dart';
 import '../../../../core/widgets/custom_app_bar.dart';
 import '../../data/models/service_model.dart';
 import '../providers/service_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class ServiceListingScreen extends StatefulWidget {
   final String? categoryName;
@@ -98,14 +99,14 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
     final services = _filterServices(provider.services);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(title: title, showBackButton: true),
       body: Column(
         children: [
           // Search bar
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            color: AppColors.surface,
+            color: context.appColors.surface,
             child: TextField(
               controller: _searchController,
               onChanged: (value) {
@@ -116,12 +117,12 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
               decoration: InputDecoration(
                 hintText: 'Search $title...',
                 hintStyle: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                   fontSize: 13,
                 ),
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.search_rounded,
-                  color: AppColors.primary,
+                  color: context.appColors.primary,
                   size: 20,
                 ),
                 suffixIcon: _searchQuery.isNotEmpty
@@ -136,7 +137,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                       )
                     : null,
                 filled: true,
-                fillColor: AppColors.surfaceMuted,
+                fillColor: context.appColors.surfaceMuted,
                 contentPadding: const EdgeInsets.symmetric(
                   vertical: 10,
                   horizontal: 16,
@@ -151,7 +152,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
 
           // Filters
           Container(
-            color: AppColors.surface,
+            color: context.appColors.surface,
             padding: const EdgeInsets.only(bottom: 10),
             child: SizedBox(
               height: 36,
@@ -173,12 +174,12 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                         _selectedFilter = filter;
                       });
                     },
-                    selectedColor: AppColors.primary,
-                    backgroundColor: AppColors.surfaceMuted,
+                    selectedColor: context.appColors.primary,
+                    backgroundColor: context.appColors.surfaceMuted,
                     labelStyle: AppTypography.labelSmall.copyWith(
                       color: isSelected
                           ? Colors.white
-                          : AppColors.textSecondary,
+                          : context.appColors.textSecondary,
                       fontWeight: isSelected
                           ? FontWeight.w700
                           : FontWeight.w500,
@@ -187,8 +188,8 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                       borderRadius: BorderRadius.circular(20),
                       side: BorderSide(
                         color: isSelected
-                            ? AppColors.primary
-                            : AppColors.border,
+                            ? context.appColors.primary
+                            : context.appColors.border,
                       ),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -202,13 +203,13 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: AppColors.background,
+            color: context.appColors.background,
             child: Text(
               provider.isLoading
                   ? 'Loading services...'
                   : 'Showing ${services.length} services',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -246,7 +247,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                 provider.errorMessage ?? 'Failed to load services.',
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textSecondary,
+                  color: context.appColors.textSecondary,
                 ),
               ),
               const SizedBox(height: 16),
@@ -274,7 +275,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
               : 'No services matching your criteria',
           textAlign: TextAlign.center,
           style: AppTypography.bodyMedium.copyWith(
-            color: AppColors.textSecondary,
+            color: context.appColors.textSecondary,
           ),
         ),
       );
@@ -295,12 +296,12 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
+        border: Border.all(color: context.appColors.border),
+        boxShadow: [
           BoxShadow(
-            color: AppColors.shadow,
+            color: context.appColors.shadow,
             offset: Offset(0, 3),
             blurRadius: 10,
           ),
@@ -338,7 +339,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
@@ -360,7 +361,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surface.withValues(alpha: 0.95),
+                        color: context.appColors.surface.withValues(alpha: 0.95),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
@@ -376,7 +377,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                             '${service.rating} (${service.reviewCount})',
                             style: AppTypography.labelSmall.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: context.appColors.textPrimary,
                               fontSize: 11,
                             ),
                           ),
@@ -399,8 +400,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                         Expanded(
                           child: Text(
                             service.name,
-                            style: AppTypography.titleMedium.copyWith(
-                              fontWeight: FontWeight.w800,
+                            style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                               fontSize: 16,
                             ),
                           ),
@@ -408,8 +408,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                         const SizedBox(width: 8),
                         Text(
                           AppFormatters.formatCurrency(service.startingPrice),
-                          style: AppTypography.priceMedium.copyWith(
-                            fontWeight: FontWeight.w800,
+                          style: AppTypography.priceMedium.copyWith(color: context.appColors.primary, fontWeight: FontWeight.w800,
                             fontSize: 17,
                           ),
                         ),
@@ -419,7 +418,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                     Text(
                       service.description,
                       style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                         fontSize: 12,
                         height: 1.4,
                       ),
@@ -435,17 +434,17 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.access_time_rounded,
                                 size: 14,
-                                color: AppColors.textTertiary,
+                                color: context.appColors.textTertiary,
                               ),
                               const SizedBox(width: 4),
                               Flexible(
                                 child: Text(
                                   service.duration,
                                   style: AppTypography.bodySmall.copyWith(
-                                    color: AppColors.textTertiary,
+                                    color: context.appColors.textTertiary,
                                     fontWeight: FontWeight.w500,
                                   ),
                                   overflow: TextOverflow.ellipsis,
@@ -467,7 +466,7 @@ class _ServiceListingScreenState extends State<ServiceListingScreen> {
                                   child: Text(
                                     'View Details',
                                     style: AppTypography.labelSmall.copyWith(
-                                      color: AppColors.primary,
+                                      color: context.appColors.primary,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),

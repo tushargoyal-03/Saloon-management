@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/features/home/presentation/screens/story_viewer_screen.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class CuratedStoriesSection extends StatelessWidget {
   const CuratedStoriesSection({super.key});
@@ -47,15 +47,14 @@ class CuratedStoriesSection extends StatelessWidget {
               children: [
                 Text(
                   'Curated for you',
-                  style: AppTypography.titleLarge.copyWith(
-                    fontWeight: FontWeight.w800,
+                  style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Thoughtful curation of our finest creations',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
               ],
@@ -124,8 +123,8 @@ class _StoryCard extends StatelessWidget {
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
-                gradient: const LinearGradient(
-                  colors: [AppColors.primary, AppColors.secondary],
+                gradient: LinearGradient(
+                  colors: [context.appColors.primary, context.appColors.secondary],
                 ),
               ),
               child: ClipRRect(
@@ -135,10 +134,10 @@ class _StoryCard extends StatelessWidget {
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      color: AppColors.surfaceMuted,
-                      child: const Icon(
+                      color: context.appColors.surfaceMuted,
+                      child: Icon(
                         Icons.image_outlined,
-                        color: AppColors.textTertiary,
+                        color: context.appColors.textTertiary,
                       ),
                     );
                   },
@@ -152,8 +151,7 @@ class _StoryCard extends StatelessWidget {
               title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.titleSmall.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
             ),
 
@@ -164,7 +162,7 @@ class _StoryCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
+                color: context.appColors.textSecondary,
                 fontSize: 11,
               ),
             ),

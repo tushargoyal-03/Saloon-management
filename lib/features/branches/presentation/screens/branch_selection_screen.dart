@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utilities/extensions.dart';
 import '../../../../core/widgets/app_empty_state.dart';
@@ -32,6 +31,7 @@ class _BranchSelectionScreenState extends State<BranchSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     final branchProvider = context.watch<BranchProvider>();
     final selectedBranch = branchProvider.selectedBranch;
 
@@ -46,7 +46,7 @@ class _BranchSelectionScreenState extends State<BranchSelectionScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: colors.background,
       appBar: CustomAppBar(
         title: widget.isSelectionMode ? 'Select Salon Branch' : 'Our Branches',
       ),
@@ -55,23 +55,30 @@ class _BranchSelectionScreenState extends State<BranchSelectionScreen> {
           // Search & Filter header
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            color: AppColors.surface,
+            color: colors.surface,
             child: TextField(
               controller: _searchController,
               onChanged: (val) => setState(() => _searchQuery = val),
+              style: AppTypography.bodyMedium.copyWith(
+                color: colors.textPrimary,
+              ),
               decoration: InputDecoration(
                 hintText: 'Search by branch name or area...',
                 hintStyle: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textTertiary,
+                  color: colors.textTertiary,
                 ),
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.search_rounded,
-                  color: AppColors.primary,
+                  color: colors.primary,
                   size: 20,
                 ),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.clear_rounded, size: 18),
+                        icon: Icon(
+                          Icons.clear_rounded,
+                          size: 18,
+                          color: colors.textSecondary,
+                        ),
                         onPressed: () {
                           _searchController.clear();
                           setState(() => _searchQuery = '');
@@ -79,7 +86,7 @@ class _BranchSelectionScreenState extends State<BranchSelectionScreen> {
                       )
                     : null,
                 filled: true,
-                fillColor: AppColors.surfaceMuted,
+                fillColor: colors.surfaceMuted,
                 contentPadding: const EdgeInsets.symmetric(
                   vertical: 10,
                   horizontal: 16,
@@ -96,20 +103,20 @@ class _BranchSelectionScreenState extends State<BranchSelectionScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            color: AppColors.primaryLight,
+            color: colors.primaryLight,
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.store_mall_directory_rounded,
                   size: 16,
-                  color: AppColors.primary,
+                  color: colors.primary,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'All appointments and service slots are tailored to your chosen salon branch.',
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.primaryDark,
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -201,15 +208,15 @@ class _BranchSelectionScreenState extends State<BranchSelectionScreen> {
                                   ),
                                 );
                               },
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.info_outline_rounded,
                                 size: 15,
-                                color: AppColors.primary,
+                                color: colors.primary,
                               ),
                               label: Text(
                                 'View Branch Details',
                                 style: AppTypography.labelSmall.copyWith(
-                                  color: AppColors.primary,
+                                  color: colors.primary,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),

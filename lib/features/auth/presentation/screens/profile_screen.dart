@@ -12,6 +12,7 @@ import '../../../../core/widgets/custom_app_bar.dart';
 import '../providers/auth_provider.dart';
 import 'edit_profile_screen.dart';
 import '../../../referral/presentation/widgets/profile_referral_card.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class ProfileScreen extends StatelessWidget {
   final bool isTab;
@@ -38,7 +39,7 @@ class ProfileScreen extends StatelessWidget {
     final displayDob = _formatDateOfBirth(user?.dateOfBirth);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(
         title: 'Customer Profile',
         showBackButton: !isTab,
@@ -65,8 +66,8 @@ class ProfileScreen extends StatelessWidget {
                     radius: 44,
                     badge: Container(
                       padding: const EdgeInsets.all(6),
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondary,
+                      decoration: BoxDecoration(
+                        color: context.appColors.secondary,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -79,8 +80,7 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                   Text(
                     displayName,
-                    style: AppTypography.titleLarge.copyWith(
-                      fontWeight: FontWeight.w800,
+                    style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w800,
                       fontSize: 20,
                     ),
                   ),
@@ -88,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
                   Text(
                     displayPhone,
                     style: AppTypography.bodyMedium.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -96,7 +96,7 @@ class ProfileScreen extends StatelessWidget {
                   Text(
                     displayEmail,
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -111,22 +111,22 @@ class ProfileScreen extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
+                          color: context.appColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.person_outline_rounded,
                               size: 14,
-                              color: AppColors.primary,
+                              color: context.appColors.primary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               displayGender,
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.textPrimary,
+                                color: context.appColors.textPrimary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -140,22 +140,22 @@ class ProfileScreen extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
+                          color: context.appColors.surfaceMuted,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.cake_outlined,
                               size: 14,
-                              color: AppColors.primary,
+                              color: context.appColors.primary,
                             ),
                             const SizedBox(width: 6),
                             Text(
                               displayDob,
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.textPrimary,
+                                color: context.appColors.textPrimary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -170,10 +170,10 @@ class ProfileScreen extends StatelessWidget {
                   AppButton(
                     text: 'Edit Profile',
                     variant: AppButtonVariant.secondary,
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.edit_outlined,
                       size: 16,
-                      color: AppColors.primary,
+                      color: context.appColors.primary,
                     ),
                     onPressed: () {
                       Navigator.push(
@@ -203,29 +203,28 @@ class ProfileScreen extends StatelessWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryLight,
+                        color: context.appColors.primaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.calendar_today_outlined,
                         size: 20,
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                       ),
                     ),
                     title: Text(
                       'My Appointments',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Upcoming, completed & cancelled visits',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.myBookings);
@@ -237,29 +236,28 @@ class ProfileScreen extends StatelessWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppColors.secondaryLight,
+                        color: context.appColors.secondaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.notifications_none_rounded,
                         size: 20,
-                        color: AppColors.secondary,
+                        color: context.appColors.secondary,
                       ),
                     ),
                     title: Text(
                       'Notifications',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Booking alerts, stylist updates & offers',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.notifications);
@@ -271,29 +269,28 @@ class ProfileScreen extends StatelessWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppColors.primaryLight,
+                        color: context.appColors.primaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.storefront_outlined,
                         size: 20,
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                       ),
                     ),
                     title: Text(
                       'Salon Branches',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Explore active salon lounges & locations',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(
@@ -308,29 +305,28 @@ class ProfileScreen extends StatelessWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceMuted,
+                        color: context.appColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.local_offer_outlined,
                         size: 20,
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                     title: Text(
                       'Coupons & Offers',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Exclusive salon discounts & gift packages',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.offers);
@@ -343,29 +339,28 @@ class ProfileScreen extends StatelessWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppColors.secondaryLight,
+                        color: context.appColors.secondaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.workspace_premium_outlined,
                         size: 20,
-                        color: AppColors.secondary,
+                        color: context.appColors.secondary,
                       ),
                     ),
                     title: Text(
                       'My Subscriptions',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Explore membership plans & exclusive benefits',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.subscriptions);
@@ -388,18 +383,17 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     title: Text(
                       'Loyalty Rewards',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Cashback points, tier status & passbook',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.loyaltyWallet);
@@ -422,18 +416,17 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     title: Text(
                       'Refer & Earn Bonus',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Invite friends & earn 150 loyalty points',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.referral);
@@ -456,18 +449,17 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     title: Text(
                       'Branch Waitlist',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Track queue status for busy salon branches',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () {
                       Navigator.of(context).pushNamed(AppRoutes.waitlist);
@@ -480,29 +472,28 @@ class ProfileScreen extends StatelessWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceMuted,
+                        color: context.appColors.surfaceMuted,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.settings_outlined,
                         size: 20,
-                        color: AppColors.textSecondary,
+                        color: context.appColors.textSecondary,
                       ),
                     ),
                     title: Text(
                       'App Settings & Preferences',
-                      style: AppTypography.titleSmall.copyWith(
-                        fontWeight: FontWeight.w700,
+                      style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                       ),
                     ),
                     subtitle: Text(
                       'Language, notifications, privacy',
-                      style: AppTypography.bodySmall,
+                      style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                     ),
-                    trailing: const Icon(
+                    trailing: Icon(
                       Icons.arrow_forward_ios_rounded,
                       size: 14,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                     ),
                     onTap: () => _showSettingsSheet(context),
                   ),
@@ -526,7 +517,7 @@ class ProfileScreen extends StatelessWidget {
             Text(
               'Luxe Salon & Spa v1.0.0 (Customer App)',
               style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textTertiary,
+                color: context.appColors.textTertiary,
                 fontSize: 11,
               ),
             ),
@@ -551,8 +542,7 @@ class ProfileScreen extends StatelessWidget {
             children: [
               Text(
                 'Preferences & Settings',
-                style: AppTypography.titleLarge.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: AppTypography.titleLarge.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 16),
@@ -560,28 +550,28 @@ class ProfileScreen extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   'Appointment Reminders',
-                  style: AppTypography.bodyMedium,
+                  style: AppTypography.bodyMedium.copyWith(color: context.appColors.textSecondary),
                 ),
                 subtitle: Text(
                   'Receive SMS/push 2 hours before slot',
-                  style: AppTypography.bodySmall,
+                  style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                 ),
                 value: true,
-                activeThumbColor: AppColors.primary,
+                activeThumbColor: context.appColors.primary,
                 onChanged: (val) {},
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   'Promotional Offers',
-                  style: AppTypography.bodyMedium,
+                  style: AppTypography.bodyMedium.copyWith(color: context.appColors.textSecondary),
                 ),
                 subtitle: Text(
                   'Notifications for weekend deals & coupons',
-                  style: AppTypography.bodySmall,
+                  style: AppTypography.bodySmall.copyWith(color: context.appColors.textTertiary),
                 ),
                 value: true,
-                activeThumbColor: AppColors.primary,
+                activeThumbColor: context.appColors.primary,
                 onChanged: (val) {},
               ),
               const SizedBox(height: 16),

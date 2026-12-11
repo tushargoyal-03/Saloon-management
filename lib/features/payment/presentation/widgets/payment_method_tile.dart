@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import '../../data/models/payment_method_model.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class PaymentMethodTile extends StatelessWidget {
   final PaymentMethodModel method;
@@ -42,8 +42,8 @@ class PaymentMethodTile extends StatelessWidget {
       color: isSelected
           ? Colors.white
           : (isAvailable
-                ? AppColors.primary
-                : AppColors.textTertiary),
+                ? context.appColors.primary
+                : context.appColors.textTertiary),
     );
   }
 
@@ -59,10 +59,10 @@ class PaymentMethodTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected
               ? const Color(0xFFEEF2FF) // Indigo 50 subtle tint
-              : (isAvailable ? AppColors.surface : AppColors.surfaceMuted),
+              : (isAvailable ? context.appColors.surface : context.appColors.surfaceMuted),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? context.appColors.primary : context.appColors.border,
             width: isSelected ? 2.0 : 1.0,
           ),
           boxShadow: isSelected
@@ -73,9 +73,9 @@ class PaymentMethodTile extends StatelessWidget {
                     offset: Offset(0, 2),
                   ),
                 ]
-              : const [
+              : [
                   BoxShadow(
-                    color: AppColors.shadow,
+                    color: context.appColors.shadow,
                     blurRadius: 3,
                     offset: Offset(0, 1),
                   ),
@@ -100,10 +100,10 @@ class PaymentMethodTile extends StatelessWidget {
                     height: 44,
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppColors.primary
+                          ? context.appColors.primary
                           : (isAvailable
-                                ? AppColors.primaryLight
-                                : AppColors.surfaceMuted),
+                                ? context.appColors.primaryLight
+                                : context.appColors.surfaceMuted),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     alignment: Alignment.center,
@@ -123,8 +123,8 @@ class PaymentMethodTile extends StatelessWidget {
                                 ? FontWeight.w700
                                 : FontWeight.w600,
                             color: isAvailable
-                                ? AppColors.textPrimary
-                                : AppColors.textTertiary,
+                                ? context.appColors.textPrimary
+                                : context.appColors.textTertiary,
                             fontSize: 14,
                           ),
                         ),
@@ -133,8 +133,8 @@ class PaymentMethodTile extends StatelessWidget {
                           method.subtitle,
                           style: AppTypography.bodySmall.copyWith(
                             color: isAvailable
-                                ? AppColors.textSecondary
-                                : AppColors.textTertiary,
+                                ? context.appColors.textSecondary
+                                : context.appColors.textTertiary,
                             fontSize: 12,
                             height: 1.35,
                           ),
@@ -147,13 +147,13 @@ class PaymentMethodTile extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.surfaceMuted,
+                              color: context.appColors.surfaceMuted,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               'Currently Unavailable',
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.textTertiary,
+                                color: context.appColors.textTertiary,
                                 fontSize: 10,
                               ),
                             ),
@@ -172,10 +172,10 @@ class PaymentMethodTile extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: isSelected
-                            ? AppColors.primary
+                            ? context.appColors.primary
                             : (isAvailable
-                                  ? AppColors.border
-                                  : AppColors.textTertiary.withAlpha(80)),
+                                  ? context.appColors.border
+                                  : context.appColors.textTertiary.withAlpha(80)),
                         width: isSelected ? 6.5 : 2.0,
                       ),
                       color: isSelected ? Colors.white : Colors.transparent,

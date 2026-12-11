@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:prop_crm/features/auth/presentation/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
@@ -41,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -62,15 +61,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: 64,
                       height: 64,
                       decoration: BoxDecoration(
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [AppColors.primary, AppColors.primaryDark],
+                          colors: [context.appColors.primary, context.appColors.primaryDark],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withValues(alpha: 0.28),
+                            color: context.appColors.primary.withValues(alpha: 0.28),
                             blurRadius: 16,
                             offset: const Offset(0, 6),
                           ),
@@ -79,10 +78,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.content_cut_rounded,
                             size: 30,
-                            color: AppColors.textInverse,
+                            color: context.appColors.textInverse,
                           ),
                           Positioned(
                             top: 14,
@@ -90,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: Icon(
                               Icons.auto_awesome_rounded,
                               size: 12,
-                              color: AppColors.secondary.withValues(
+                              color: context.appColors.secondary.withValues(
                                 alpha: 0.95,
                               ),
                             ),
@@ -109,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           'Welcome Back',
                           style: AppTypography.displayMedium.copyWith(
                             fontWeight: FontWeight.w800,
-                            color: AppColors.textPrimary,
+                            color: context.appColors.textPrimary,
                             letterSpacing: -0.3,
                           ),
                         ),
@@ -117,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Text(
                           AppStrings.emailLoginSubtitle,
                           style: AppTypography.bodyMedium.copyWith(
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                             height: 1.4,
                           ),
                           textAlign: TextAlign.center,
@@ -132,9 +131,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _emailController,
                     label: AppStrings.emailLabel,
                     hint: AppStrings.emailHint,
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.email_outlined,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       size: 20,
                     ),
                     keyboardType: TextInputType.emailAddress,
@@ -150,9 +149,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     label: AppStrings.passwordLabel,
                     hint: AppStrings.passwordHint,
                     obscureText: _obscurePassword,
-                    prefixIcon: const Icon(
+                    prefixIcon: Icon(
                       Icons.lock_outline_rounded,
-                      color: AppColors.textTertiary,
+                      color: context.appColors.textTertiary,
                       size: 20,
                     ),
                     suffixIcon: IconButton(
@@ -160,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         _obscurePassword
                             ? Icons.visibility_off_outlined
                             : Icons.visibility_outlined,
-                        color: AppColors.textTertiary,
+                        color: context.appColors.textTertiary,
                         size: 20,
                       ),
                       onPressed: _togglePasswordVisibility,
@@ -190,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Text(
                         AppStrings.forgotPassword,
                         style: AppTypography.labelLarge.copyWith(
-                          color: AppColors.primary,
+                          color: context.appColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -261,21 +260,21 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Divider
                   Row(
                     children: [
-                      const Expanded(
-                        child: Divider(color: AppColors.border, thickness: 1),
+                      Expanded(
+                        child: Divider(color: context.appColors.border, thickness: 1),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 14.0),
                         child: Text(
                           'or',
                           style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textTertiary,
+                            color: context.appColors.textTertiary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
-                      const Expanded(
-                        child: Divider(color: AppColors.border, thickness: 1),
+                      Expanded(
+                        child: Divider(color: context.appColors.border, thickness: 1),
                       ),
                     ],
                   ),
@@ -288,7 +287,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         AppStrings.dontHaveAccount,
                         style: AppTypography.bodyMedium.copyWith(
-                          color: AppColors.textSecondary,
+                          color: context.appColors.textSecondary,
                         ),
                       ),
                       const SizedBox(width: 6),
@@ -299,7 +298,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           'Create Account',
                           style: AppTypography.titleSmall.copyWith(
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

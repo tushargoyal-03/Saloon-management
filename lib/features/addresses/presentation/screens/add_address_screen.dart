@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/utilities/extensions.dart';
 import 'package:prop_crm/core/utilities/validators.dart';
@@ -139,7 +138,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     final addressProvider = context.watch<AddressProvider>();
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: CustomAppBar(
         title: isEditing ? 'Edit Address' : 'Add New Address',
       ),
@@ -153,8 +152,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               // Address Label Selector Header
               Text(
                 'Save address as',
-                style: AppTypography.titleSmall.copyWith(
-                  fontWeight: FontWeight.w700,
+                style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                   fontSize: 14,
                 ),
               ),
@@ -174,19 +172,19 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           });
                         }
                       },
-                      selectedColor: AppColors.primaryLight,
+                      selectedColor: context.appColors.primaryLight,
                       labelStyle: AppTypography.labelSmall.copyWith(
                         color: isSelected
-                            ? AppColors.primary
-                            : AppColors.textSecondary,
+                            ? context.appColors.primary
+                            : context.appColors.textSecondary,
                         fontWeight: isSelected
                             ? FontWeight.w700
                             : FontWeight.w500,
                       ),
                       side: BorderSide(
                         color: isSelected
-                            ? AppColors.primary
-                            : AppColors.border,
+                            ? context.appColors.primary
+                            : context.appColors.border,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -291,17 +289,16 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
                 value: _isDefault,
-                activeTrackColor: AppColors.primary,
+                activeTrackColor: context.appColors.primary,
                 title: Text(
                   'Set as default address',
-                  style: AppTypography.titleSmall.copyWith(
-                    fontWeight: FontWeight.w600,
+                  style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w600,
                   ),
                 ),
                 subtitle: Text(
                   'This address will be automatically selected for your bookings.',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
                 onChanged: (val) {

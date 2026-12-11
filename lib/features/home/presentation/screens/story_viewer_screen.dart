@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class StoryViewerScreen extends StatefulWidget {
   final int initialIndex;
@@ -129,7 +129,7 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
                 return Container(
-                  color: AppColors.surfaceDark,
+                  color: context.appColors.surfaceDark,
                   child: const Center(
                     child: Icon(
                       Icons.image_not_supported_outlined,
@@ -313,7 +313,7 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
-                          foregroundColor: AppColors.primary,
+                          foregroundColor: context.appColors.primary,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
@@ -322,7 +322,7 @@ class _StoryViewerScreenState extends State<StoryViewerScreen> {
                         child: Text(
                           'Explore ${story['subtitle']}',
                           style: AppTypography.buttonMedium.copyWith(
-                            color: AppColors.primary,
+                            color: context.appColors.primary,
                             fontWeight: FontWeight.w800,
                           ),
                         ),

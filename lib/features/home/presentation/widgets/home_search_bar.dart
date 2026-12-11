@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:prop_crm/core/constants/app_colors.dart';
 import 'package:prop_crm/core/constants/app_typography.dart';
 import 'package:prop_crm/core/constants/route_names.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class HomeSearchBar extends StatelessWidget {
   const HomeSearchBar({super.key});
@@ -16,12 +16,12 @@ class HomeSearchBar extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: context.appColors.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border, width: 1.0),
-          boxShadow: const [
+          border: Border.all(color: context.appColors.border, width: 1.0),
+          boxShadow: [
             BoxShadow(
-              color: AppColors.shadow,
+              color: context.appColors.shadow,
               blurRadius: 4,
               offset: Offset(0, 1),
             ),
@@ -29,9 +29,9 @@ class HomeSearchBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(
+            Icon(
               Icons.search_rounded,
-              color: AppColors.textSecondary,
+              color: context.appColors.textSecondary,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -39,7 +39,7 @@ class HomeSearchBar extends StatelessWidget {
               child: Text(
                 'Search for a service',
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textTertiary,
+                  color: context.appColors.textTertiary,
                   fontSize: 14,
                 ),
                 maxLines: 1,

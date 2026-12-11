@@ -20,6 +20,7 @@ import '../../../services/data/models/service_package_model.dart';
 import '../../../services/data/models/service_products_response.dart';
 import '../../../stylists/data/models/stylist_model.dart';
 import '../../../stylists/presentation/providers/stylist_provider.dart';
+import 'package:prop_crm/core/utilities/extensions.dart';
 
 class StylistAndChairSelectionScreen extends StatefulWidget {
   final ServiceModel service;
@@ -126,7 +127,7 @@ class _StylistAndChairSelectionScreenState
     final stylists = stylistProv.stylists;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: const CustomAppBar(
         title: 'Stylist & Chair',
         showBackButton: true,
@@ -157,19 +158,19 @@ class _StylistAndChairSelectionScreenState
   Widget _buildAppointmentContextCard() {
     return AppCard(
       padding: const EdgeInsets.all(14),
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppColors.primaryLight,
+              color: context.appColors.primaryLight,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.event_available_rounded,
-              color: AppColors.primary,
+              color: context.appColors.primary,
               size: 22,
             ),
           ),
@@ -180,8 +181,7 @@ class _StylistAndChairSelectionScreenState
               children: [
                 Text(
                   widget.service.name,
-                  style: AppTypography.titleSmall.copyWith(
-                    fontWeight: FontWeight.w700,
+                  style: AppTypography.titleSmall.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -190,7 +190,7 @@ class _StylistAndChairSelectionScreenState
                 Text(
                   '${widget.scheduledDate.dayName}, ${widget.scheduledDate.dayNumber} ${widget.scheduledDate.monthName} • ${widget.timeSlot.formattedLabel}',
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                   ),
                 ),
               ],
@@ -210,8 +210,7 @@ class _StylistAndChairSelectionScreenState
           children: [
             Text(
               'Select Chair Station',
-              style: AppTypography.titleMedium.copyWith(
-                fontWeight: FontWeight.w700,
+              style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
               ),
             ),
             if (_chairAvailability != null)
@@ -242,7 +241,7 @@ class _StylistAndChairSelectionScreenState
         Text(
           'Choose your preferred salon chair or let us auto-assign one for you.',
           style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textSecondary,
+            color: context.appColors.textSecondary,
           ),
         ),
         const SizedBox(height: 14),
@@ -275,7 +274,7 @@ class _StylistAndChairSelectionScreenState
                 size: 16,
                 color: _selectedChairNumber == null
                     ? Colors.white
-                    : AppColors.primary,
+                    : context.appColors.primary,
               ),
               const SizedBox(width: 6),
               Text(
@@ -284,20 +283,20 @@ class _StylistAndChairSelectionScreenState
                   fontWeight: FontWeight.w600,
                   color: _selectedChairNumber == null
                       ? Colors.white
-                      : AppColors.textPrimary,
+                      : context.appColors.textPrimary,
                 ),
               ),
             ],
           ),
           selected: _selectedChairNumber == null,
-          selectedColor: AppColors.primary,
-          backgroundColor: AppColors.surface,
+          selectedColor: context.appColors.primary,
+          backgroundColor: context.appColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
             side: BorderSide(
               color: _selectedChairNumber == null
-                  ? AppColors.primary
-                  : AppColors.border,
+                  ? context.appColors.primary
+                  : context.appColors.border,
             ),
           ),
           onSelected: (selected) {
@@ -317,36 +316,36 @@ class _StylistAndChairSelectionScreenState
               Icons.chair_alt_rounded,
               size: 16,
               color: !isAvail
-                  ? AppColors.textTertiary
+                  ? context.appColors.textTertiary
                   : isSelected
                   ? Colors.white
-                  : AppColors.primary,
+                  : context.appColors.primary,
             ),
             label: Text(
               chair.chairNumber,
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: !isAvail
-                    ? AppColors.textTertiary
+                    ? context.appColors.textTertiary
                     : isSelected
                     ? Colors.white
-                    : AppColors.textPrimary,
+                    : context.appColors.textPrimary,
               ),
             ),
             selected: isSelected,
-            selectedColor: AppColors.primary,
+            selectedColor: context.appColors.primary,
             backgroundColor: !isAvail
-                ? AppColors.borderSubtle
-                : AppColors.surface,
-            disabledColor: AppColors.borderSubtle,
+                ? context.appColors.borderSubtle
+                : context.appColors.surface,
+            disabledColor: context.appColors.borderSubtle,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
               side: BorderSide(
                 color: !isAvail
-                    ? AppColors.borderSubtle
+                    ? context.appColors.borderSubtle
                     : isSelected
-                    ? AppColors.primary
-                    : AppColors.border,
+                    ? context.appColors.primary
+                    : context.appColors.border,
               ),
             ),
             onSelected: isAvail
@@ -373,15 +372,14 @@ class _StylistAndChairSelectionScreenState
       children: [
         Text(
           'Choose Your Hairstylist',
-          style: AppTypography.titleMedium.copyWith(
-            fontWeight: FontWeight.w700,
+          style: AppTypography.titleMedium.copyWith(color: context.appColors.textPrimary, fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           'Select a dedicated professional or choose any available stylist for instant confirmation.',
           style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textSecondary,
+            color: context.appColors.textSecondary,
           ),
         ),
         const SizedBox(height: 14),
@@ -429,10 +427,10 @@ class _StylistAndChairSelectionScreenState
       borderRadius: 14,
       padding: const EdgeInsets.all(14),
       backgroundColor: isSelected
-          ? AppColors.primaryLight.withValues(alpha: 0.3)
-          : AppColors.surface,
+          ? context.appColors.primaryLight.withValues(alpha: 0.3)
+          : context.appColors.surface,
       border: BorderSide(
-        color: isSelected ? AppColors.primary : AppColors.border,
+        color: isSelected ? context.appColors.primary : context.appColors.border,
         width: isSelected ? 1.5 : 1.0,
       ),
       child: Row(
@@ -442,11 +440,11 @@ class _StylistAndChairSelectionScreenState
               ? CircleAvatar(
                   radius: 24,
                   backgroundColor: isSelected
-                      ? AppColors.primary
-                      : AppColors.primaryLight,
+                      ? context.appColors.primary
+                      : context.appColors.primaryLight,
                   child: Icon(
                     Icons.people_outline_rounded,
-                    color: isSelected ? Colors.white : AppColors.primary,
+                    color: isSelected ? Colors.white : context.appColors.primary,
                     size: 24,
                   ),
                 )
@@ -455,9 +453,9 @@ class _StylistAndChairSelectionScreenState
                   name: stylist.name,
                   radius: 24,
                   backgroundColor: isSelected
-                      ? AppColors.primary
-                      : AppColors.primaryLight,
-                  textColor: isSelected ? Colors.white : AppColors.primary,
+                      ? context.appColors.primary
+                      : context.appColors.primaryLight,
+                  textColor: isSelected ? Colors.white : context.appColors.primary,
                 ),
           const SizedBox(width: 14),
 
@@ -473,7 +471,7 @@ class _StylistAndChairSelectionScreenState
                         stylist.name,
                         style: AppTypography.titleSmall.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                          color: context.appColors.textPrimary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -490,8 +488,7 @@ class _StylistAndChairSelectionScreenState
                           const SizedBox(width: 2),
                           Text(
                             stylist.rating.toStringAsFixed(1),
-                            style: AppTypography.labelSmall.copyWith(
-                              fontWeight: FontWeight.w700,
+                            style: AppTypography.labelSmall.copyWith(color: context.appColors.textTertiary, fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
@@ -502,7 +499,7 @@ class _StylistAndChairSelectionScreenState
                 Text(
                   stylist.role,
                   style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.appColors.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -518,14 +515,14 @@ class _StylistAndChairSelectionScreenState
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.borderSubtle,
+                          color: context.appColors.borderSubtle,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
                           spec,
                           style: AppTypography.labelSmall.copyWith(
                             fontSize: 10,
-                            color: AppColors.textSecondary,
+                            color: context.appColors.textSecondary,
                           ),
                         ),
                       );
@@ -542,7 +539,7 @@ class _StylistAndChairSelectionScreenState
             isSelected
                 ? Icons.check_circle_rounded
                 : Icons.radio_button_unchecked_rounded,
-            color: isSelected ? AppColors.primary : AppColors.border,
+            color: isSelected ? context.appColors.primary : context.appColors.border,
             size: 22,
           ),
         ],
@@ -563,7 +560,7 @@ class _StylistAndChairSelectionScreenState
       initials,
       style: AppTypography.titleSmall.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.primary,
+        color: context.appColors.primary,
       ),
     );
   }
@@ -571,12 +568,12 @@ class _StylistAndChairSelectionScreenState
   Widget _buildBottomBar() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(top: BorderSide(color: AppColors.border, width: 1.0)),
+      decoration: BoxDecoration(
+        color: context.appColors.surface,
+        border: Border(top: BorderSide(color: context.appColors.border, width: 1.0)),
         boxShadow: [
           BoxShadow(
-            color: AppColors.shadowMedium,
+            color: context.appColors.shadowMedium,
             offset: Offset(0, -4),
             blurRadius: 10,
           ),
@@ -596,7 +593,7 @@ class _StylistAndChairSelectionScreenState
                     _selectedChairNumber ?? 'Auto Chair',
                     style: AppTypography.titleSmall.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
+                      color: context.appColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -604,7 +601,7 @@ class _StylistAndChairSelectionScreenState
                   Text(
                     _selectedStylist.name,
                     style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
+                      color: context.appColors.textSecondary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
